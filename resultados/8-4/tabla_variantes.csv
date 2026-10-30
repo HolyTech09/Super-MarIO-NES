@@ -1,0 +1,9 @@
+﻿variante,etiqueta,epocas,gamma,pasosHastaDominar,minutosHastaDominar,pasosEntrenados,exitoFinal
+base,"10 épocas, gamma 0.98, currículo (base)",10,0.98,83900004,162.4,91000008,0.18
+rutaP,"10 épocas, gamma 0.98, currículo",10,0.98,89700000,74.7,90600000,0.07
+rutaS500b,"10 épocas, gamma 0.98, currículo",10,0.98,89000004,38.4,90500004,0.11
+ruta2,"10 épocas, gamma 0.98, currículo",10,0.98,89100000,30.5,90700008,0.1
+rutaS700,"10 épocas, gamma 0.98, currículo",10,0.98,92300004,113.0,94400004,0.1
+rutaP2,"10 épocas, gamma 0.98, currículo",10,0.98,91300008,52.9,94400004,0.03
+rutaS500c,"10 épocas, gamma 0.98, currículo",10,0.98,91000008,34.3,94400004,0.12
+ruta3,"10 épocas, gamma 0.98, currículo",10,0.98,90800004,24.2,94400004,0.19

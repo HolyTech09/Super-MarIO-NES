@@ -1,0 +1,22 @@
+# Python 3.14.7 en Windows 11, verificado el 22 de octubre de 2026 en la PC con la RTX 4070.
+# Instalar PyTorch primero desde el indice de CUDA; si se instala desde PyPI en Windows queda solo con CPU:
+#   python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+# Despues el resto:
+#   python -m pip install -r requirements.txt
+torch==2.10.0
+gym-super-mario-bros==9.1.0
+nes-py==9.0.1
+gymnasium==1.2.3
+stable-baselines3==2.8.0
+numpy==2.5.4
+opencv-python==4.10.0.84
+# nes-py acepta pyglet de 1.4.0 a 1.5.21 y pip elige 1.5.21, que no abre la ventana en Python 3.13+ (pyglet #1238)
+pyglet==1.5.8
+tensorboard==2.21.0
+imageio==2.38.1
+imageio-ffmpeg==0.6.0
+# teclado y control para grabar demostraciones
+pygame-ce==2.5.8
+# graficas y la ventana de la presentacion (tkinter viene con python)
+matplotlib==3.11.2
+pillow==13.0.0

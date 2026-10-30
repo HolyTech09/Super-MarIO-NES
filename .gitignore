@@ -1,0 +1,25 @@
+# entorno virtual
+.venv/
+
+# modelos, experimentos, registros de entrenamiento y videos (pesados)
+modelos/
+# de experimentos solo se versiona la busqueda de la semilla de la exposicion (pequena)
+experimentos/*
+!experimentos/8-4/
+experimentos/8-4/*
+!experimentos/8-4/busquedaSemillas/
+# de registros solo la evaluacion final de cada nivel (la lee graficas.py)
+registros/*
+!registros/final_*.log
+videos/
+*.mp4
+*.zip
+
+# las demostraciones (.npz), las corridas (.json) y los resultados (graficas y tablas) si se versionan
+
+# python
+__pycache__/
+*.pyc
+
+# archivos temporales de office
+~$*

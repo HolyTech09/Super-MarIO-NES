@@ -1,0 +1,584 @@
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   632: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   814: pierde una vida en 4-1, x 1845 (reaparece en x 1576)
+  paso   881: pierde una vida en 4-1, x 1689 (reaparece en x 1576)
+  paso  1050: pierde una vida en 4-1, x 1833 (reaparece en x 1834)
+{"semilla": 1, "resultado": "game over", "ultimoNivel": "4-1", "vidas": 256, "pasos": 1051, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 355}, {"nivel": "4-1", "pasos": 419}], "segundos": 26}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   651: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   997: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1311: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1867: entra a 8-2, vidas 3, mario chico, fase 0
+  paso  2202: entra a 8-3, vidas 3, mario chico, fase 2
+  paso  2391: pierde una vida en 8-3, x 1891 (reaparece en x 39)
+  paso  2620: pierde una vida en 8-3, x 2336 (reaparece en x 40)
+  paso  2735: pierde una vida en 8-3, x 1035 (reaparece en x 1043)
+{"semilla": 2, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 2737, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 374}, {"nivel": "4-1", "pasos": 346}, {"nivel": "4-2", "pasos": 314}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 335}, {"nivel": "8-3", "pasos": 535}], "segundos": 67}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   627: entra a 4-1, vidas 3, mario chico, fase 3
+  paso   972: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1306: entra a 8-1, vidas 3, mario chico, fase 1
+  paso  1862: entra a 8-2, vidas 3, mario chico, fase 0
+  paso  2198: entra a 8-3, vidas 3, mario chico, fase 1
+  paso  2516: entra a 8-4, vidas 3, mario chico, fase 1
+{"semilla": 3, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 3, "pasos": 2516, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 350}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 334}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 336}, {"nivel": "8-3", "pasos": 318}, {"nivel": "8-4", "pasos": 0}], "segundos": 69}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   624: entra a 4-1, vidas 3, mario chico, fase 3
+  paso   969: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  2973: pierde una vida en 4-2, x 1023 (reaparece en x 40)
+  paso  3281: entra a 8-1, vidas 2, mario chico, fase 3
+  paso  3836: entra a 8-2, vidas 2, mario chico, fase 2
+  paso  4172: entra a 8-3, vidas 2, mario chico, fase 1
+  paso  4448: pierde una vida en 8-3, x 2936 (reaparece en x 40)
+  paso  4563: pierde una vida en 8-3, x 1033 (reaparece en x 1042)
+{"semilla": 4, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 4565, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 347}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 2312}, {"nivel": "8-1", "pasos": 555}, {"nivel": "8-2", "pasos": 336}, {"nivel": "8-3", "pasos": 393}], "segundos": 117}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   635: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   979: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  2983: pierde una vida en 4-2, x 1026 (reaparece en x 40)
+  paso  3325: entra a 8-1, vidas 2, mario chico, fase 0
+  paso  3880: entra a 8-2, vidas 2, mario chico, fase 2
+  paso  4216: entra a 8-3, vidas 2, mario chico, fase 2
+  paso  4532: entra a 8-4, vidas 2, mario chico, fase 2
+{"semilla": 5, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 2, "pasos": 4532, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 358}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 2346}, {"nivel": "8-1", "pasos": 555}, {"nivel": "8-2", "pasos": 336}, {"nivel": "8-3", "pasos": 316}, {"nivel": "8-4", "pasos": 0}], "segundos": 107}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   610: entra a 4-1, vidas 3, mario chico, fase 0
+  paso   955: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1288: entra a 8-1, vidas 3, mario chico, fase 1
+  paso  1844: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2137: pierde una vida en 8-2, x 2901 (reaparece en x 40)
+  paso  2474: entra a 8-3, vidas 2, mario chico, fase 2
+  paso  2790: entra a 8-4, vidas 2, mario chico, fase 2
+{"semilla": 6, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 2, "pasos": 2790, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 333}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 333}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 630}, {"nivel": "8-3", "pasos": 316}, {"nivel": "8-4", "pasos": 0}], "segundos": 88}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   617: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   961: entra a 4-2, vidas 3, mario chico, fase 2
+  paso  1299: entra a 8-1, vidas 3, mario chico, fase 2
+  paso  1862: entra a 8-2, vidas 3, mario chico, fase 2
+  paso  2197: entra a 8-3, vidas 3, mario chico, fase 2
+  paso  2473: pierde una vida en 8-3, x 2933 (reaparece en x 40)
+  paso  2790: entra a 8-4, vidas 2, mario chico, fase 3
+{"semilla": 7, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 2, "pasos": 2790, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 340}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 338}, {"nivel": "8-1", "pasos": 563}, {"nivel": "8-2", "pasos": 335}, {"nivel": "8-3", "pasos": 593}, {"nivel": "8-4", "pasos": 0}], "segundos": 75}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   623: entra a 2-1, vidas 3, mario chico, fase 1
+{"semilla": 8, "resultado": "sin modelo para 2-1", "ultimoNivel": "2-1", "vidas": 3, "pasos": 623, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 346}, {"nivel": "2-1", "pasos": 0}], "segundos": 13}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   678: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1022: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  1359: entra a 8-1, vidas 3, mario chico, fase 1
+  paso  1726: pierde una vida en 8-1, x 3868 (reaparece en x 39)
+  paso  2301: entra a 8-2, vidas 2, mario chico, fase 1
+  paso  2520: pierde una vida en 8-2, x 2196 (reaparece en x 40)
+  paso  2576: pierde una vida en 8-2, x 325 (reaparece en x 328)
+{"semilla": 9, "resultado": "game over", "ultimoNivel": "8-2", "vidas": 256, "pasos": 2577, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 401}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 337}, {"nivel": "8-1", "pasos": 942}, {"nivel": "8-2", "pasos": 276}], "segundos": 58}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   744: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1088: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  3092: pierde una vida en 4-2, x 1028 (reaparece en x 40)
+  paso  3396: entra a 8-1, vidas 2, mario chico, fase 2
+  paso  3953: entra a 8-2, vidas 2, mario chico, fase 0
+  paso  4008: pierde una vida en 8-2, x 325 (reaparece en x 40)
+  paso  4064: pierde una vida en 8-2, x 327 (reaparece en x 330)
+{"semilla": 10, "resultado": "game over", "ultimoNivel": "8-2", "vidas": 256, "pasos": 4065, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 467}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 2308}, {"nivel": "8-1", "pasos": 557}, {"nivel": "8-2", "pasos": 112}], "segundos": 80}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   620: entra a 4-1, vidas 3, mario chico, fase 2
+  paso   802: pierde una vida en 4-1, x 1845 (reaparece en x 1576)
+  paso   882: pierde una vida en 4-1, x 1669 (reaparece en x 1576)
+  paso   943: pierde una vida en 4-1, x 1703 (reaparece en x 1706)
+{"semilla": 11, "resultado": "game over", "ultimoNivel": "4-1", "vidas": 256, "pasos": 944, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 343}, {"nivel": "4-1", "pasos": 324}], "segundos": 20}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   643: entra a 4-1, vidas 3, mario chico, fase 3
+  paso   988: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1349: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1905: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2241: entra a 8-3, vidas 3, mario chico, fase 2
+  paso  2558: entra a 8-4, vidas 3, mario chico, fase 1
+{"semilla": 12, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 3, "pasos": 2558, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 366}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 361}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 336}, {"nivel": "8-3", "pasos": 317}, {"nivel": "8-4", "pasos": 0}], "segundos": 64}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   642: entra a 4-1, vidas 3, mario chico, fase 0
+  paso   869: pierde una vida en 4-1, x 2151 (reaparece en x 1576)
+  paso   949: pierde una vida en 4-1, x 1681 (reaparece en x 1576)
+  paso  1222: entra a 4-2, vidas 1, mario chico, fase 1
+  paso  3034: entra a 8-1, vidas 1, mario chico, fase 1
+  paso  3590: entra a 8-2, vidas 1, mario chico, fase 2
+  paso  3931: entra a 8-3, vidas 1, mario chico, fase 2
+  paso  4130: pierde una vida en 8-3, x 2008 (reaparece en x 2014)
+{"semilla": 13, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 4131, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 365}, {"nivel": "4-1", "pasos": 580}, {"nivel": "4-2", "pasos": 1812}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 341}, {"nivel": "8-3", "pasos": 200}], "segundos": 100}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   661: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1006: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  3007: pierde una vida en 4-2, x 782 (reaparece en x 40)
+  paso  3361: entra a 8-1, vidas 2, mario chico, fase 0
+  paso  3918: entra a 8-2, vidas 2, mario chico, fase 1
+  paso  4193: pierde una vida en 8-2, x 2712 (reaparece en x 40)
+  paso  4530: entra a 8-3, vidas 1, mario chico, fase 3
+  paso  4846: entra a 8-4, vidas 1, mario chico, fase 2
+{"semilla": 14, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 1, "pasos": 4846, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 384}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 2355}, {"nivel": "8-1", "pasos": 557}, {"nivel": "8-2", "pasos": 612}, {"nivel": "8-3", "pasos": 316}, {"nivel": "8-4", "pasos": 0}], "segundos": 108}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   616: entra a 4-1, vidas 3, mario chico, fase 3
+  paso   960: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  1297: entra a 8-1, vidas 3, mario chico, fase 1
+  paso  1861: entra a 8-2, vidas 3, mario chico, fase 0
+  paso  1916: pierde una vida en 8-2, x 327 (reaparece en x 40)
+  paso  1981: pierde una vida en 8-2, x 352 (reaparece en x 40)
+  paso  2037: pierde una vida en 8-2, x 327 (reaparece en x 330)
+{"semilla": 15, "resultado": "game over", "ultimoNivel": "8-2", "vidas": 256, "pasos": 2038, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 339}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 337}, {"nivel": "8-1", "pasos": 564}, {"nivel": "8-2", "pasos": 177}], "segundos": 35}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   612: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   957: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  1290: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1846: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2184: entra a 8-3, vidas 3, mario chico, fase 1
+  paso  2501: entra a 8-4, vidas 3, mario chico, fase 1
+{"semilla": 16, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 3, "pasos": 2501, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 335}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 333}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 338}, {"nivel": "8-3", "pasos": 317}, {"nivel": "8-4", "pasos": 0}], "segundos": 37}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   706: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1050: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1401: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1775: pierde una vida en 8-1, x 3856 (reaparece en x 40)
+  paso  2345: entra a 8-2, vidas 2, mario chico, fase 1
+  paso  2682: entra a 8-3, vidas 2, mario chico, fase 1
+  paso  2999: entra a 8-4, vidas 2, mario chico, fase 1
+{"semilla": 17, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 2, "pasos": 2999, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 429}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 351}, {"nivel": "8-1", "pasos": 944}, {"nivel": "8-2", "pasos": 337}, {"nivel": "8-3", "pasos": 317}, {"nivel": "8-4", "pasos": 0}], "segundos": 46}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   695: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1039: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  1392: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1966: entra a 8-2, vidas 3, mario chico, fase 0
+  paso  2021: pierde una vida en 8-2, x 327 (reaparece en x 40)
+  paso  2077: pierde una vida en 8-2, x 327 (reaparece en x 40)
+  paso  2142: pierde una vida en 8-2, x 352 (reaparece en x 353)
+{"semilla": 18, "resultado": "game over", "ultimoNivel": "8-2", "vidas": 256, "pasos": 2143, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 418}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 353}, {"nivel": "8-1", "pasos": 574}, {"nivel": "8-2", "pasos": 177}], "segundos": 33}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   666: entra a 4-1, vidas 3, mario chico, fase 0
+  paso  1011: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1361: entra a 8-1, vidas 3, mario chico, fase 1
+  paso  1917: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  1972: pierde una vida en 8-2, x 325 (reaparece en x 40)
+  paso  2028: pierde una vida en 8-2, x 327 (reaparece en x 40)
+  paso  2369: entra a 8-3, vidas 1, mario chico, fase 2
+  paso  2686: entra a 8-4, vidas 1, mario chico, fase 1
+{"semilla": 19, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 1, "pasos": 2686, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 389}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 350}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 452}, {"nivel": "8-3", "pasos": 317}, {"nivel": "8-4", "pasos": 0}], "segundos": 35}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   381: pierde una vida en 1-2, x 901 (reaparece en x 40)
+  paso   725: entra a 4-1, vidas 2, mario chico, fase 1
+  paso  1070: entra a 4-2, vidas 2, mario chico, fase 3
+  paso  1440: entra a 8-1, vidas 2, mario chico, fase 0
+  paso  1996: entra a 8-2, vidas 2, mario chico, fase 3
+  paso  2333: entra a 8-3, vidas 2, mario chico, fase 2
+  paso  2522: pierde una vida en 8-3, x 1885 (reaparece en x 39)
+  paso  2799: pierde una vida en 8-3, x 2933 (reaparece en x 2939)
+{"semilla": 20, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 2800, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 448}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 370}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 337}, {"nivel": "8-3", "pasos": 467}], "segundos": 42}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   702: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   884: pierde una vida en 4-1, x 1845 (reaparece en x 1576)
+  paso   945: pierde una vida en 4-1, x 1704 (reaparece en x 1576)
+  paso  1003: pierde una vida en 4-1, x 1700 (reaparece en x 1708)
+{"semilla": 21, "resultado": "game over", "ultimoNivel": "4-1", "vidas": 256, "pasos": 1004, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 425}, {"nivel": "4-1", "pasos": 302}], "segundos": 16}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   621: entra a 4-1, vidas 3, mario chico, fase 0
+  paso   966: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  1357: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1927: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2262: entra a 8-3, vidas 3, mario chico, fase 2
+  paso  2312: pierde una vida en 8-3, x 263 (reaparece en x 40)
+  paso  2629: entra a 8-4, vidas 2, mario chico, fase 2
+{"semilla": 22, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 2, "pasos": 2629, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 344}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 391}, {"nivel": "8-1", "pasos": 570}, {"nivel": "8-2", "pasos": 335}, {"nivel": "8-3", "pasos": 367}, {"nivel": "8-4", "pasos": 0}], "segundos": 47}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   622: entra a 4-1, vidas 3, mario chico, fase 3
+  paso   967: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1281: entra a 8-1, vidas 3, mario chico, fase 2
+  paso  1795: pierde una vida en 8-1, x 5519 (reaparece en x 40)
+  paso  1861: pierde una vida en 8-1, x 445 (reaparece en x 40)
+  paso  2258: pierde una vida en 8-1, x 2462 (reaparece en x 2462)
+{"semilla": 23, "resultado": "game over", "ultimoNivel": "8-1", "vidas": 256, "pasos": 2259, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 345}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 314}, {"nivel": "8-1", "pasos": 978}], "segundos": 34}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   626: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   971: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  2080: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2594: pierde una vida en 8-1, x 5519 (reaparece en x 40)
+  paso  3150: entra a 8-2, vidas 2, mario chico, fase 2
+  paso  3486: entra a 8-3, vidas 2, mario chico, fase 1
+  paso  3803: entra a 8-4, vidas 2, mario chico, fase 1
+{"semilla": 24, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 2, "pasos": 3803, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 349}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 1109}, {"nivel": "8-1", "pasos": 1070}, {"nivel": "8-2", "pasos": 336}, {"nivel": "8-3", "pasos": 317}, {"nivel": "8-4", "pasos": 0}], "segundos": 55}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   760: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1106: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1448: entra a 8-1, vidas 3, mario chico, fase 2
+  paso  2004: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2340: entra a 8-3, vidas 3, mario chico, fase 0
+  paso  2616: pierde una vida en 8-3, x 2936 (reaparece en x 40)
+  paso  2667: pierde una vida en 8-3, x 264 (reaparece en x 40)
+  paso  2717: pierde una vida en 8-3, x 253 (reaparece en x 259)
+{"semilla": 25, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 2718, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 483}, {"nivel": "4-1", "pasos": 346}, {"nivel": "4-2", "pasos": 342}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 336}, {"nivel": "8-3", "pasos": 378}], "segundos": 54}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   632: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   977: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  1343: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1857: pierde una vida en 8-1, x 5519 (reaparece en x 40)
+  paso  2433: entra a 8-2, vidas 2, mario chico, fase 1
+  paso  2770: entra a 8-3, vidas 2, mario chico, fase 1
+  paso  2974: pierde una vida en 8-3, x 2009 (reaparece en x 40)
+  paso  3089: pierde una vida en 8-3, x 1033 (reaparece en x 1042)
+{"semilla": 26, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 3091, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 355}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 366}, {"nivel": "8-1", "pasos": 1090}, {"nivel": "8-2", "pasos": 337}, {"nivel": "8-3", "pasos": 321}], "segundos": 52}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 2
+  paso   638: entra a 4-1, vidas 3, mario chico, fase 0
+  paso   983: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  2080: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2636: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2977: entra a 8-3, vidas 3, mario chico, fase 3
+  paso  3027: pierde una vida en 8-3, x 264 (reaparece en x 40)
+  paso  3224: pierde una vida en 8-3, x 1914 (reaparece en x 40)
+  paso  3541: entra a 8-4, vidas 1, mario chico, fase 2
+{"semilla": 27, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 1, "pasos": 3541, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 361}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 1097}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 341}, {"nivel": "8-3", "pasos": 564}, {"nivel": "8-4", "pasos": 0}], "segundos": 61}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   671: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1015: entra a 4-2, vidas 3, mario chico, fase 2
+  paso  1324: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1880: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2219: entra a 8-3, vidas 3, mario chico, fase 2
+  paso  2541: entra a 8-4, vidas 3, mario chico, fase 0
+{"semilla": 28, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 3, "pasos": 2541, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 394}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 309}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 339}, {"nivel": "8-3", "pasos": 322}, {"nivel": "8-4", "pasos": 0}], "segundos": 45}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   664: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1007: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  1335: entra a 8-1, vidas 3, mario chico, fase 1
+  paso  1849: pierde una vida en 8-1, x 5519 (reaparece en x 40)
+  paso  2406: entra a 8-2, vidas 2, mario chico, fase 1
+  paso  2743: entra a 8-3, vidas 2, mario chico, fase 1
+  paso  2883: pierde una vida en 8-3, x 1340 (reaparece en x 40)
+  paso  2933: pierde una vida en 8-3, x 253 (reaparece en x 259)
+{"semilla": 29, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 2934, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 387}, {"nivel": "4-1", "pasos": 343}, {"nivel": "4-2", "pasos": 328}, {"nivel": "8-1", "pasos": 1071}, {"nivel": "8-2", "pasos": 337}, {"nivel": "8-3", "pasos": 191}], "segundos": 62}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   660: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1005: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  1543: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2099: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2436: entra a 8-3, vidas 3, mario chico, fase 0
+  paso  2753: entra a 8-4, vidas 3, mario chico, fase 1
+{"semilla": 30, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 3, "pasos": 2753, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 383}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 538}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 337}, {"nivel": "8-3", "pasos": 317}, {"nivel": "8-4", "pasos": 0}], "segundos": 101}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   890: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1236: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  1608: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2102: pierde una vida en 8-1, x 5076 (reaparece en x 40)
+  paso  2659: entra a 8-2, vidas 2, mario chico, fase 1
+  paso  3005: entra a 8-3, vidas 2, mario chico, fase 3
+  paso  3321: entra a 8-4, vidas 2, mario chico, fase 2
+{"semilla": 31, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 2, "pasos": 3321, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 613}, {"nivel": "4-1", "pasos": 346}, {"nivel": "4-2", "pasos": 372}, {"nivel": "8-1", "pasos": 1051}, {"nivel": "8-2", "pasos": 346}, {"nivel": "8-3", "pasos": 316}, {"nivel": "8-4", "pasos": 0}], "segundos": 83}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   614: entra a 4-1, vidas 3, mario chico, fase 0
+  paso   958: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  2075: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2631: entra a 8-2, vidas 3, mario chico, fase 0
+  paso  2970: entra a 8-3, vidas 3, mario chico, fase 2
+  paso  3286: entra a 8-4, vidas 3, mario chico, fase 2
+{"semilla": 32, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 3, "pasos": 3286, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 337}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 1117}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 339}, {"nivel": "8-3", "pasos": 316}, {"nivel": "8-4", "pasos": 0}], "segundos": 72}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   623: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   967: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  1337: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1893: entra a 8-2, vidas 3, mario chico, fase 0
+  paso  2229: entra a 8-3, vidas 3, mario chico, fase 2
+  paso  2278: pierde una vida en 8-3, x 252 (reaparece en x 40)
+  paso  2393: pierde una vida en 8-3, x 1033 (reaparece en x 40)
+  paso  2619: pierde una vida en 8-3, x 2324 (reaparece en x 2330)
+{"semilla": 33, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 2620, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 346}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 370}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 336}, {"nivel": "8-3", "pasos": 391}], "segundos": 48}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   780: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1125: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1480: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2036: entra a 8-2, vidas 3, mario chico, fase 0
+  paso  2372: entra a 8-3, vidas 3, mario chico, fase 2
+  paso  2689: entra a 8-4, vidas 3, mario chico, fase 1
+{"semilla": 34, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 3, "pasos": 2689, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 503}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 355}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 336}, {"nivel": "8-3", "pasos": 317}, {"nivel": "8-4", "pasos": 0}], "segundos": 61}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   607: entra a 4-1, vidas 3, mario chico, fase 3
+  paso   953: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1393: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1949: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2287: entra a 8-3, vidas 3, mario chico, fase 1
+  paso  2563: pierde una vida en 8-3, x 2933 (reaparece en x 40)
+  paso  2678: pierde una vida en 8-3, x 1033 (reaparece en x 40)
+  paso  2955: pierde una vida en 8-3, x 2934 (reaparece en x 2940)
+{"semilla": 35, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 2956, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 330}, {"nivel": "4-1", "pasos": 346}, {"nivel": "4-2", "pasos": 440}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 338}, {"nivel": "8-3", "pasos": 669}], "segundos": 54}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   934: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1279: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  1661: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1749: pierde una vida en 8-1, x 556 (reaparece en x 40)
+  paso  1815: pierde una vida en 8-1, x 445 (reaparece en x 40)
+  paso  2372: entra a 8-2, vidas 1, mario chico, fase 1
+  paso  2427: pierde una vida en 8-2, x 325 (reaparece en x 328)
+{"semilla": 36, "resultado": "game over", "ultimoNivel": "8-2", "vidas": 256, "pasos": 2428, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 657}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 382}, {"nivel": "8-1", "pasos": 711}, {"nivel": "8-2", "pasos": 56}], "segundos": 61}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   624: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   969: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1774: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2330: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2670: entra a 8-3, vidas 3, mario chico, fase 1
+  paso  2946: pierde una vida en 8-3, x 2931 (reaparece en x 40)
+  paso  3061: pierde una vida en 8-3, x 1033 (reaparece en x 40)
+  paso  3379: entra a 8-4, vidas 1, mario chico, fase 1
+{"semilla": 37, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 1, "pasos": 3379, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 347}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 805}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 340}, {"nivel": "8-3", "pasos": 709}, {"nivel": "8-4", "pasos": 0}], "segundos": 102}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   608: entra a 4-1, vidas 3, mario chico, fase 3
+  paso   953: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  1335: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1891: entra a 8-2, vidas 3, mario chico, fase 0
+  paso  2175: pierde una vida en 8-2, x 2786 (reaparece en x 40)
+  paso  2512: entra a 8-3, vidas 2, mario chico, fase 2
+  paso  2830: entra a 8-4, vidas 2, mario chico, fase 1
+{"semilla": 38, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 2, "pasos": 2830, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 331}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 382}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 621}, {"nivel": "8-3", "pasos": 318}, {"nivel": "8-4", "pasos": 0}], "segundos": 79}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   700: entra a 4-1, vidas 3, mario chico, fase 3
+  paso   882: pierde una vida en 4-1, x 1845 (reaparece en x 1576)
+  paso   961: pierde una vida en 4-1, x 1691 (reaparece en x 1576)
+  paso  1033: pierde una vida en 4-1, x 1681 (reaparece en x 1682)
+{"semilla": 39, "resultado": "game over", "ultimoNivel": "4-1", "vidas": 256, "pasos": 1034, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 423}, {"nivel": "4-1", "pasos": 334}], "segundos": 22}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   636: entra a 4-1, vidas 3, mario chico, fase 3
+  paso   982: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1438: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1995: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2335: entra a 8-3, vidas 3, mario chico, fase 2
+  paso  2385: pierde una vida en 8-3, x 264 (reaparece en x 40)
+  paso  2662: pierde una vida en 8-3, x 2932 (reaparece en x 40)
+  paso  2777: pierde una vida en 8-3, x 1033 (reaparece en x 1042)
+{"semilla": 40, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 2779, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 359}, {"nivel": "4-1", "pasos": 346}, {"nivel": "4-2", "pasos": 456}, {"nivel": "8-1", "pasos": 557}, {"nivel": "8-2", "pasos": 340}, {"nivel": "8-3", "pasos": 444}], "segundos": 77}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   618: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   961: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  2055: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2569: pierde una vida en 8-1, x 5519 (reaparece en x 40)
+  paso  3125: entra a 8-2, vidas 2, mario chico, fase 2
+  paso  3460: entra a 8-3, vidas 2, mario chico, fase 2
+  paso  3736: pierde una vida en 8-3, x 2933 (reaparece en x 40)
+  paso  3851: pierde una vida en 8-3, x 1033 (reaparece en x 1042)
+{"semilla": 41, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 3853, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 341}, {"nivel": "4-1", "pasos": 343}, {"nivel": "4-2", "pasos": 1094}, {"nivel": "8-1", "pasos": 1070}, {"nivel": "8-2", "pasos": 335}, {"nivel": "8-3", "pasos": 393}], "segundos": 88}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   680: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1025: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  3028: pierde una vida en 4-2, x 1029 (reaparece en x 40)
+  paso  3350: entra a 8-1, vidas 2, mario chico, fase 1
+  paso  3905: entra a 8-2, vidas 2, mario chico, fase 2
+  paso  4245: entra a 8-3, vidas 2, mario chico, fase 2
+  paso  4521: pierde una vida en 8-3, x 2933 (reaparece en x 40)
+  paso  4572: pierde una vida en 8-3, x 267 (reaparece en x 267)
+{"semilla": 42, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 4573, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 403}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 2325}, {"nivel": "8-1", "pasos": 555}, {"nivel": "8-2", "pasos": 340}, {"nivel": "8-3", "pasos": 328}], "segundos": 99}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   639: entra a 4-1, vidas 3, mario chico, fase 2
+  paso   986: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1406: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1774: pierde una vida en 8-1, x 3867 (reaparece en x 40)
+  paso  2347: entra a 8-2, vidas 2, mario chico, fase 1
+  paso  2694: entra a 8-3, vidas 2, mario chico, fase 1
+  paso  2970: pierde una vida en 8-3, x 2935 (reaparece en x 40)
+  paso  3175: pierde una vida en 8-3, x 2010 (reaparece en x 2015)
+{"semilla": 43, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 3176, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 362}, {"nivel": "4-1", "pasos": 347}, {"nivel": "4-2", "pasos": 420}, {"nivel": "8-1", "pasos": 941}, {"nivel": "8-2", "pasos": 347}, {"nivel": "8-3", "pasos": 482}], "segundos": 70}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   632: entra a 4-1, vidas 3, mario chico, fase 3
+  paso   814: pierde una vida en 4-1, x 1845 (reaparece en x 1576)
+  paso   884: pierde una vida en 4-1, x 1682 (reaparece en x 1576)
+  paso  1064: pierde una vida en 4-1, x 1835 (reaparece en x 1833)
+{"semilla": 44, "resultado": "game over", "ultimoNivel": "4-1", "vidas": 256, "pasos": 1065, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 355}, {"nivel": "4-1", "pasos": 433}], "segundos": 19}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   696: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1041: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  1370: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1926: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2081: pierde una vida en 8-2, x 1301 (reaparece en x 40)
+  paso  2137: pierde una vida en 8-2, x 327 (reaparece en x 40)
+  paso  2479: entra a 8-3, vidas 1, mario chico, fase 1
+  paso  2793: entra a 8-4, vidas 1, mario chico, fase 1
+{"semilla": 45, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 1, "pasos": 2793, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 419}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 329}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 553}, {"nivel": "8-3", "pasos": 314}, {"nivel": "8-4", "pasos": 0}], "segundos": 55}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 2
+  paso   639: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   982: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  1333: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1889: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2226: entra a 8-3, vidas 3, mario chico, fase 2
+  paso  2543: entra a 8-4, vidas 3, mario chico, fase 1
+{"semilla": 46, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 3, "pasos": 2543, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 362}, {"nivel": "4-1", "pasos": 343}, {"nivel": "4-2", "pasos": 351}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 337}, {"nivel": "8-3", "pasos": 317}, {"nivel": "8-4", "pasos": 0}], "segundos": 73}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   739: entra a 4-1, vidas 3, mario chico, fase 0
+  paso  1084: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  1590: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2145: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2428: pierde una vida en 8-2, x 2784 (reaparece en x 40)
+  paso  2765: entra a 8-3, vidas 2, mario chico, fase 0
+  paso  3041: pierde una vida en 8-3, x 2933 (reaparece en x 40)
+  paso  3338: pierde una vida en 8-3, x 3161 (reaparece en x 3160)
+{"semilla": 47, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 3339, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 462}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 506}, {"nivel": "8-1", "pasos": 555}, {"nivel": "8-2", "pasos": 620}, {"nivel": "8-3", "pasos": 574}], "segundos": 76}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   659: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   841: pierde una vida en 4-1, x 1845 (reaparece en x 1576)
+  paso  1077: pierde una vida en 4-1, x 1676 (reaparece en x 1575)
+  paso  1403: entra a 4-2, vidas 1, mario chico, fase 3
+  paso  2789: entra a 8-1, vidas 1, mario chico, fase 1
+  paso  3303: pierde una vida en 8-1, x 5519 (reaparece en x 5521)
+{"semilla": 48, "resultado": "game over", "ultimoNivel": "8-1", "vidas": 256, "pasos": 3304, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 382}, {"nivel": "4-1", "pasos": 744}, {"nivel": "4-2", "pasos": 1386}, {"nivel": "8-1", "pasos": 515}], "segundos": 130}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   890: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1234: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  2195: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2751: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2896: pierde una vida en 8-2, x 1304 (reaparece en x 40)
+  paso  2952: pierde una vida en 8-2, x 327 (reaparece en x 40)
+  paso  3008: pierde una vida en 8-2, x 327 (reaparece en x 330)
+{"semilla": 49, "resultado": "game over", "ultimoNivel": "8-2", "vidas": 256, "pasos": 3009, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 613}, {"nivel": "4-1", "pasos": 344}, {"nivel": "4-2", "pasos": 961}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 258}], "segundos": 65}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   612: entra a 4-1, vidas 3, mario chico, fase 0
+  paso   958: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  1379: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1937: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2233: pierde una vida en 8-2, x 2849 (reaparece en x 40)
+  paso  2569: entra a 8-3, vidas 2, mario chico, fase 2
+  paso  2709: pierde una vida en 8-3, x 1340 (reaparece en x 40)
+  paso  2901: pierde una vida en 8-3, x 1894 (reaparece en x 1894)
+{"semilla": 50, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 2902, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 335}, {"nivel": "4-1", "pasos": 346}, {"nivel": "4-2", "pasos": 421}, {"nivel": "8-1", "pasos": 558}, {"nivel": "8-2", "pasos": 632}, {"nivel": "8-3", "pasos": 333}], "segundos": 71}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   681: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1026: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  1355: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1911: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2251: entra a 8-3, vidas 3, mario chico, fase 1
+  paso  2568: entra a 8-4, vidas 3, mario chico, fase 1
+{"semilla": 51, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 3, "pasos": 2568, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 404}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 329}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 340}, {"nivel": "8-3", "pasos": 317}, {"nivel": "8-4", "pasos": 0}], "segundos": 89}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   621: entra a 4-1, vidas 3, mario chico, fase 0
+  paso   966: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  2969: pierde una vida en 4-2, x 1011 (reaparece en x 40)
+  paso  4090: entra a 8-1, vidas 2, mario chico, fase 1
+  paso  4601: pierde una vida en 8-1, x 5515 (reaparece en x 40)
+  paso  5158: entra a 8-2, vidas 1, mario chico, fase 1
+  paso  5440: pierde una vida en 8-2, x 2786 (reaparece en x 2786)
+{"semilla": 52, "resultado": "game over", "ultimoNivel": "8-2", "vidas": 256, "pasos": 5441, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 344}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 3124}, {"nivel": "8-1", "pasos": 1068}, {"nivel": "8-2", "pasos": 283}], "segundos": 139}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   620: entra a 4-1, vidas 3, mario chico, fase 0
+  paso   966: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  2289: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2803: pierde una vida en 8-1, x 5519 (reaparece en x 40)
+  paso  3197: pierde una vida en 8-1, x 2464 (reaparece en x 39)
+  paso  3750: entra a 8-2, vidas 1, mario chico, fase 2
+  paso  4086: entra a 8-3, vidas 1, mario chico, fase 3
+  paso  4409: entra a 8-4, vidas 1, mario chico, fase 1
+{"semilla": 53, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 1, "pasos": 4409, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 343}, {"nivel": "4-1", "pasos": 346}, {"nivel": "4-2", "pasos": 1323}, {"nivel": "8-1", "pasos": 1461}, {"nivel": "8-2", "pasos": 336}, {"nivel": "8-3", "pasos": 323}, {"nivel": "8-4", "pasos": 0}], "segundos": 114}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   617: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   963: entra a 4-2, vidas 3, mario chico, fase 2
+  paso  1380: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1936: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2273: entra a 8-3, vidas 3, mario chico, fase 1
+  paso  2324: pierde una vida en 8-3, x 273 (reaparece en x 40)
+  paso  2605: pierde una vida en 8-3, x 2929 (reaparece en x 40)
+  paso  2720: pierde una vida en 8-3, x 1033 (reaparece en x 1041)
+{"semilla": 54, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 2722, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 340}, {"nivel": "4-1", "pasos": 346}, {"nivel": "4-2", "pasos": 417}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 337}, {"nivel": "8-3", "pasos": 449}], "segundos": 63}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   633: entra a 4-1, vidas 3, mario chico, fase 1
+  paso   882: pierde una vida en 4-1, x 2404 (reaparece en x 1576)
+  paso  2887: pierde una vida en 4-1, x 1566 (reaparece en x 1575)
+  paso  2965: pierde una vida en 4-1, x 1694 (reaparece en x 1695)
+{"semilla": 55, "resultado": "game over", "ultimoNivel": "4-1", "vidas": 256, "pasos": 2966, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 356}, {"nivel": "4-1", "pasos": 2333}], "segundos": 88}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   669: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1014: entra a 4-2, vidas 3, mario chico, fase 0
+  paso  3013: pierde una vida en 4-2, x 783 (reaparece en x 40)
+  paso  5015: pierde una vida en 4-2, x 818 (reaparece en x 40)
+  paso  6370: entra a 8-1, vidas 1, mario chico, fase 1
+  paso  6927: entra a 8-2, vidas 1, mario chico, fase 3
+  paso  6982: pierde una vida en 8-2, x 324 (reaparece en x 327)
+{"semilla": 56, "resultado": "game over", "ultimoNivel": "8-2", "vidas": 256, "pasos": 6983, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 392}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 5356}, {"nivel": "8-1", "pasos": 557}, {"nivel": "8-2", "pasos": 56}], "segundos": 186}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   943: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1126: pierde una vida en 4-1, x 1846 (reaparece en x 1576)
+  paso  1295: pierde una vida en 4-1, x 1840 (reaparece en x 1576)
+  paso  1354: pierde una vida en 4-1, x 1700 (reaparece en x 1709)
+{"semilla": 57, "resultado": "game over", "ultimoNivel": "4-1", "vidas": 256, "pasos": 1355, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 666}, {"nivel": "4-1", "pasos": 412}], "segundos": 23}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   629: entra a 4-1, vidas 3, mario chico, fase 0
+  paso   974: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  1302: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  1858: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2196: entra a 8-3, vidas 3, mario chico, fase 1
+  paso  2514: entra a 8-4, vidas 3, mario chico, fase 3
+{"semilla": 58, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 3, "pasos": 2514, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 352}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 328}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 338}, {"nivel": "8-3", "pasos": 318}, {"nivel": "8-4", "pasos": 0}], "segundos": 59}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   786: entra a 4-1, vidas 3, mario chico, fase 1
+  paso  1131: entra a 4-2, vidas 3, mario chico, fase 3
+  paso  1460: entra a 8-1, vidas 3, mario chico, fase 0
+  paso  2016: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2357: entra a 8-3, vidas 3, mario chico, fase 0
+  paso  2633: pierde una vida en 8-3, x 2936 (reaparece en x 40)
+  paso  2684: pierde una vida en 8-3, x 264 (reaparece en x 40)
+  paso  2734: pierde una vida en 8-3, x 253 (reaparece en x 259)
+{"semilla": 59, "resultado": "game over", "ultimoNivel": "8-3", "vidas": 256, "pasos": 2735, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 509}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 329}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 341}, {"nivel": "8-3", "pasos": 378}], "segundos": 61}
+  paso     0: entra a 1-1, vidas 3, mario chico, fase 1
+  paso   277: entra a 1-2, vidas 3, mario chico, fase 3
+  paso   618: entra a 4-1, vidas 3, mario chico, fase 2
+  paso   963: entra a 4-2, vidas 3, mario chico, fase 1
+  paso  1307: entra a 8-1, vidas 3, mario chico, fase 2
+  paso  1863: entra a 8-2, vidas 3, mario chico, fase 1
+  paso  2142: pierde una vida en 8-2, x 2770 (reaparece en x 40)
+  paso  2478: entra a 8-3, vidas 2, mario chico, fase 2
+  paso  2795: entra a 8-4, vidas 2, mario chico, fase 1
+{"semilla": 60, "resultado": "detenida", "ultimoNivel": "8-4", "vidas": 2, "pasos": 2795, "tramos": [{"nivel": "1-1", "pasos": 277}, {"nivel": "1-2", "pasos": 341}, {"nivel": "4-1", "pasos": 345}, {"nivel": "4-2", "pasos": 344}, {"nivel": "8-1", "pasos": 556}, {"nivel": "8-2", "pasos": 615}, {"nivel": "8-3", "pasos": 317}, {"nivel": "8-4", "pasos": 0}], "segundos": 104}

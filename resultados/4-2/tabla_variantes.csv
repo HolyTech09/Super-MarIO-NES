@@ -1,0 +1,5 @@
+﻿variante,etiqueta,epocas,gamma,pasosHastaDominar,minutosHastaDominar,pasosEntrenados,exitoFinal
+base,"10 épocas, gamma 0.98, currículo (base)",10,0.98,39200004,123.9,47500008,0.64
+semilla100,"10 épocas, gamma 0.98, currículo",10,0.98,,,44600004,0.74
+umbral35,"10 épocas, gamma 0.98, currículo",10,0.98,,,27800004,0.41
+umbral35b,"10 épocas, gamma 0.98, currículo",10,0.98,,,32000004,0.16

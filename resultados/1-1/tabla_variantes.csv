@@ -1,0 +1,5 @@
+﻿variante,etiqueta,epocas,gamma,pasosHastaDominar,minutosHastaDominar,pasosEntrenados,exitoFinal
+epocas3,"3 épocas, gamma 0.9",3,0.9,2400000,75.1,2400000,0.97
+epocas5,"5 épocas, gamma 0.9",5,0.9,2700000,82.3,2700000,0.95
+base,"10 épocas, gamma 0.9 (base)",10,0.9,1700000,37.3,1700000,0.96
+epocas20,"20 épocas, gamma 0.9",20,0.9,,,3000000,0.82
