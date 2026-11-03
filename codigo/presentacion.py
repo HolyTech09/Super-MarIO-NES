@@ -67,7 +67,6 @@ def crearControl(botones):
     imagen = Image.new('RGBA', (420, 160), (0, 0, 0, 0))
     d = ImageDraw.Draw(imagen)
     d.rectangle((0, 0, 419, 159), fill=(215, 215, 215, a), outline=(90, 90, 90, 220), width=2)
-    d.line((12, 30, 407, 30), fill=(90, 90, 90, 200), width=1)
 
     cx, cy, brazo, grueso = 85, 90, 40, 26
     negro = (10, 10, 10, 235)
@@ -91,7 +90,6 @@ def crearControl(botones):
         relleno = colorPresionado if texto in botones else (190, 30, 30, 235)
         d.ellipse((x - 22, 68, x + 22, 112), fill=relleno, outline=(10, 10, 10, 235), width=2)
         d.text((x - 5, 118), texto, fill=(200, 40, 40, 255), font=fuente(16))
-    d.text((14, 6), 'Control del agente', fill=(20, 20, 20, 255), font=letra)
     return imagen
 
 
@@ -166,7 +164,7 @@ class Presentacion:
 
     def construirInterfaz(self, determinista):
         self.raiz = tk.Tk()
-        self.raiz.title('Super Mario Bros con aprendizaje por refuerzo (PPO)')
+        self.raiz.title('Super MarI/O NES')
         self.raiz.resizable(False, False)
         self.raiz.protocol('WM_DELETE_WINDOW', self.cerrar)
         if self.escritor or self.capturas:
@@ -177,14 +175,13 @@ class Presentacion:
         estado = ttk.LabelFrame(izquierda, text='Estado', padding=8)
         estado.pack(fill='x')
         self.valores = {}
-        for i, etiqueta in enumerate(['Nivel', 'Episodio', 'Completados', 'Decisiones', 'Posición x', 'Tiempo',
-                                      'Vidas', 'Resultado']):
+        for i, etiqueta in enumerate(['Nivel', 'Vidas', 'Tiempo', 'Resultado']):
             ttk.Label(estado, text=etiqueta + ':').grid(row=i, column=0, sticky='w', pady=1)
             self.valores[etiqueta] = ttk.Label(estado, text='-', width=18)
             self.valores[etiqueta].grid(row=i, column=1, sticky='w', padx=(8, 0))
         self.valores['Nivel'].configure(text=self.nivel)
 
-        vista = ttk.LabelFrame(izquierda, text='Lo que ve la red (4 cuadros de 84 x 84)', padding=8)
+        vista = ttk.LabelFrame(izquierda, text='Lo que ve la red', padding=8)
         vista.pack(fill='x', pady=(8, 0))
         self.fotosVista, self.etiquetasVista = [], []
         for k in range(cuadrosApilados):
@@ -193,8 +190,6 @@ class Presentacion:
             etiqueta.grid(row=k // 2, column=k % 2, padx=2, pady=2)
             self.fotosVista.append(foto)
             self.etiquetasVista.append(etiqueta)
-        ttk.Label(vista, text='El último cuadro es el de abajo a la derecha.').grid(row=2, column=0, columnspan=2,
-                                                                                     sticky='w', pady=(4, 0))
 
         self.fotoJuego = ImageTk.PhotoImage('RGB', (256 * escalaJuego, 240 * escalaJuego))
         juego = ttk.Label(self.raiz, image=self.fotoJuego, relief='sunken')
@@ -204,8 +199,6 @@ class Presentacion:
         derecha.grid(row=0, column=2, sticky='n')
         decision = ttk.LabelFrame(derecha, text='Decisión de la red', padding=8)
         decision.pack(fill='x')
-        ttk.Label(decision, text='Probabilidad de cada acción:').grid(row=0, column=0, columnspan=3, sticky='w',
-                                                                      pady=(0, 6))
         self.barras, self.porcentajes, self.nombres = [], [], []
         for i, nombre in enumerate(nombresAcciones):
             etiqueta = ttk.Label(decision, text=nombre, width=17)
@@ -287,10 +280,6 @@ class Presentacion:
         self.fotoJuego.paste(imagen.convert('RGB'))
 
     def actualizarPaneles(self, info):
-        self.valores['Episodio'].configure(text=str(self.episodio))
-        self.valores['Completados'].configure(text=str(self.exitos))
-        self.valores['Decisiones'].configure(text=str(self.pasos))
-        self.valores['Posición x'].configure(text=str(info.get('x_pos', '-')))
         self.valores['Tiempo'].configure(text=str(info.get('time', '-')))
         # la ram guarda 2, 1, 0 para las tres vidas
         self.valores['Vidas'].configure(text=str(info['life'] + 1) if 'life' in info else '-')
@@ -382,7 +371,7 @@ class Presentacion:
         self.obs = self.vec.reset()
         self.capturasEpisodio = []
         self.valores['Resultado'].configure(text='jugando')
-        self.barraEstado.configure(text=f'Episodio {self.episodio} en curso')
+        self.barraEstado.configure(text='Jugando')
         info = {}
         while not (self.salir or self.reiniciar):
             self.accion = self.decidir()
@@ -402,7 +391,7 @@ class Presentacion:
                 self.actualizarPaneles(info)
                 resultado = 'nivel completado' if exito else 'no lo logró'
                 self.valores['Resultado'].configure(text=resultado)
-                self.barraEstado.configure(text=f'Episodio {self.episodio}: {resultado}')
+                self.barraEstado.configure(text=resultado)
                 for k in range(int(segundosEntreEpisodios * cuadrosPorSegundo)):
                     if self.salir or self.reiniciar:
                         break
@@ -421,7 +410,7 @@ class Presentacion:
         self.pasos = 0
         self.reiniciar = False
         self.valores['Resultado'].configure(text='jugando')
-        self.barraEstado.configure(text=f'Corrida {self.episodio}: ruta completa con un modelo por nivel')
+        self.barraEstado.configure(text='Jugando')
 
         def elegir(modelo, obs, nivelActual, info):
             self.modelo, self.obs, self.nivel = modelo, obs, nivelActual
@@ -447,7 +436,7 @@ class Presentacion:
         self.valores['Nivel'].configure(text=self.nivel)
         texto = f"{resultado['resultado']} en {resultado['ultimoNivel']}"
         self.valores['Resultado'].configure(text=texto)
-        self.barraEstado.configure(text=f'Corrida {self.episodio}: {texto}')
+        self.barraEstado.configure(text=texto)
         for _ in range(int(segundosEntreEpisodios * cuadrosPorSegundo)):
             if self.salir or self.reiniciar:
                 break
