@@ -165,7 +165,7 @@ Alternativa: la semilla 22 con el 8-4 anterior (copiar `finales/anteriores/8-4_s
    - [ ] **Ensayo de la exposición** con `PIA/exposicion.bat` desde esta PC, con video de respaldo listo.
    - [x] **Auditoría del equipo** (3 de noviembre): todo bien, sin ajustes pedidos.
    - [x] **Limpieza final del código** (3 de noviembre): se quitó `--desdeFoto` de `presentacion.py` y se recapturó 8-4 con interfaz desde el inicio real.
-   - [ ] **Commit final** (repo privado https://github.com/HolyTech09/Super-MarIO-NES, rama main).
+   - [x] **Commit final** (3 de noviembre, `5407728`; repo privado https://github.com/HolyTech09/Super-MarIO-NES, rama main).
    - [ ] **Al final de todo, la documentación maestra final:** el reporte en .docx con la skill tareas-uanl, con el material de `hallazgos.md` y `decisiones_del_proyecto.md`. Aclarar que la semilla de la corrida se eligió (sección 3 de `hallazgos.md`). El reporte no se empieza antes de la retro.
    - [ ] Opcional: seguir mejorando 8-4 desde `experimentos/8-4/*/pasos_94300008.zip` sin tocar `finales/8-4.zip`.
 
