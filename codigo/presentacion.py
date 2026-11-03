@@ -22,9 +22,8 @@ fpsVideo = 30
 # capturas de la ventana para la documentacion: una cada tantas decisiones, y al final se eligen las repartidas
 capturasCada = 20
 capturasPorNivel = 6
-intentosCapturas = 10
-# mientras 8-4 no gane desde el inicio se puede arrancar en una foto de la demo (--desdeFoto)
-demoPorNivel = {'8-4': '20261023_113955_exito.npz'}
+# 8-4 gana ~9% desde el inicio: con 30 intentos la probabilidad de capturar uno completado es ~94%
+intentosCapturas = 30
 # corrida de la exposicion (27 de octubre): con estos modelos de finales/ (primeros 16 digitos del sha256) y la semilla 85
 # se rescata a Peach sin perder vidas. si cambia un modelo, la semilla deja de servir; al cargar se avisa y al terminar
 # se comparan las acciones con la corrida de referencia
@@ -36,7 +35,6 @@ huellasModelos = {'1-1': 'A624A2D92CECEB09', '1-2': 'FE4C63D21DB8D73C', '4-1': '
 
 carpetaRaiz = Path(__file__).resolve().parent.parent
 carpetaModelos = carpetaRaiz / 'modelos'
-carpetaDemos = carpetaRaiz / 'demostraciones'
 carpetaCapturas = carpetaRaiz / 'documentacion' / 'capturas_interfaz'
 
 nombresAcciones = ['nada', 'derecha', 'derecha + A', 'derecha + B', 'derecha + A + B', 'A',
@@ -99,7 +97,7 @@ def crearControl(botones):
 
 class Presentacion:
     def __init__(self, rutaModelo, nivelJuego, determinista, rutaVideo=None, corrida=False, capturas=False,
-                 indiceFoto=None, semilla=None):
+                 semilla=None):
         import torch
         from gym_super_mario_bros.actions import COMPLEX_MOVEMENT
         from stable_baselines3 import PPO
@@ -134,10 +132,7 @@ class Presentacion:
         else:
             dispositivo = 'cuda' if torch.cuda.is_available() else 'cpu'
             self.modelo = PPO.load(rutaModelo, device=dispositivo)
-            if indiceFoto is None:
-                fabrica = lambda: crearEntorno(nivelJuego, limiteSinAvance=0)
-            else:
-                fabrica = lambda: entornoDesdeFoto(crearEntorno, nivelJuego, indiceFoto)
+            fabrica = lambda: crearEntorno(nivelJuego, limiteSinAvance=0)
             self.vec = VecFrameStack(DummyVecEnv([fabrica]), cuadrosApilados)
             envJuego = self.vec.envs[0]
             while not isinstance(envJuego, MarioPreprocesado):
@@ -377,7 +372,7 @@ class Presentacion:
         self.probs = probabilidades[0].cpu().numpy()
         if determinista:
             return int(np.argmax(self.probs))
-        # el mismo sorteo que corridaCompleta.muestrearConTemperatura, para que la semilla dé la misma corrida
+        # el mismo sorteo que corridaCompleta.muestrearConTemperatura, para que la semilla de la misma corrida
         return int(self.torch.multinomial(probabilidades, 1)[0, 0])
 
     def jugarEpisodio(self):
@@ -480,19 +475,6 @@ class Presentacion:
         self.raiz.destroy()
 
 
-def entornoDesdeFoto(crearEntorno, nivelJuego, indice):
-    # cada episodio arranca en la misma foto de la demo, sin pasar por el sorteo de arranques del curriculo
-    acciones = np.load(carpetaDemos / nivelJuego / demoPorNivel[nivelJuego])['acciones']
-    env = crearEntorno(nivelJuego, limiteSinAvance=0, accionesDemo=acciones, entradasRuta=False)
-    meta, foto = env.env, env.fotos[indice]
-
-    def reiniciar(**kwargs):
-        meta.reset(**kwargs)
-        return meta.reiniciarDesde(foto)
-
-    env.reset = reiniciar
-    return env
-
 
 def main():
     parser = argparse.ArgumentParser(description='Muestra al agente jugando con el control y lo que ve la red.')
@@ -504,7 +486,6 @@ def main():
     parser.add_argument('--corrida', action='store_true', help='juega la ruta completa con un modelo por nivel')
     parser.add_argument('--capturas', action='store_true',
                         help='guarda capturas de la ventana del primer episodio completado en documentacion/capturas_interfaz')
-    parser.add_argument('--desdeFoto', type=int, help='arranca cada episodio en esta foto de la demo del nivel')
     parser.add_argument('--semilla', type=int,
                         help='con --corrida --estocastica repite la corrida de corridaCompleta.py con esa semilla (en cpu)')
     args = parser.parse_args()
@@ -517,7 +498,7 @@ def main():
     # la semilla solo tiene sentido con la politica estocastica
     determinista = not (args.estocastica or args.semilla is not None)
     Presentacion(rutaModelo, args.nivel, determinista, args.video, args.corrida, args.capturas,
-                 args.desdeFoto, args.semilla).correr(episodios)
+                 args.semilla).correr(episodios)
 
 
 if __name__ == '__main__':

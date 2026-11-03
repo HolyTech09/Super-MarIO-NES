@@ -119,7 +119,7 @@ En `PIA/codigo`, ejecutado con `..\.venv\Scripts\python.exe` desde esa carpeta:
   - Con `--corrida` juega la ruta completa cambiando de modelo.
   - Con `--video archivo.mp4` graba la ventana a 30 fps mientras juega. Todavía no tiene sonido: nes-py no emula el audio del NES; las opciones están en la conversación del 22 de octubre (película para FCEUX, o efectos disparados desde la RAM, por ejemplo 0xF1 para el salto).
   - Sin `--modelo` usa `modelos/finales/<nivel>.zip` y, si no existe, `mejor.zip`.
-  - Con `--capturas` juega hasta completar el nivel y guarda 6 capturas de la ventana en `PIA/documentacion/capturas_interfaz/<nivel>_<k>.png`; la última muestra el resultado. Con `--desdeFoto N` cada episodio arranca en la foto N de la demo (8-4 usa la 140 mientras no gane desde el inicio). Para la documentación Irving prefirió estas capturas: con el control y las probabilidades se ve que juega el agente.
+  - Con `--capturas` juega hasta completar el nivel y guarda 6 capturas de la ventana en `PIA/documentacion/capturas_interfaz/<nivel>_<k>.png`; la última muestra el resultado. 8-4 se captura desde el inicio real (hasta 30 intentos). Para la documentación Irving prefirió estas capturas: con el control y las probabilidades se ve que juega el agente.
 - `capturas.py [niveles]`: capturas de solo el juego, el mosaico de la ruta y la figura de lo que ve la red (`PIA/documentacion/capturas/`).
 
 ## Próximos pasos
@@ -163,9 +163,9 @@ Alternativa: la semilla 22 con el 8-4 anterior (copiar `finales/anteriores/8-4_s
    - [x] **Sonido** (29 de octubre): `codigo/sonido.py` lee los búferes de sonido de la RAM (0xF1-0xF3, 0x7B1) y dispara efectos propios sintetizados, sin audio de Nintendo; en vivo con pygame. Videos: `videos/corrida_completa_sonido.mp4` (juego) y `videos/corrida_interfaz_semilla85_sonido.mp4` (ventana de la exposición, con el control y las probabilidades). Ambas corridas idénticas a la referencia. Grabar la ventana la hace más lenta; sin `--video` va en tiempo real.
    - [ ] ~~Sonido~~ (ver arriba) para la presentación y el video de respaldo (nes-py no emula audio: efectos disparados desde la RAM o película para FCEUX; ver la conversación del 22 de octubre). No debe cambiar la corrida de la semilla 85.
    - [ ] **Ensayo de la exposición** con `PIA/exposicion.bat` desde esta PC, con video de respaldo listo.
-   - [ ] **Auditoría del equipo:** Irving le pasa el proyecto a otro integrante para una auditoría retroalimentativa.
-   - [ ] **Ajustes según la retro** y otros ajustes que salgan.
-   - [ ] **Commit de todo** (instalar Git requiere el OK de Irving).
+   - [x] **Auditoría del equipo** (3 de noviembre): todo bien, sin ajustes pedidos.
+   - [x] **Limpieza final del código** (3 de noviembre): se quitó `--desdeFoto` de `presentacion.py` y se recapturó 8-4 con interfaz desde el inicio real.
+   - [ ] **Commit final** (repo privado https://github.com/HolyTech09/Super-MarIO-NES, rama main).
    - [ ] **Al final de todo, la documentación maestra final:** el reporte en .docx con la skill tareas-uanl, con el material de `hallazgos.md` y `decisiones_del_proyecto.md`. Aclarar que la semilla de la corrida se eligió (sección 3 de `hallazgos.md`). El reporte no se empieza antes de la retro.
    - [ ] Opcional: seguir mejorando 8-4 desde `experimentos/8-4/*/pasos_94300008.zip` sin tocar `finales/8-4.zip`.
 
