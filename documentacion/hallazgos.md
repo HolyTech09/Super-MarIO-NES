@@ -191,7 +191,7 @@ Al 30 de octubre, el proyecto ocupa ~47 GB en disco:
 | `videos/` | 0.4 GB | videos de demos y corridas |
 | `registros/` | 66 MB | bitácoras de entrenamiento y evaluación |
 
-Los 8 modelos finales que juegan la ruta completa pesan solo ~170 MB. El resto es el rastro de la experimentación: ~307 millones de pasos solo en el linaje de los 8 modelos finales (más las corridas paralelas y variantes), con checkpoints frecuentes porque la política oscila entre checkpoints cercanos (en 8-2: 40%, 81% y 46%) y hubo que elegir el mejor con evaluaciones independientes.
+Los 8 modelos finales que juegan la ruta completa pesan solo ~170 MB. El resto es el rastro de la experimentación: ~307 millones de pasos solo en el linaje de los 8 modelos finales (más las corridas paralelas y variantes), con checkpoints frecuentes porque la política oscila entre checkpoints cercanos (en 8-2: 40%, 81% y 46%) y hubo que elegir el mejor con evaluaciones independientes. En total fueron 2105 checkpoints (41 GB); 8-4 solo se llevó 830 (16 GB). El 3 de noviembre se borraron los intermedios; su inventario completo quedó en `inventario_experimentos.md` y `inventario_checkpoints.csv`.
 
 ## 3. Corrida completa (prueba del 24 de octubre)
 

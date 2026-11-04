@@ -1,4 +1,5 @@
 import argparse
+from collections import Counter
 import ctypes
 import hashlib
 import json
@@ -28,6 +29,8 @@ intentosCapturas = 30
 # se rescata a Peach sin perder vidas. si cambia un modelo, la semilla deja de servir; al cargar se avisa y al terminar
 # se comparan las acciones con la corrida de referencia
 semillaExposicion = 85
+# exito de cada modelo de finales/ desde el inicio del nivel aislado (96 partidas, 29 de octubre)
+exitoPorNivel = {'1-1': 96, '1-2': 96, '4-1': 84, '4-2': 77, '8-1': 73, '8-2': 85, '8-3': 69, '8-4': 9}
 corridaReferencia = 'corridas/20261027_181528.json'
 huellasModelos = {'1-1': 'A624A2D92CECEB09', '1-2': 'FE4C63D21DB8D73C', '4-1': '17DA4E752CFDF894',
                   '4-2': '7279D7C9760BE6CC', '8-1': '01C91A4695DCB787', '8-2': '43F9F6FCB5FC3E09',
@@ -149,6 +152,7 @@ class Presentacion:
         self.salir = self.pausa = self.reiniciar = False
         self.siguienteCuadro = time.perf_counter()
         self.cuadrosJugados = 0
+        self.reiniciarNumeros()
 
         self.escritor = None
         if rutaVideo:
@@ -190,6 +194,15 @@ class Presentacion:
             etiqueta.grid(row=k // 2, column=k % 2, padx=2, pady=2)
             self.fotosVista.append(foto)
             self.etiquetasVista.append(etiqueta)
+
+        numeros = ttk.LabelFrame(izquierda, text='Números', padding=8)
+        numeros.pack(fill='x', pady=(8, 0))
+        self.numeros = {}
+        for i, etiqueta in enumerate(['Decisiones', 'Tiempo de juego', 'Saltos', 'Confianza', 'Acción más usada',
+                                      'Entrenamiento', 'Éxito del nivel']):
+            ttk.Label(numeros, text=etiqueta + ':').grid(row=i, column=0, sticky='w', pady=1)
+            self.numeros[etiqueta] = ttk.Label(numeros, text='-', width=18)
+            self.numeros[etiqueta].grid(row=i, column=1, sticky='w', padx=(8, 0))
 
         self.fotoJuego = ImageTk.PhotoImage('RGB', (256 * escalaJuego, 240 * escalaJuego))
         juego = ttk.Label(self.raiz, image=self.fotoJuego, relief='sunken')
@@ -284,6 +297,19 @@ class Presentacion:
         # la ram guarda 2, 1, 0 para las tres vidas
         self.valores['Vidas'].configure(text=str(info['life'] + 1) if 'life' in info else '-')
         self.valores['Nivel'].configure(text=self.nivel)
+        segundos = self.cuadrosCorrida / cuadrosPorSegundo
+        self.numeros['Decisiones'].configure(text=str(sum(self.conteoAcciones.values())))
+        self.numeros['Tiempo de juego'].configure(text=f'{int(segundos // 60)}:{segundos % 60:04.1f}')
+        self.numeros['Saltos'].configure(text=str(self.saltos))
+        self.numeros['Confianza'].configure(text=f'{100 * max(self.probs):.0f} %')
+        if self.conteoAcciones:
+            accion, veces = self.conteoAcciones.most_common(1)[0]
+            total = sum(self.conteoAcciones.values())
+            self.numeros['Acción más usada'].configure(text=f'{nombresAcciones[accion]} ({100 * veces / total:.0f} %)')
+        if getattr(self, 'modelo', None) is not None:
+            self.numeros['Entrenamiento'].configure(text=f'{self.modelo.num_timesteps / 1e6:.1f} M de pasos')
+        if self.nivel in exitoPorNivel:
+            self.numeros['Éxito del nivel'].configure(text=f'{exitoPorNivel[self.nivel]} % de partidas')
         for i, p in enumerate(self.probs):
             self.barras[i].configure(value=100 * p)
             self.porcentajes[i].configure(text=f'{100 * p:.1f} %')
@@ -343,6 +369,8 @@ class Presentacion:
         if self.salir:
             return
         self.ultimoCuadro = self.nes.screen.copy()
+        self.cuadrosCorrida += 1
+        self.saltos += self.detectorNumeros.eventos(self.nes.ram).count('salto')
         if self.reproductor:
             self.reproductor.alCuadro(self.nes.ram)
         if self.escritor and self.grabadorSonido is None:
@@ -353,6 +381,13 @@ class Presentacion:
         self.pintarJuego(self.ultimoCuadro)
         self.esperarCuadro()
 
+    def reiniciarNumeros(self):
+        from sonido import Detector
+        self.conteoAcciones = Counter()
+        self.cuadrosCorrida = 0
+        self.saltos = 0
+        self.detectorNumeros = Detector()
+
     def decidir(self):
         # el panel muestra las probabilidades con las que de verdad se sortea (afiladas en los niveles con temperatura)
         determinista = self.varDeterminista.get()
@@ -360,13 +395,17 @@ class Presentacion:
         probabilidades = self.probabilidadesAfiladas(self.modelo, self.obs, temperatura)
         self.probs = probabilidades[0].cpu().numpy()
         if determinista:
-            return int(np.argmax(self.probs))
-        # el mismo sorteo que corridaCompleta.muestrearConTemperatura, para que la semilla de la misma corrida
-        return int(self.torch.multinomial(probabilidades, 1)[0, 0])
+            accion = int(np.argmax(self.probs))
+        else:
+            # el mismo sorteo que corridaCompleta.muestrearConTemperatura, para que la semilla de la misma corrida
+            accion = int(self.torch.multinomial(probabilidades, 1)[0, 0])
+        self.conteoAcciones[accion] += 1
+        return accion
 
     def jugarEpisodio(self):
         self.episodio += 1
         self.pasos = 0
+        self.reiniciarNumeros()
         self.reiniciar = False
         self.obs = self.vec.reset()
         self.capturasEpisodio = []
@@ -408,6 +447,7 @@ class Presentacion:
     def jugarCorrida(self):
         self.episodio += 1
         self.pasos = 0
+        self.reiniciarNumeros()
         self.reiniciar = False
         self.valores['Resultado'].configure(text='jugando')
         self.barraEstado.configure(text='Jugando')
