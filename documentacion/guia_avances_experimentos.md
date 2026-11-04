@@ -54,4 +54,5 @@ Costo: ~307 millones de pasos de entrenamiento y 2105 checkpoints (41 GB) en tot
 - `resultados/resumen_niveles.png`: resumen de todos los niveles.
 - `capturas_interfaz/`: capturas de la ventana del agente jugando cada nivel.
 - `capturas/`: mosaico de la ruta y figura de lo que ve la red.
-- `corrida_completa_sonido_ligero.mp4`: la corrida completa con sonido (si viene en el paquete).
+- `videos/corrida_interfaz_semilla85_sonido_ligero.mp4`: la corrida completa en la ventana de la exposición, con sonido.
+- `videos/corrida_completa_sonido_ligero.mp4`: la misma corrida, solo el juego.
