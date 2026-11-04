@@ -32,9 +32,9 @@ Cada uno con su resultado; el detalle y las gráficas están en `hallazgos.md` (
 5. **Errores de recompensa:** siete errores de diseño encontrados viendo dónde fallaba el agente. Sección 2.1.
 6. **Imitación de partidas humanas:** empeoró 4-2 (copiaba pausas), pero resolvió el tubo oculto de 8-4. Secciones 2.4 y 2.10.
 7. **Memoria de la fase de los enemigos:** el agente memorizaba tiempos; se corrigió esperando al azar al inicio. Sección 2.7.
-8. **Temperatura al muestrear:** la misma red gana 7-26 puntos más eligiendo con temperatura 0.5. Sección 2.8.
+8. **Temperatura al muestrear:** la misma red gana 4-26 puntos más eligiendo con temperatura 0.5. Sección 2.8.
 9. **Fase de los cuadros:** un solo cuadro de desfase tumbaba al agente en el juego completo. Sección 2.9.
-10. **8-4 dentro del juego completo:** entrenar desde las entradas reales de la ruta duplicó cuántas veces llega al tubo clave (25 contra 7 de 62). Sección 2.11.
+10. **8-4 dentro del juego completo:** entrenar desde las entradas reales de la ruta más que triplicó cuántas veces llega al tubo clave (25 contra 7 de 62). Sección 2.11.
 
 ## Primeros resultados
 

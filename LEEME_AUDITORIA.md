@@ -2,6 +2,8 @@
 
 PPO con red convolucional sobre la imagen del juego, un modelo por nivel, siguiendo la ruta 1-1 → 1-2 (warp) → 4-1 → 4-2 (enredadera) → 8-1 → 8-2 → 8-3 → 8-4. Con la semilla 85, la corrida completa rescata a Peach sin perder vidas.
 
+> **Nota (4 de noviembre):** la auditoría del equipo ya se hizo el 3 de noviembre. Resultado: todo bien, sin ajustes. Este archivo queda como guía para montar y correr el proyecto.
+
 ## Por dónde empezar
 
 1. `CLAUDE.md`: estado del proyecto, herramientas, convenciones y to-do maestro (sección "Próximos pasos").
@@ -12,7 +14,7 @@ PPO con red convolucional sobre la imagen del juego, un modelo por nivel, siguie
 ## Qué incluye este paquete y qué no
 
 - Incluye: `codigo/`, `documentacion/`, `resultados/` (gráficas), `registros/` (bitácoras de entrenamiento y evaluación), `corridas/` (acciones de las corridas completas), `demostraciones/`, `modelos/finales/` (los 8 modelos de la exposición), `experimentos/8-4/busquedaSemillas/` (búsqueda de la semilla) y dos videos.
-- No incluye: el entorno virtual `.venv` (~5 GB), los checkpoints intermedios de `modelos/<nivel>/` (~31 GB) ni el resto de `experimentos/` (~11 GB). Las gráficas de `resultados/` ya están generadas a partir de ellos.
+- No incluye: el entorno virtual `.venv` (~5 GB) ni los checkpoints intermedios de `modelos/<nivel>/` y de `experimentos/`. Después de la auditoría, el 3 de noviembre, esos 2105 checkpoints (41 GB) se movieron fuera y se borraron; su lista está en `documentacion/inventario_experimentos.md` e `inventario_checkpoints.csv` (ver `hallazgos.md` 2.12). Las gráficas de `resultados/` ya estaban generadas a partir de ellos.
 
 ## Cómo montarlo
 
@@ -33,7 +35,13 @@ cd codigo
 ..\.venv\Scripts\python.exe presentacion.py --nivel 1-1 --estocastica
 ```
 
-Corrida completa: `..\.venv\Scripts\python.exe presentacion.py --corrida --semilla 85` (o `exposicion.bat`). Al terminar, la consola dice si fue idéntica a la corrida de referencia.
+Corrida completa: `..\.venv\Scripts\python.exe presentacion.py --corrida --semilla 85` (o `exposicion.bat`). Dura unos 6 minutos. Al terminar, la consola dice si fue idéntica a la corrida de referencia.
+
+La ventana se llama "Super MarI/O NES". Muestra el juego con el control, los paneles Estado (Nivel, Vidas, Tiempo, Resultado), Lo que ve la red, Decisión de la red y Números (Decisiones, Tiempo de juego, Saltos, Confianza, Acción más usada, Entrenamiento en millones de pasos y Éxito del nivel). La barra de estado dice "Jugando" o el resultado. Tiene sonido en vivo.
+
+## Cómo se expone (12 de noviembre)
+
+Por Microsoft Teams: Irving comparte la pantalla desde la PC de entrenamiento y corre `exposicion.bat`. Al compartir hay que activar "Incluir sonido del equipo" para que se escuchen los efectos. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4`.
 
 ## Advertencias para la auditoría
 

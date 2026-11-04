@@ -23,18 +23,18 @@ El registro completo de decisiones, con tablas, riesgos, calendario y fuentes ve
 
 - Python 3.14.7 (decidido el 22 de octubre; la PC no tiene 3.13). El 1-1 se entrena con Stable-Baselines3 como línea base.
 
-## Pendientes por decidir
+## Pendientes que ya se resolvieron
 
-- PPO programado por el equipo o con Stable-Baselines3 para el resto de los niveles.
-- Si 1-2 también necesita demostraciones grabadas.
-- Fecha para activar el respaldo de ajedrez; la propuesta es el 29 de octubre si el 1-1 no sale.
+- Todos los niveles se entrenaron con el PPO de Stable-Baselines3.
+- 1-2 no necesitó partidas de Irving: usa la demo del explorador.
+- El respaldo de ajedrez no se activó: el 1-1 salió a tiempo.
 
 ## Calendario
 
 - 19 al 25 de octubre de 2026: marco teórico, lenguaje y librerías.
 - 26 de octubre al 5 de noviembre: desarrollo, entrenamiento y pruebas.
 - 6 al 11 de noviembre: documentación.
-- 12 de noviembre: presentación.
+- 12 de noviembre: presentación por Microsoft Teams. Irving comparte la pantalla desde esta PC corriendo `exposicion.bat`; al compartir hay que activar "Incluir sonido del equipo" para que se escuchen los efectos. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4`.
 
 ## Hardware
 
@@ -98,7 +98,7 @@ En `PIA/codigo`, ejecutado con `..\.venv\Scripts\python.exe` desde esa carpeta:
   - Sobrescribe la tabla del nivel; para comparar modelos sueltos sin tocarla, usar `compararModelos.py <nivel> a.zip b.zip` (48 partidas en CPU; `--partidas 96` para confirmar y `--temperaturas 1 0.7 0.5` para medir el muestreo afilado).
 - `corridaCompleta.py` alinea la fase de los cuadros al empezar cada nivel y al reaparecer: espera sin acción hasta que arranca el contador de la música (RAM 0x7B4) y, si al terminar los pasos es par, espera un cuadro. Sin esto, la ruta completa fallaba en puntos fijos (`hallazgos.md` 2.9).
 - Memoria: con 4 entrenamientos de 12 entornos queda poca memoria virtual; correr una sola prueba a la vez a su lado (el 26 de octubre se cayó una corrida del 8-4).
-- `corridaCompleta.py` y `presentacion.py` muestrean con `temperaturaPorNivel` (logits / temperatura) en la política estocástica: 0.5 en los siete niveles medidos (sube cada nivel 7-26 puntos), 8-4 en 1 hasta medirlo. Cambiarla solo con una medición de `compararModelos.py --temperaturas`.
+- `corridaCompleta.py` y `presentacion.py` muestrean con `temperaturaPorNivel` (logits / temperatura) en la política estocástica: 0.5 en los siete niveles medidos (sube cada nivel 4-26 puntos) y 8-4 en 1, que ya no se cambia porque la semilla 85 depende de eso. Cambiarla solo con una medición de `compararModelos.py --temperaturas`.
 - `modelos/finales/<nivel>.zip`: el modelo elegido de cada nivel por evaluación independiente. `corridaCompleta.py` lo usa antes que `mejor.zip`, porque `mejor.zip` cambia o se mueve a `anteriores/` mientras el nivel entrena.
 - `graficas.py [niveles]`: genera en `PIA/resultados/<nivel>/` las gráficas PNG y las tablas CSV y Markdown:
   - éxito y recompensa durante el entrenamiento, y las métricas internas de PPO por actualización;
@@ -115,27 +115,29 @@ En `PIA/codigo`, ejecutado con `..\.venv\Scripts\python.exe` desde esa carpeta:
 - `repetirDemo.py archivo.npz --video`: reproduce una demostración y comprueba que sale idéntica.
 - `presentacion.py --nivel 1-1` o `--corrida`: ventana de tkinter con componentes estándar, porque Irving pidió un diseño sencillo y no "de IA".
   - Juego a 60 fps con un control de NES plano y semitransparente; los botones presionados se pintan del azul de selección de Windows.
-  - Paneles: Estado, Lo que ve la red y Decisión de la red, con barras de progreso; botones Pausa, Reiniciar y Salir, y barra de estado.
+  - La ventana se llama "Super MarI/O NES".
+  - Paneles: Estado (solo Nivel, Vidas, Tiempo y Resultado), Números (abajo a la izquierda: decisiones, tiempo de juego, saltos, confianza, acción más usada, millones de pasos de entrenamiento del modelo y éxito del nivel), Lo que ve la red y Decisión de la red, con barras de progreso; botones Pausa, Reiniciar y Salir, y barra de estado que dice "Jugando" o el resultado.
   - Con `--corrida` juega la ruta completa cambiando de modelo.
-  - Con `--video archivo.mp4` graba la ventana a 30 fps mientras juega. Todavía no tiene sonido: nes-py no emula el audio del NES; las opciones están en la conversación del 22 de octubre (película para FCEUX, o efectos disparados desde la RAM, por ejemplo 0xF1 para el salto).
+  - Sonido en vivo con `codigo/sonido.py` (efectos propios disparados desde la RAM, sin audio de Nintendo).
+  - Con `--video archivo.mp4` graba la ventana a 30 fps mientras juega y mezcla la pista de sonido con ffmpeg.
   - Sin `--modelo` usa `modelos/finales/<nivel>.zip` y, si no existe, `mejor.zip`.
-  - Con `--capturas` juega hasta completar el nivel y guarda 6 capturas de la ventana en `PIA/documentacion/capturas_interfaz/<nivel>_<k>.png`; la última muestra el resultado. 8-4 se captura desde el inicio real (hasta 30 intentos). Para la documentación Irving prefirió estas capturas: con el control y las probabilidades se ve que juega el agente.
+  - Con `--capturas` juega hasta completar el nivel y guarda 6 capturas de la ventana en `PIA/documentacion/capturas_interfaz/<nivel>_<k>.png` (las de antes del 3 de noviembre están en `anteriores/`); la última muestra el resultado. 8-4 se captura desde el inicio real (hasta 30 intentos). Para la documentación Irving prefirió estas capturas: con el control y las probabilidades se ve que juega el agente.
 - `capturas.py [niveles]`: capturas de solo el juego, el mosaico de la ruta y la figura de lo que ve la red (`PIA/documentacion/capturas/`).
 
 ## Próximos pasos
 
-Estado al 27 de octubre, 18:45 (detalle en la sección 5.7 del registro). Modelos en `modelos/finales`, medidos con espera al azar al inicio (`compararModelos.py`):
+Números finales del 29 de octubre (detalle en la sección 1 de `hallazgos.md` y la 5.7 del registro). Modelos en `modelos/finales`, 96 partidas por nivel con espera al azar al inicio y las temperaturas de la ruta (`compararModelos.py`). Ya no se entrena ningún nivel:
 
 | Nivel | Éxito estocástico desde el inicio real | Estado |
 |---|---|---|
 | 1-1 | 96% | Listo |
-| 1-2 | 88% | Listo |
-| 4-1 | 75% | Listo |
-| 4-2 | 78% (47.0 M pasos, 144 partidas) | Listo; la corrida `_4-2_t.log` terminó sin mejorar más |
-| 8-1 | ≈ 67% | Listo |
-| 8-2 | 81% | Listo |
-| 8-3 | 57% (32.2 M pasos, 144 partidas); 71% con temperatura 0.5 | Listo. La prueba con gamma 0.98 (`_8-3_h.log`) no lo superó y se detuvo |
-| 8-4 | ~2-5% por intento de una vida en las condiciones de la ruta (1-3 de 62, semillas no vistas; el control sin arranques desde la ruta, 0 de 62). Entrenamientos detenidos el 27 de octubre a las 20:00 en `experimentos/8-4/*/pasos_94300008.zip` | `finales/8-4.zip` = `experimentos/8-4/rutaS500c/pasos_91800000.zip`, con imitación y arranques desde las entradas reales de la ruta. El anterior (84.0 M, el de la semilla 22) está en `finales/anteriores/8-4_semilla22_84000000.zip`. Diagnóstico en la sección 5.7 del registro |
+| 1-2 | 96% | Listo |
+| 4-1 | 84% | Listo |
+| 4-2 | 77% | Listo; la corrida `_4-2_t.log` terminó sin mejorar más |
+| 8-1 | 73% | Listo |
+| 8-2 | 85% | Listo |
+| 8-3 | 69% | Listo. La prueba con gamma 0.98 (`_8-3_h.log`) no lo superó y se detuvo |
+| 8-4 | 9% aislado; ~2-5% por intento de una vida en las condiciones de la ruta (1-3 de 62, semillas no vistas; el control sin arranques desde la ruta, 0 de 62). Entrenamientos detenidos el 27 de octubre entre las 20:00 y las 21:00 en `experimentos/8-4/*/pasos_94300008.zip` | `finales/8-4.zip` = `experimentos/8-4/rutaS500c/pasos_91800000.zip`, con imitación y arranques desde las entradas reales de la ruta. El anterior (84.0 M, el de la semilla 22) está en `finales/anteriores/8-4_semilla22_84000000.zip`. Diagnóstico en la sección 5.7 del registro |
 
 **Ruta completa lista, sin perder vidas (27 de octubre, 18:15):** `corridaCompleta.py --estocastica --semilla 85 --dispositivo cpu` rescata a Peach en 3353 decisiones sin perder ninguna vida. Dos corridas dieron las mismas acciones (`corridas/20261027_181528.json` y `_181959.json`). Video de respaldo: `videos/corrida_completa_semilla85.mp4`. Para la exposición: `PIA/exposicion.bat`, que ejecuta `presentacion.py --corrida --estocastica --semilla 85` con el mismo sorteo de torch en CPU. Se comprobó que imprime el mismo resultado.
 - No agregar `--episodios` ni `--video`: así Reiniciar repite la corrida.
@@ -161,17 +163,19 @@ Alternativa: la semilla 22 con el 8-4 anterior (copiar `finales/anteriores/8-4_s
    - [x] **Gráficas finales** (29 de octubre; el resumen ahora lee `registros/final_<nivel>.log` y en 8-4 se comparan las 7 variantes más recientes) de todos los niveles para el reporte (`resultados/<nivel>/`, `resultados/resumen_niveles.png`), incluidos 4-2 y 8-4.
    - [x] **Ensayo** (29 de octubre): `presentacion.py --corrida --semilla 85` en tiempo real dura 6.2 min (con carga y escena final) e imprime "Igual a la corrida de referencia".
    - [x] **Sonido** (29 de octubre): `codigo/sonido.py` lee los búferes de sonido de la RAM (0xF1-0xF3, 0x7B1) y dispara efectos propios sintetizados, sin audio de Nintendo; en vivo con pygame. Videos: `videos/corrida_completa_sonido.mp4` (juego) y `videos/corrida_interfaz_semilla85_sonido.mp4` (ventana de la exposición, con el control y las probabilidades). Ambas corridas idénticas a la referencia. Grabar la ventana la hace más lenta; sin `--video` va en tiempo real.
-   - [ ] ~~Sonido~~ (ver arriba) para la presentación y el video de respaldo (nes-py no emula audio: efectos disparados desde la RAM o película para FCEUX; ver la conversación del 22 de octubre). No debe cambiar la corrida de la semilla 85.
-   - [ ] **Ensayo de la exposición** con `PIA/exposicion.bat` desde esta PC, con video de respaldo listo.
    - [x] **Auditoría del equipo** (3 de noviembre): todo bien, sin ajustes pedidos.
    - [x] **Limpieza final del código** (3 de noviembre): se quitó `--desdeFoto` de `presentacion.py` y se recapturó 8-4 con interfaz desde el inicio real.
    - [x] **Commit final** (3 de noviembre, `5407728`; repo privado https://github.com/HolyTech09/Super-MarIO-NES, rama main).
-   - [ ] **Al final de todo, la documentación maestra final:** el reporte en .docx con la skill tareas-uanl, con el material de `hallazgos.md` y `decisiones_del_proyecto.md`. Aclarar que la semilla de la corrida se eligió (sección 3 de `hallazgos.md`). El reporte no se empieza antes de la retro.
-   - [ ] Opcional: seguir mejorando 8-4 desde `experimentos/8-4/*/pasos_94300008.zip` sin tocar `finales/8-4.zip`.
+   - [x] **Limpieza de checkpoints** (3 de noviembre): 2105 checkpoints (41 GB) se movieron fuera y Irving los borró; PIA quedó en ~5.8 GB. Detalle en `documentacion/inventario_experimentos.md`, `inventario_checkpoints.csv` y `hallazgos.md` 2.12.
+   - [x] **Interfaz final** (3-4 de noviembre): ventana "Super MarI/O NES", paneles Estado y Números, sonido en vivo. Capturas nuevas en `documentacion/capturas_interfaz/` y video `videos/corrida_interfaz_semilla85_sonido.mp4` (y `_ligero.mp4`), idéntico a la referencia.
+   - [x] **Entrega de avances** (4 de noviembre, fase "desarrolla los experimentos ... primeros resultados"): `Tareas/PIA_avances_experimentos.zip` (en la carpeta de la materia, fuera de PIA) y `documentacion/guia_avances_experimentos.md`.
+   - [x] **Ensayo final con exposicion.bat** (4 de noviembre: igual a la referencia, Peach sin perder vidas; tabla de ensayos en `hallazgos.md` sección 3): tal cual, desde esta PC y compartiendo pantalla por Teams con "Incluir sonido del equipo" activado. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4`.
+   - [ ] **Al final de todo, la documentación maestra final:** el reporte en .docx con la skill tareas-uanl, con el material de `hallazgos.md` y `decisiones_del_proyecto.md`. Aclarar que la semilla de la corrida se eligió (sección 3 de `hallazgos.md`). Va después de la entrega de avances; falta que Irving dé las instrucciones de Nexus, la fecha y quién lo redacta (Andrea es la de documentación).
+   - [x] ~~Opcional: seguir mejorando 8-4~~. Descartado (27 de octubre): rendimiento decreciente, ~2-5% por intento en las condiciones de la ruta. No se entrena más 8-4.
 
 `entrenar.py` mueve los archivos de una corrida anterior del mismo nivel a `modelos/<nivel>/anteriores/<fecha>/` antes de empezar, así que nunca pisa un modelo.
 
-Git no está instalado en esta PC; falta instalarlo para inicializar el repositorio. `.gitignore` ya deja fuera el entorno virtual, los modelos, los registros y los videos.
+Git 2.56 y `gh` están instalados en esta PC. `.gitignore` deja fuera el entorno virtual, los modelos, los registros y los videos.
 
 ## Convenciones del código de Irving
 

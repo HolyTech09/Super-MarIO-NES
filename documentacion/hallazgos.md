@@ -1,8 +1,8 @@
 # Hallazgos para el reporte
 
-Resumen de los resultados y aprendizajes principales, con las gráficas que los respaldan. El detalle cronológico y las decisiones están en `decisiones_del_proyecto.md` (sección 5.7). Este documento se actualiza conforme avanza el entrenamiento.
+Resumen de los resultados y aprendizajes principales, con las gráficas que los respaldan. El detalle cronológico y las decisiones están en `decisiones_del_proyecto.md` (sección 5.7). El entrenamiento terminó el 27 de octubre; estos son los resultados finales.
 
-Actualizado: 27 de octubre de 2026, 20:10 (secciones 2.11 y 3; la tabla de la sección 1 es del 24 de octubre y se actualizará con las evaluaciones finales).
+Actualizado: 4 de noviembre de 2026 (sección 1 con la evaluación final del 29 de octubre; secciones 2.11, 2.12 y 3).
 
 ## 1. Resultados por nivel
 
@@ -132,7 +132,7 @@ PPO entrena con un bono de entropía, así que la política nunca se vuelve del 
 | 8-2 | 59% | 80% | 85% |
 | 8-3 | 47% | 71% | 67% |
 
-Sin reentrenar nada, la probabilidad de pasar de 1-1 a 8-3 sin perder una vida (producto de las columnas) sube de ~7% a ~29%. La corrida completa y la presentación usan 0.5; el panel de la presentación muestra las probabilidades afiladas, que son las que se sortean. Para el reporte: la temperatura no cambia lo que la red aprendió, solo qué tan seguido se toman acciones poco probables al jugar.
+Sin reentrenar nada, la probabilidad de pasar de 1-1 a 8-3 sin perder una vida (producto de las columnas) sube de ~7% a ~29%. La corrida completa y la presentación usan 0.5 en estos siete niveles (8-4 juega con 1); el panel "Decisión de la red" de la presentación muestra las probabilidades afiladas, que son las que se sortean. Para el reporte: la temperatura no cambia lo que la red aprendió, solo qué tan seguido se toman acciones poco probables al jugar.
 
 ### 2.9 La fase de los cuadros: un cuadro de diferencia tumba al agente
 
@@ -179,6 +179,8 @@ Dentro de la ruta completa apareció otro problema. 8-4 llega con el marcador y 
 
 Resultado: con la semilla 85 y ese modelo, el juego completo se gana sin perder ninguna vida (3353 decisiones). Con el modelo anterior, la semilla 22 lo gana perdiendo 2. Ver la sección 3.
 
+Los entrenamientos se detuvieron el 27 de octubre (20:00-21:00) y se decidió no entrenar más 8-4: cada mejora costaba millones de pasos y el modelo ya gana ~2-5% de los intentos en las condiciones de la ruta. El modelo final es el checkpoint de 91.8 M pasos de la corrida `rutaS500c`, guardado como `modelos/finales/8-4.zip` (SHA256 B286CA45…; respaldo en `modelos/finales/anteriores/8-4_semilla85_91800000.zip`).
+
 ### 2.12 El costo en disco de experimentar
 
 Al 30 de octubre, el proyecto ocupa ~47 GB en disco:
@@ -191,21 +193,21 @@ Al 30 de octubre, el proyecto ocupa ~47 GB en disco:
 | `videos/` | 0.4 GB | videos de demos y corridas |
 | `registros/` | 66 MB | bitácoras de entrenamiento y evaluación |
 
-Los 8 modelos finales que juegan la ruta completa pesan solo ~170 MB. El resto es el rastro de la experimentación: ~307 millones de pasos solo en el linaje de los 8 modelos finales (más las corridas paralelas y variantes), con checkpoints frecuentes porque la política oscila entre checkpoints cercanos (en 8-2: 40%, 81% y 46%) y hubo que elegir el mejor con evaluaciones independientes. En total fueron 2105 checkpoints (41 GB); 8-4 solo se llevó 830 (16 GB). El 3 de noviembre se borraron los intermedios; su inventario completo quedó en `inventario_experimentos.md` y `inventario_checkpoints.csv`.
+Los 8 modelos finales que juegan la ruta completa pesan solo ~170 MB. El resto es el rastro de la experimentación: ~307 millones de pasos solo en el linaje de los 8 modelos finales (más las corridas paralelas y variantes), con checkpoints frecuentes porque la política oscila entre checkpoints cercanos (en 8-2: 40%, 81% y 46%) y hubo que elegir el mejor con evaluaciones independientes. En total fueron 2105 checkpoints (41 GB); 8-4 solo se llevó 830 (16 GB). El 3 de noviembre se borraron los intermedios y PIA quedó en ~5.8 GB; su inventario completo quedó en `inventario_experimentos.md` y `inventario_checkpoints.csv`.
 
 ## 3. Corrida completa (prueba del 24 de octubre)
 
 `corridaCompleta.py --estocastica --semilla N` juega `SuperMarioBros-v0`, el juego completo con 3 vidas, cambiando de modelo en cada nivel. En 6 semillas:
 
 - 1-1, 1-2 (con el warp) y 4-1 se completan las 6 veces; una sola vez perdió una vida en 1-2 y se recuperó;
-- todas terminan en 4-2, que todavía entrena;
+- todas terminan en 4-2, que en ese momento todavía entrenaba;
 - Mario llegó chico a todos los niveles. Hay que vigilarlo: cada nivel se entrenó empezando chico, y en el juego completo Mario conserva el poder del nivel anterior.
 
 Error encontrado: `PPO.load` vuelve a fijar la semilla de torch con la del entrenamiento, así que la semilla de la corrida se fija después de cargar los modelos.
 
 Segunda prueba (25 de octubre, 20 semillas): 6 de 20 pasaron el 4-2 y llegaron al mundo 8, y 4 de ellas hasta el 8-2. El hallazgo principal es que **entrenar nivel por nivel deja un hueco: la reaparición**. Al perder una vida, Mario reaparece en el punto de control con el reloj lleno, un estado que nunca aparece al entrenar porque el episodio termina al morir. En 1-2 el agente reaparecía y se quedaba empujando un tubo hasta que se acababa el tiempo. Se resolvió generando ese estado (reloj en 001 para provocar la muerte por tiempo, solo al entrenar) y usándolo en el 10% de los arranques.
 
-Plan para la exposición: el emulador es determinista. Con la política estocástica, una semilla fija y la CPU, la misma semilla repite exactamente la misma partida. Se buscará una semilla que complete la ruta y en la exposición el agente jugará en vivo con ella. Hay que decirlo en el reporte: la semilla fija el sorteo de acciones de la política, no cambia el juego.
+Plan para la exposición: el emulador es determinista. Con la política estocástica, una semilla fija y la CPU, la misma semilla repite exactamente la misma partida. Por eso se buscó una semilla que completa la ruta, y en la exposición el agente juega en vivo con ella. Hay que decirlo en el reporte: la semilla fija el sorteo de acciones de la política, no cambia el juego.
 
 **Resultado (27 de octubre).** `corridaCompleta.py --estocastica --semilla 85 --dispositivo cpu` rescata a Peach en 3353 decisiones sin perder ninguna vida. La corrida con video y la ventana de la exposición (dos veces seguidas) dieron exactamente las mismas acciones. Video de respaldo: `videos/corrida_completa_semilla85.mp4`; para la exposición, `PIA/exposicion.bat`.
 
@@ -215,3 +217,19 @@ Cómo se encontró:
 - solo la 85 gana sin perder vidas.
 
 Hay que decirlo así en el reporte: es una semilla elegida, no la corrida típica. La entrada de la semilla 85 estuvo entre las que se usaron para entrenar 8-4.
+
+**Exposición (12 de noviembre).** Se proyecta por Microsoft Teams: Irving comparte la pantalla desde esta PC (la de entrenamiento) corriendo `exposicion.bat`. Al compartir hay que activar "Incluir sonido del equipo" para que se escuchen los efectos.
+- Ventana "Super MarI/O NES": juego con el control, paneles Estado (nivel, vidas, tiempo y resultado), Números (decisiones, tiempo de juego, saltos, confianza, acción más usada, millones de pasos del modelo y éxito del nivel), Lo que ve la red, Decisión de la red y Opciones (pausa, reiniciar y salir).
+- Sonido: `codigo/sonido.py` lee los búferes de sonido de la RAM (0xF1-0xF3, 0x7B1) y dispara efectos propios sintetizados (ondas cuadradas, sin audio de Nintendo). En vivo suena con pygame; los videos llevan la pista mezclada con ffmpeg. No cambia la corrida.
+- Ensayos: cada vez que se repitió la corrida de la semilla 85 dio las mismas 3353 decisiones que la referencia (`corridas/20261027_181528.json`) y rescató a Peach sin perder vidas:
+
+| Fecha | Cómo se corrió | Resultado |
+|---|---|---|
+| 27 de octubre | `corridaCompleta.py`, dos veces | Mismas acciones en las dos (`_181528` y `_181959`) |
+| 29 de octubre | `presentacion.py --corrida --semilla 85`, en tiempo real | Igual a la referencia; 6.2 min con la carga y la escena final |
+| 29 de octubre | `corridaCompleta.py --video` y `presentacion.py --video`, con sonido | Igual a la referencia en las dos |
+| 3-4 de noviembre | `presentacion.py --video` con la ventana nueva (panel Números) | Igual a la referencia |
+| 4 de noviembre | `exposicion.bat` tal cual, en tiempo real con sonido (ensayo final) | Igual a la referencia; entra a cada nivel con 3 vidas |
+
+  El resultado no depende de la ventana, el sonido ni la grabación: solo de los modelos, la semilla y las versiones de las librerías.
+- Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4` (ventana de la exposición con sonido, idéntica a la referencia).

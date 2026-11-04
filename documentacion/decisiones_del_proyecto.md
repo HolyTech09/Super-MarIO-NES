@@ -4,9 +4,9 @@ Introducción al Aprendizaje Profundo, FCFM-UANL. Maestro: Rafael Alfredo Cavazo
 
 Equipo: Andrea Carolina Alfaro Sánchez (2050930), Irving Joseafat Rodríguez González (2009177), Ian Alberto Quintanilla Salazar (2064364).
 
-Última actualización: 22 de octubre de 2026.
+Última actualización: 4 de noviembre de 2026.
 
-Este documento registra lo que hemos decidido después de la fase 1. El 22 de octubre se instaló el entorno en la PC de entrenamiento y se verificaron las librerías; el resultado está en la sección 5.6.
+Este documento registra lo que hemos decidido después de la fase 1. El 22 de octubre se instaló el entorno en la PC de entrenamiento y se verificaron las librerías; el resultado está en la sección 5.6. El entrenamiento, del 22 al 27 de octubre, está en la sección 5.7. Las decisiones del 28 de octubre al 4 de noviembre, con la exposición por Teams, están en la sección 5.8.
 
 ---
 
@@ -628,7 +628,7 @@ Se relanzaron con el código nuevo:
 
   Con los mismos pasos, el control se queda en 18, 7 y 0, mientras las corridas con arranques desde la ruta (91.8 millones, 17:30) daban 23-33, 15-25 y 1-3. El efecto de esos arranques ya está separado del de entrenar más. De 91.8 a 93.5 millones, `rutaS500c` mejoró el primer hoyo y el tubo (33 a 40 y 25 a 32), pero las victorias bajaron de 3 a 1. Con 62 intentos, esa diferencia está dentro del ruido; el cuello de botella sigue siendo pasar del tubo al agua y el agua misma.
 
-  A las 20:00 se detuvieron las cuatro corridas por pedido de Irving, para que la PC descanse hasta el 28 de octubre. Últimos checkpoints: `experimentos/8-4/{ruta3,rutaS500c,rutaP2,rutaS700}/pasos_94300008.zip`. Para seguir hay que relanzar con `--continuar` desde ahí; `entorno.py` ya tiene las entradas de la ruta al 50% y las llegadas por área. `finales/8-4.zip` no se toca: es el de la semilla 85.
+  A las 20:00 se detuvieron las cuatro corridas por pedido de Irving, para que la PC descanse hasta el 28 de octubre. Últimos checkpoints: `experimentos/8-4/{ruta3,rutaS500c,rutaP2,rutaS700}/pasos_94300008.zip`. Para seguir hay que relanzar con `--continuar` desde ahí; `entorno.py` ya tiene las entradas de la ruta al 50% y las llegadas por área. `finales/8-4.zip` no se toca: es el de la semilla 85. Después se decidió no relanzarlas: no se entrena más el 8-4 (sección 5.8).
 - **8-3 y 8-1: por qué se estancaron (26 de octubre, 14:40).** Mismo método: un analista por nivel y un verificador que repite las pruebas.
 
   **8-3 (57%).** 55 de 67 fracasos son los cuatro pares de hermanos martillo; en cada par muere el 6-15% de las llegadas. La política cruza cada par en una línea fija a toda velocidad (siempre 24 pasos en el segundo par), y que sobreviva depende de la fase de los hermanos al llegar: cuando aparecen en pantalla, el resultado ya está decidido en 38 de 40 llegadas. Dos causas:
@@ -664,6 +664,36 @@ Se relanzaron con el código nuevo:
 
 Lección para el reporte: en tres niveles el problema no era la red ni PPO sino la recompensa o el currículo. Se encontró viendo dónde y cómo falla el agente, no mirando las curvas de recompensa.
 
+### 5.8 Cierre del desarrollo y preparación de la exposición (28 de octubre al 4 de noviembre)
+
+- **No se entrena más el 8-4 (27 de octubre).** Los entrenamientos se detuvieron el 27 de octubre entre las 20:00 y las 21:00. El 8-4 gana ~2-5% por intento de una vida en las condiciones de la ruta, y cada millón de pasos más mejoraba cada vez menos. La meta técnica ya está cumplida con la semilla 85, así que se descartó la mejora opcional. `finales/8-4.zip` se queda como está: `experimentos/8-4/rutaS500c/pasos_91800000.zip` (SHA256 B286CA45…).
+- **Números finales por nivel (29 de octubre).** Se reevaluaron los 8 modelos de `finales/` con el mismo método, 96 partidas por nivel desde el inicio real:
+
+  | Nivel | 1-1 | 1-2 | 4-1 | 4-2 | 8-1 | 8-2 | 8-3 | 8-4 |
+  |---|---|---|---|---|---|---|---|---|
+  | Éxito | 96% | 96% | 84% | 77% | 73% | 85% | 69% | 9% |
+
+  Son los números que van al reporte (`hallazgos.md`, sección 1). Las gráficas finales están en `resultados/<nivel>/` y `resultados/resumen_niveles.png`, que ahora lee `registros/final_<nivel>.log`.
+- **Ensayo en tiempo real (29 de octubre).** `presentacion.py --corrida --semilla 85` dura 6.2 minutos, con la carga y la escena final, y termina con "Igual a la corrida de referencia".
+- **Sonido propio desde la RAM (29 de octubre).** nes-py no emula el audio. Se decidió no usar audio de Nintendo: `codigo/sonido.py` lee los búferes de sonido del juego en la RAM (0xF1-0xF3 y 0x7B1) y dispara efectos propios sintetizados con ondas cuadradas. En vivo suenan con pygame. En los videos la pista se mezcla con ffmpeg. El sonido no cambia la corrida de la semilla 85.
+- **Git instalado (29 de octubre).** Git 2.56 en esta PC.
+- **Auditoría del equipo (3 de noviembre).** Todo bien, sin ajustes pedidos.
+- **Repositorio privado (3 de noviembre).** https://github.com/HolyTech09/Super-MarIO-NES, rama main. Se instaló `gh`.
+- **Limpieza de disco (3 de noviembre).** 2105 checkpoints intermedios (41 GB) se movieron fuera de `PIA` e Irving los borró. `PIA` quedó en ~5.8 GB. Lo que había y lo que se conservó está en `documentacion/inventario_experimentos.md`, `inventario_checkpoints.csv` y `hallazgos.md` 2.12. También se quitó `--desdeFoto` de `presentacion.py`.
+- **Interfaz más sencilla (3 y 4 de noviembre).** La ventana de `presentacion.py` se llama "Super MarI/O NES".
+  - El panel Estado solo muestra Nivel, Vidas, Tiempo y Resultado. Se quitaron los textos detallados y el panel "Control del agente".
+  - La barra de estado dice "Jugando" o el resultado.
+  - Panel nuevo "Números", abajo a la izquierda: decisiones, tiempo de juego, saltos, confianza (probabilidad máxima), acción más usada (%), entrenamiento (millones de pasos del modelo) y éxito del nivel.
+  - Sonido en vivo; con `--video` se mezcla la pista de sonido.
+  - Capturas nuevas en `documentacion/capturas_interfaz/<nivel>_1..6.png`; las anteriores quedaron en `anteriores/`.
+  - Video nuevo `videos/corrida_interfaz_semilla85_sonido.mp4` (y `_ligero.mp4`), idéntico a la corrida de referencia.
+- **Entrega de avances (4 de noviembre).** Se entregó la fase "desarrolla los experimentos … primeros resultados" con `PIA_avances_experimentos.zip` y la guía `documentacion/guia_avances_experimentos.md`.
+- **La exposición se proyecta por Microsoft Teams (4 de noviembre).** El 12 de noviembre Irving comparte la pantalla desde esta PC, la de entrenamiento, y corre `exposicion.bat`. Así se evita el riesgo de presentar en otra computadora, donde la numérica puede cambiar un sorteo y la semilla 85 dejaría de servir.
+  - Al compartir hay que activar "Incluir sonido del equipo" en Teams para que se escuchen los efectos.
+  - Respaldo: el video `videos/corrida_interfaz_semilla85_sonido.mp4`.
+  - El 4 de noviembre se hizo el ensayo final con `exposicion.bat` tal cual: igual a la referencia y Peach rescatada sin perder vidas. Todos los ensayos están en la sección 3 de `hallazgos.md`.
+- **Pendiente único: el reporte final.** Va en .docx con el formato de la skill tareas-uanl, con el material de `hallazgos.md` y de este registro. Falta que Irving dé las instrucciones de Nexus, la fecha y quién lo redacta (Andrea es la de documentación).
+
 ## 6. Hardware
 
 Entrenamos en la PC con GPU: NVIDIA RTX 4070 de 12 GB, AMD Ryzen 9 5900XT de 16 núcleos y 32 hilos, y 32 GB de RAM DDR4. El emulador corre en el CPU, así que el número de entornos en paralelo depende de los núcleos más que de la GPU. La laptop de Irving no tiene GPU y solo se usa para documentación.
@@ -692,6 +722,8 @@ Si el 4-2 no sale a tiempo, entrenamos los niveles del mundo 8 por separado arra
 | Librería recién actualizada | La versión 9 cambió la API, los tutoriales viejos no corren tal cual | Código propio sobre la API de Gymnasium; ya corre (sección 5.6) |
 | Tiempo de entrenamiento | Con 16 entornos, PPO avanza unos 43,000 pasos por minuto. El 1-1 tardó 37 minutos | Detener cada nivel en cuanto lo domine; más entornos si hace falta |
 | Glitch descubierto por el agente | Romperíamos nuestra propia regla sin darnos cuenta | Revisar los videos de cada nivel |
+| Presentar en otra PC | En otra CPU la numérica puede cambiar un sorteo y la semilla 85 deja de ganar | Decidido el 4 de noviembre: Irving comparte la pantalla por Teams desde la PC de entrenamiento, con `exposicion.bat` y versiones fijas (`requirements-exposicion.txt`) |
+| Falla en vivo o sin sonido en Teams | La conexión o la ventana pueden fallar, y Teams no transmite el audio del equipo por defecto | Activar "Incluir sonido del equipo" al compartir. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4` |
 
 ## 9. Calendario
 
@@ -705,9 +737,13 @@ Fechas de la fase 1. Los hitos de desarrollo son una propuesta.
 | 1 al 3 de noviembre | Desarrollo, entrenamiento y pruebas | 4-2 y 8-4 |
 | 4 y 5 de noviembre | Desarrollo, entrenamiento y pruebas | Controlador, corrida continua y video |
 | 6 al 11 de noviembre | Documentación | Documento final |
-| 12 de noviembre | Presentación | |
+| 12 de noviembre | Presentación | Por Microsoft Teams, compartiendo la pantalla de la PC de entrenamiento |
 
-## 10. Tareas de esta semana
+Lo que pasó en realidad: todos los niveles se entrenaron entre el 22 y el 27 de octubre, y la corrida completa sin perder vidas (semilla 85) quedó el 27 de octubre. Del 28 de octubre al 3 de noviembre se cerraron los números finales, las gráficas, el sonido, la auditoría, el repositorio y la limpieza. El 4 de noviembre se entregaron los avances y se hizo el ensayo final con `exposicion.bat`, igual a la referencia. Falta el reporte final (sección 5.8).
+
+## 10. Tareas de la semana del 19 de octubre
+
+Registro histórico de esa semana. Lo pendiente hoy está en la sección 5.8.
 
 - Ian. Marco teórico: aprendizaje por refuerzo, PPO, redes convolucionales sobre imágenes, imitación y currículo, y la comparación con NEAT y MarI/O. Confirmar librerías y versiones: Python, PyTorch con CUDA, Gymnasium, gym-super-mario-bros y nes-py.
 - Irving. Instalar el entorno en la PC con GPU, correr un agente aleatorio, medir la velocidad del emulador y jugar la ruta a mano para conocerla. Preparar el programa que graba sus partidas con los botones presionados en cada cuadro. Avance al 22 de octubre: entorno instalado, agente aleatorio y velocidad medida, determinismo comprobado y entrenamiento del 1-1 en curso. El grabador (`codigo/grabarDemo.py`) ya está escrito y su repetición sale idéntica, pero falta probarlo jugando. También falta jugar la ruta a mano.
@@ -720,8 +756,9 @@ Decidido el 19 de octubre: usamos imitación en los niveles difíciles, con part
 Decidido el 22 de octubre: Python 3.14.7, la versión que ya tiene la PC, y Stable-Baselines3 para la línea base del 1-1.
 
 - Respaldo de ajedrez. Propuesta: activarlo solo si el 29 de octubre el 1-1 no está completado. El 1-1 se completó el 22 de octubre, así que con esa regla el respaldo ya no se activa.
-- En qué niveles grabamos demostraciones. Seguro 4-2 y 8-4; falta ver si 1-2 también las necesita.
-- PPO programado por nosotros o con Stable-Baselines3 para el resto del proyecto. El 1-1 se entrena con SB3 como línea base; si después programamos un PPO propio, se compara contra esa línea base.
+- En qué niveles grabamos demostraciones. Resuelto: Irving grabó 4-2 y 8-4. 1-2, 4-1, 8-1, 8-2 y 8-3 usaron demos del explorador (sección 5.7).
+- PPO programado por nosotros o con Stable-Baselines3 para el resto del proyecto. Resuelto en la práctica: todos los niveles se entrenaron con el PPO de SB3, con wrappers, currículo e imitación propios.
+- Reporte final (pendiente al 4 de noviembre). Falta que Irving dé las instrucciones de Nexus, la fecha y quién lo redacta (sección 5.8).
 
 ## 12. Fuentes consultadas
 
