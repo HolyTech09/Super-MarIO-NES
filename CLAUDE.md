@@ -175,6 +175,11 @@ Alternativa: la semilla 22 con el 8-4 anterior (copiar `finales/anteriores/8-4_s
    - [x] **Interfaz final** (3-4 de noviembre): ventana "Super MarI/O NES", paneles Estado y Números, sonido en vivo. Capturas nuevas en `documentacion/capturas_interfaz/` y video `videos/corrida_interfaz_semilla85_sonido.mp4` (y `_ligero.mp4`), idéntico a la referencia.
    - [x] **Entrega de avances** (4 de noviembre, fase "desarrolla los experimentos ... primeros resultados"): `Tareas/PIA_avances_experimentos.zip` (en la carpeta de la materia, fuera de PIA) y `documentacion/guia_avances_experimentos.md`.
    - [x] **Ensayo final con exposicion.bat** (4 de noviembre: igual a la referencia, Peach sin perder vidas; tabla de ensayos en `hallazgos.md` sección 3): tal cual, desde esta PC y compartiendo pantalla por Teams con "Incluir sonido del equipo" activado. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4`.
+   - [x] **Paquete único del proyecto** (7 de noviembre): `Tareas/Super_MarIO_NES.zip` (292 MB, fuera de PIA).
+     - Se puede ejecutar: trae `main.py`, el código, los 8 modelos finales, las 7 versiones de la evolución, la corrida de referencia, las demos, los resultados, las capturas, los 2 videos y las slides del equipo.
+     - Lleva solo 5 `.md` (README con la guía para el reporte, hallazgos, decisiones, plan de la exposición y preguntas), sin CLAUDE.md ni rastros de Claude.
+     - Se probó extraído: la evolución y el campeón salen iguales a la referencia.
+     - La basura (videos viejos, wav, zip de capturas parcial, docx de librerías sin revisar) se movió a `../_papelera_PIA/` para que Irving la borre.
    - [ ] **Al final de todo, la documentación maestra final:** el reporte en .docx con la skill tareas-uanl, con el material de `hallazgos.md` y `decisiones_del_proyecto.md`. Aclarar que la semilla de la corrida se eligió (sección 3 de `hallazgos.md`). Va después de la entrega de avances; falta que Irving dé las instrucciones de Nexus, la fecha y quién lo redacta (Andrea es la de documentación).
    - [x] ~~Opcional: seguir mejorando 8-4~~. Descartado (27 de octubre): rendimiento decreciente, ~2-5% por intento en las condiciones de la ruta. No se entrena más 8-4.
 
