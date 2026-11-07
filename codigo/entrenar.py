@@ -124,6 +124,9 @@ class SeguimientoNivel(BaseCallback):
         self.siguienteEvaluacion = (pasos // evaluarCada + 1) * evaluarCada
         self.siguienteGuardado = (pasos // guardarCada + 1) * guardarCada
         self.siguienteMedicionInicio = (pasos // medirInicioCada + 1) * medirInicioCada
+        if pasos == 0:
+            # la red sin entrenar sirve de punto de partida en el video de evolucion
+            self.model.save(self.carpeta / 'pasos_0')
 
     def _on_step(self):
         if self.num_timesteps < self.siguienteEvaluacion:
@@ -310,6 +313,7 @@ class CurriculoInverso(BaseCallback):
 
 def main():
     global nivel, numeroEntornos, pasosTotales, epocas, gamma, tasaAprendizaje, klObjetivo, exitoParaRetroceder, semilla
+    global guardarCada
     parser = argparse.ArgumentParser(description='Entrena un agente PPO para un nivel de Super Mario Bros.')
     parser.add_argument('--tasaAprendizaje', type=float, default=tasaAprendizaje)
     parser.add_argument('--klObjetivo', type=float, default=klObjetivo,
@@ -331,6 +335,9 @@ def main():
                         help='otra semilla da otros arranques y otra exploración; sirve para corridas paralelas')
     parser.add_argument('--fraccionInicial', type=float, default=1.0,
                         help='al continuar, fracción de la demo donde retomar el arranque del currículo')
+    parser.add_argument('--guardarCada', type=int, default=guardarCada,
+                        help='pasos entre checkpoints (se redondea a la evaluación, cada 100 mil); 100000 sirve para '
+                             'el video de evolución')
     parser.add_argument('--escalaValor', type=float, default=1.0,
                         help='al continuar con otro gamma, multiplica la salida del crítico para llevarla a la escala '
                              'de los retornos nuevos')
@@ -347,6 +354,7 @@ def main():
             parser.error(f'--escalaValor es solo para continuar un modelo con otro gamma (el modelo usa {gammaGuardado})')
     exitoParaRetroceder = args.exitoRetroceder
     semilla = args.semilla
+    guardarCada = args.guardarCada
     nivel, numeroEntornos, pasosTotales, epocas, gamma = args.nivel, args.entornos, args.pasos, args.epocas, args.gamma
     tasaAprendizaje, klObjetivo = args.tasaAprendizaje, args.klObjetivo
     accionesDemo = [int(a) for a in np.load(args.demo)['acciones']] if args.demo else None

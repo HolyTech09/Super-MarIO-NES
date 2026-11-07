@@ -122,6 +122,11 @@ En `PIA/codigo`, ejecutado con `..\.venv\Scripts\python.exe` desde esa carpeta:
   - Con `--video archivo.mp4` graba la ventana a 30 fps mientras juega y mezcla la pista de sonido con ffmpeg.
   - Sin `--modelo` usa `modelos/finales/<nivel>.zip` y, si no existe, `mejor.zip`.
   - Con `--capturas` juega hasta completar el nivel y guarda 6 capturas de la ventana en `PIA/documentacion/capturas_interfaz/<nivel>_<k>.png` (las de antes del 3 de noviembre están en `anteriores/`); la última muestra el resultado. 8-4 se captura desde el inicio real (hasta 30 intentos). Para la documentación Irving prefirió estas capturas: con el control y las probabilidades se ve que juega el agente.
+- `PIA/main.py` (7 de noviembre, porque al profesor le confundió no tener uno): menú de tkinter con la evolución, la corrida del campeón (los mismos argumentos que `exposicion.bat`), jugar, evaluar y entrenar un nivel, y los videos de respaldo. También funciona `python main.py campeon|evolucion|nivel|entrenar|evaluar [nivel]`. Se relanza con el Python del `.venv`.
+- Video de evolución (7 de noviembre, lo pidió el profesor porque dudó de que el agente no estuviera programado). Tiene tres pasos:
+  - `entrenar.py --nivel 1-1 --variante evolucion --guardarCada 100000` reentrena el 1-1 desde cero en `experimentos/1-1/evolucion/` y guarda también `pasos_0.zip`, la red sin entrenar.
+  - `evolucion.py` juega 10 partidas por versión en CPU con semillas 0-9. Elige la partida típica de cada versión, la mediana o una ganada si gana la mayoría. Las versiones van a `resultados/1-1/evolucion_seleccion.json`, y la tabla y la gráfica a `evolucion.csv` y `evolucion.png`.
+  - `presentacion.py --evolucion [--video ...]` repite esas partidas idénticas, con un letrero de la versión y el éxito de esa versión.
 - `capturas.py [niveles]`: capturas de solo el juego, el mosaico de la ruta y la figura de lo que ve la red (`PIA/documentacion/capturas/`).
 
 ## Próximos pasos

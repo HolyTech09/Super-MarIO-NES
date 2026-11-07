@@ -39,6 +39,9 @@ huellasModelos = {'1-1': 'A624A2D92CECEB09', '1-2': 'FE4C63D21DB8D73C', '4-1': '
 carpetaRaiz = Path(__file__).resolve().parent.parent
 carpetaModelos = carpetaRaiz / 'modelos'
 carpetaCapturas = carpetaRaiz / 'documentacion' / 'capturas_interfaz'
+# video de evolucion: partidas elegidas por evolucion.py, una por version del entrenamiento desde cero
+archivoEvolucion = carpetaRaiz / 'resultados' / '1-1' / 'evolucion_seleccion.json'
+cuadrosLetreroVersion = 180
 
 nombresAcciones = ['nada', 'derecha', 'derecha + A', 'derecha + B', 'derecha + A + B', 'A',
                    'izquierda', 'izquierda + A', 'izquierda + B', 'izquierda + A + B', 'abajo', 'arriba']
@@ -98,7 +101,7 @@ def crearControl(botones):
 
 class Presentacion:
     def __init__(self, rutaModelo, nivelJuego, determinista, rutaVideo=None, corrida=False, capturas=False,
-                 semilla=None):
+                 semilla=None, evolucion=None):
         import torch
         from gym_super_mario_bros.actions import COMPLEX_MOVEMENT
         from stable_baselines3 import PPO
@@ -110,7 +113,8 @@ class Presentacion:
         self.probabilidadesAfiladas, self.temperaturaPorNivel = probabilidadesAfiladas, temperaturaPorNivel
         self.acciones = COMPLEX_MOVEMENT
         self.nivel = nivelJuego
-        self.vec = self.controlador = None
+        self.vec = self.controlador = self.evolucion = None
+        self.textoVersion = ''
         # con semilla la corrida es la misma que corridaCompleta.py --estocastica --semilla N --dispositivo cpu: mismo
         # dispositivo, mismo sorteo de torch, y la semilla se fija al empezar cada corrida (despues de cargar los modelos)
         self.semilla = semilla
@@ -131,9 +135,14 @@ class Presentacion:
             self.nivel = '1-1'
             self.modelosDistintos = self.revisarModelos() if semilla == semillaExposicion else []
         else:
-            dispositivo = 'cuda' if torch.cuda.is_available() else 'cpu'
+            # en la evolucion cada partida repite la que midio evolucion.py: en cpu y con el corte por no avanzar
+            self.evolucion = evolucion
+            dispositivo = 'cuda' if torch.cuda.is_available() and not evolucion else 'cpu'
+            self.dispositivo = dispositivo
+            if evolucion:
+                rutaModelo = carpetaRaiz / evolucion[0]['modelo']
             self.modelo = PPO.load(rutaModelo, device=dispositivo)
-            fabrica = lambda: crearEntorno(nivelJuego, limiteSinAvance=0)
+            fabrica = lambda: crearEntorno(nivelJuego, limiteSinAvance=300 if evolucion else 0)
             self.vec = VecFrameStack(DummyVecEnv([fabrica]), cuadrosApilados)
             envJuego = self.vec.envs[0]
             while not isinstance(envJuego, MarioPreprocesado):
@@ -144,6 +153,11 @@ class Presentacion:
             avanceOriginal = self.nes._frame_advance
             self.nes._frame_advance = lambda accion: (avanceOriginal(accion), self.alMostrarCuadro())
 
+        self.letrero = None
+        self.cuadrosLetrero = 0
+        # marcas tipo mario maker: donde terminaron las partidas perdidas de las versiones anteriores
+        self.muertesEvolucion, self.marcas, self.marcaNueva, self.camara = [], [], None, 0
+        self.exitoVersion = None
         self.obs = None
         self.probs = np.zeros(len(COMPLEX_MOVEMENT))
         self.accion = 0
@@ -231,7 +245,7 @@ class Presentacion:
         # con semilla la casilla se bloquea: elegir la mas probable deja de usar el sorteo y la corrida cambia
         ttk.Checkbutton(opciones, text='Elegir siempre la acción más probable', takefocus=False,
                         variable=self.varDeterminista,
-                        state='disabled' if self.semilla is not None else 'normal').pack(anchor='w')
+                        state='disabled' if self.semilla is not None or self.evolucion else 'normal').pack(anchor='w')
         botones = ttk.Frame(opciones)
         botones.pack(fill='x', pady=(8, 0))
         self.botonPausa = ttk.Button(botones, text='Pausa', command=self.alternarPausa, takefocus=False)
@@ -289,8 +303,42 @@ class Presentacion:
         imagen = Image.fromarray(cuadro).resize((256 * escalaJuego, 240 * escalaJuego), Image.NEAREST)
         imagen = imagen.convert('RGBA')
         control = dibujarControl(self.acciones[self.accion])
-        imagen.alpha_composite(control, ((imagen.width - control.width) // 2, imagen.height - control.height - 12))
+        # en la evolucion el control va en el cielo para no tapar el suelo, donde quedan casi todas las marcas
+        yControl = 100 if self.evolucion else imagen.height - control.height - 12
+        imagen.alpha_composite(control, ((imagen.width - control.width) // 2, yControl))
+        if self.evolucion and (self.marcas or self.marcaNueva):
+            self.dibujarMarcas(imagen)
+        if self.letrero and self.cuadrosLetrero > 0:
+            self.cuadrosLetrero -= 1
+            capa = Image.new('RGBA', imagen.size, (0, 0, 0, 0))
+            dibujo = ImageDraw.Draw(capa)
+            letra = fuente(30)
+            caja = dibujo.multiline_textbbox((0, 0), self.letrero, font=letra, spacing=8, align='center')
+            ancho, alto = caja[2] - caja[0] + 40, caja[3] - caja[1] + 30
+            x, y = (imagen.width - ancho) // 2, 330 if self.evolucion else 110
+            dibujo.rectangle((x, y, x + ancho, y + alto), fill=(0, 0, 0, 190))
+            dibujo.multiline_text((x + 20, y + 12), self.letrero, font=letra, fill=(255, 255, 255, 255), spacing=8,
+                                  align='center')
+            imagen.alpha_composite(capa)
         self.fotoJuego.paste(imagen.convert('RGB'))
+
+    def dibujarMarcas(self, imagen):
+        capa = Image.new('RGBA', imagen.size, (0, 0, 0, 0))
+        dibujo = ImageDraw.Draw(capa)
+        marcas = [(x, y, 9, 210) for x, y in self.marcas]
+        if self.marcaNueva:
+            marcas.append((*self.marcaNueva, 13, 255))
+        for x, y, radio, alpha in marcas:
+            # el centro de mario en la pantalla del nes; y_pos de la libreria queda 16 pixeles arriba de su cuerpo
+            cx = (x - self.camara + 8) * escalaJuego
+            cy = (min(y, 200) + 24) * escalaJuego
+            if not -20 <= cx <= imagen.width + 20:
+                continue
+            r = radio * escalaJuego // 2
+            for ancho, color in ((9, (255, 255, 255, alpha)), (5, (220, 30, 30, alpha))):
+                dibujo.line((cx - r, cy - r, cx + r, cy + r), fill=color, width=ancho)
+                dibujo.line((cx - r, cy + r, cx + r, cy - r), fill=color, width=ancho)
+        imagen.alpha_composite(capa)
 
     def actualizarPaneles(self, info):
         self.valores['Tiempo'].configure(text=str(info.get('time', '-')))
@@ -308,7 +356,9 @@ class Presentacion:
             self.numeros['Acción más usada'].configure(text=f'{nombresAcciones[accion]} ({100 * veces / total:.0f} %)')
         if getattr(self, 'modelo', None) is not None:
             self.numeros['Entrenamiento'].configure(text=f'{self.modelo.num_timesteps / 1e6:.1f} M de pasos')
-        if self.nivel in exitoPorNivel:
+        if self.exitoVersion is not None:
+            self.numeros['Éxito del nivel'].configure(text=f'{self.exitoVersion} % de partidas')
+        elif self.nivel in exitoPorNivel:
             self.numeros['Éxito del nivel'].configure(text=f'{exitoPorNivel[self.nivel]} % de partidas')
         for i, p in enumerate(self.probs):
             self.barras[i].configure(value=100 * p)
@@ -369,6 +419,8 @@ class Presentacion:
         if self.salir:
             return
         self.ultimoCuadro = self.nes.screen.copy()
+        # borde izquierdo de la camara en el nivel (pagina 0x71A y x 0x71C), para dibujar las marcas
+        self.camara = int(self.nes.ram[0x71A]) * 256 + int(self.nes.ram[0x71C])
         self.cuadrosCorrida += 1
         self.saltos += self.detectorNumeros.eventos(self.nes.ram).count('salto')
         if self.reproductor:
@@ -409,8 +461,9 @@ class Presentacion:
         self.reiniciar = False
         self.obs = self.vec.reset()
         self.capturasEpisodio = []
+        self.xMaxEpisodio = 0
         self.valores['Resultado'].configure(text='jugando')
-        self.barraEstado.configure(text='Jugando')
+        self.barraEstado.configure(text='Jugando' if not self.evolucion else self.textoVersion)
         info = {}
         while not (self.salir or self.reiniciar):
             self.accion = self.decidir()
@@ -418,6 +471,7 @@ class Presentacion:
             self.obs, _, hecho, infos = self.vec.step(np.array([self.accion]))
             info = infos[0]
             self.pasos += 1
+            self.xMaxEpisodio = max(self.xMaxEpisodio, int(info.get('x_pos', 0)))
             if self.capturas and self.pasos % capturasCada == 0 and not hecho[0]:
                 # la ventana muestra el ultimo cuadro de la accion junto con la decision que la produjo
                 self.raiz.update()
@@ -429,8 +483,18 @@ class Presentacion:
                 self.exitos += exito
                 self.actualizarPaneles(info)
                 resultado = 'nivel completado' if exito else 'no lo logró'
+                if self.evolucion and not exito:
+                    from evolucion import causaDelFin, yEnPantalla
+                    if causaDelFin(info) == 'muerte':
+                        self.marcaNueva = (int(info.get('x_pos', 0)), yEnPantalla(info))
+                        resultado = 'murió'
+                    else:
+                        resultado = 'se atoró'
                 self.valores['Resultado'].configure(text=resultado)
-                self.barraEstado.configure(text=resultado)
+                self.barraEstado.configure(text=resultado if not self.evolucion else
+                                           f'{self.textoVersion}: {resultado} (x máxima {self.xMaxEpisodio})')
+                if self.evolucion:
+                    print(f'{self.textoVersion}: {resultado}, x máxima {self.xMaxEpisodio}', flush=True)
                 for k in range(int(segundosEntreEpisodios * cuadrosPorSegundo)):
                     if self.salir or self.reiniciar:
                         break
@@ -483,7 +547,38 @@ class Presentacion:
             self.pintarJuego(self.ultimoCuadro)
             self.esperarCuadro()
 
+    def jugarEvolucion(self):
+        from stable_baselines3 import PPO
+        total = len(self.evolucion)
+        for k, version in enumerate(self.evolucion, 1):
+            if self.salir:
+                return
+            if k > 1:
+                self.modelo = PPO.load(carpetaRaiz / version['modelo'], device=self.dispositivo)
+            millones = version['pasos'] / 1e6
+            minutos = version['minutos']
+            entrenamiento = 'red sin entrenar' if version['pasos'] == 0 else \
+                f'{millones:.1f} M de pasos ({minutos:.0f} min de entrenamiento)'
+            self.textoVersion = f'Versión {k} de {total}: {entrenamiento}'
+            self.letrero = f'Versión {k} de {total}\n{entrenamiento}'
+            self.marcas = [(x, y) for pasos, x, y in self.muertesEvolucion if pasos < version['pasos']]
+            self.marcaNueva = None
+            if self.marcas:
+                self.letrero += f'\nX = {len(self.marcas)} muertes de versiones anteriores'
+            self.cuadrosLetrero = cuadrosLetreroVersion
+            self.exitoVersion = version['exitoVersion']
+            self.torch.manual_seed(version['semilla'])
+            self.jugarEpisodio()
+            while self.reiniciar and not self.salir:
+                self.torch.manual_seed(version['semilla'])
+                self.marcaNueva = None
+                self.cuadrosLetrero = cuadrosLetreroVersion
+                self.jugarEpisodio()
+        self.episodio = max(self.episodio, total)
+
     def correr(self, episodios):
+        if getattr(self, 'evolucion', None):
+            self.jugarEvolucion()
         while not self.salir and not self.capturasListas and (episodios == 0 or self.episodio < episodios):
             if self.controlador:
                 self.jugarCorrida()
@@ -517,6 +612,8 @@ def main():
                         help='guarda capturas de la ventana del primer episodio completado en documentacion/capturas_interfaz')
     parser.add_argument('--semilla', type=int,
                         help='con --corrida --estocastica repite la corrida de corridaCompleta.py con esa semilla (en cpu)')
+    parser.add_argument('--evolucion', nargs='?', const=str(archivoEvolucion), metavar='SELECCION.json',
+                        help='juega una partida con cada versión del entrenamiento desde cero (elegidas por evolucion.py)')
     args = parser.parse_args()
     # sin esto windows escala la ventana y la captura de video sale desfasada
     ctypes.windll.shcore.SetProcessDpiAwareness(1)
@@ -526,8 +623,18 @@ def main():
     episodios = 1 if args.video else args.episodios
     # la semilla solo tiene sentido con la politica estocastica
     determinista = not (args.estocastica or args.semilla is not None)
-    Presentacion(rutaModelo, args.nivel, determinista, args.video, args.corrida, args.capturas,
-                 args.semilla).correr(episodios)
+    evolucion = None
+    if args.evolucion:
+        if not Path(args.evolucion).exists():
+            parser.error(f'no existe {args.evolucion}; primero corre evolucion.py')
+        datos = json.loads(Path(args.evolucion).read_text(encoding='utf-8'))
+        evolucion, determinista, args.nivel = datos['seleccion'], False, datos['nivel']
+        episodios = len(evolucion)
+    presentacion = Presentacion(rutaModelo, args.nivel, determinista, args.video, args.corrida, args.capturas,
+                                args.semilla, evolucion)
+    if evolucion:
+        presentacion.muertesEvolucion = datos.get('muertes', [])
+    presentacion.correr(episodios)
 
 
 if __name__ == '__main__':

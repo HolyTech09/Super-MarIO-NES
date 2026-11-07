@@ -4,7 +4,14 @@ Agente de aprendizaje profundo que termina Super Mario Bros (NES) jugando desde 
 
 Proyecto integrador de la materia Introducción al Aprendizaje Profundo (FCFM-UANL). El nombre es un homenaje a MarI/O de SethBling (2015), que usó neuroevolución; aquí se usa aprendizaje por refuerzo profundo.
 
+- **Para ejecutarlo: `python main.py`** abre un menú con todo. También acepta acciones directas:
+  - `python main.py evolucion`: la red del 1-1 desde sin entrenar hasta la final;
+  - `python main.py campeon`: la corrida completa con la semilla 85;
+  - `python main.py nivel 4-2`;
+  - `python main.py entrenar 1-1`;
+  - `python main.py evaluar 8-1`.
 - Cómo montarlo y correrlo: `LEEME_AUDITORIA.md`.
+- Plan de la exposición: `documentacion/plan_exposicion.md`. Guía para el reporte final: `documentacion/guia_documentacion_final.md`.
 - Estado, herramientas y convenciones: `CLAUDE.md`.
 - Resultados y aprendizajes: `documentacion/hallazgos.md`.
 - Registro de decisiones: `documentacion/decisiones_del_proyecto.md`.
