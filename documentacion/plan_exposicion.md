@@ -51,7 +51,7 @@ La run del récord mundial dura 6.2 minutos. Para que quepa, se lanza a los ~8:3
 | 3:30-5:30 | 3. Modelos, bibliotecas, frameworks | PPO (Stable-Baselines3 2.8) con NatureCNN (3 conv + 512), actor y crítico. Un modelo por nivel y un controlador que lee el nivel de la RAM. Python 3.14, PyTorch 2.10 CUDA, gym-super-mario-bros 9.1 y nes-py, tkinter. Hardware: RTX 4070, Ryzen 9 de 32 hilos y 32 GB de RAM. | Diagrama de la red, tabla de librerías | Ian |
 | 5:30-8:30 | 4. Experimentos y resultados | **Video 1, la evolución** (~2 min), narrado encima. Después, los hallazgos clave: errores de recompensa (caer al hoyo en 4-2 pagaba +200), la memorización de la fase de los enemigos (8-1 de 75% a 0% en el juego completo) y la temperatura 0.5. | Video 1; `resultados/1-1/evolucion.png` | Irving |
 | 8:30-14:40 | 5. Presentación final | **Video 2, la run del récord mundial** en vivo. Mientras juega, se narra cada nivel al aparecer: éxito (96/96/84/77/73/85/69/9%), qué técnica lo destrabó y cuántas horas tomó (450 h en total, 200 solo el 8-4). | Ventana "Super MarI/O NES" | Irving narra; Andrea apoya con los números |
-| 14:40-15:00 | Cierre | Qué mejoraríamos: un solo modelo para todo, más partidas humanas para 8-4 y entrenar con desfases de cuadro. | Diapositiva final | Andrea |
+| 14:40-15:00 | Cierre | Frase de cierre: *"Empezamos queriendo pasar el 1-1; terminamos el juego. No le ganamos al récord mundial (4:54), pero sí a nuestra propia meta."* Luego, qué mejoraríamos: un solo modelo para todo, más partidas humanas para 8-4 y entrenar con desfases de cuadro. | Diapositiva final | Andrea |
 
 Si hay que recortar: en la sección 5 se puede usar el video de respaldo y adelantarlo en 4-1 u 8-1, o pausar la ventana (barra espaciadora) para contestar algo.
 
