@@ -8,10 +8,10 @@ Para Andrea (documentación). Explica qué hay en el paquete, de dónde sale cad
 |---|---|---|
 | `LEEME_PRIMERO.md` | Esta guía | — |
 | `README.md` | Resumen del proyecto | Introducción |
-| `main.py` | Punto de entrada: un menú con todo (evolución, corrida del campeón, jugar, evaluar y entrenar un nivel) | Metodología: cómo se ejecuta |
+| `main.py` | Punto de entrada: un menú con todo (evolución, run del récord mundial, jugar, evaluar y entrenar un nivel) | Metodología: cómo se ejecuta |
 | `codigo/` | Todo el código fuente | Metodología e implementación |
 | `requirements.txt`, `requirements-exposicion.txt` | Librerías y versiones exactas | Herramientas |
-| `documentacion/hallazgos.md` | **La fuente principal de resultados**: tabla por nivel (sección 1), los 12 hallazgos (sección 2) y la corrida completa (sección 3) | Experimentos y resultados |
+| `documentacion/hallazgos.md` | **La fuente principal de resultados**: tabla por nivel (sección 1), los 12 hallazgos (sección 2) y la run completa (sección 3) | Experimentos y resultados |
 | `documentacion/decisiones_del_proyecto.md` | Registro completo: alcance, juego, ruta, enfoque, hardware, calendario, riesgos y fuentes | Introducción, marco teórico, metodología |
 | `documentacion/preguntas_maestro.md` | Respuestas cortas a ~20 preguntas | Discusión; ayuda a explicar en palabras simples |
 | `documentacion/plan_exposicion.md` | Guion de la exposición y comentarios del profesor | Conclusiones (retroalimentación) |
@@ -21,7 +21,7 @@ Para Andrea (documentación). Explica qué hay en el paquete, de dónde sale cad
 | `documentacion/capturas/` | Solo el juego, el mosaico de la ruta y "lo que ve la red" | Figuras de metodología |
 | `resultados/` | Gráficas PNG y tablas CSV y Markdown por nivel. `resumen_niveles.png` resume todos los niveles. `1-1/evolucion.png` y `1-1/evolucion.csv` son la evolución desde cero: 26 versiones con 10 partidas cada una y la causa de cada derrota | Figuras y tablas de resultados |
 | `videos/evolucion_1-1.mp4` | Video 1: la red del 1-1 desde sin entrenar hasta que gana; las ✕ marcan dónde murieron las versiones anteriores | Experimentos (figura o anexo) |
-| `videos/corrida_campeon.mp4` | Video 2: la corrida completa con la semilla 85 (versión ligera, con sonido) | Presentación final (anexo) |
+| `videos/corrida_campeon.mp4` | Video 2: la run completa con la semilla 85 (versión ligera, con sonido) | Presentación final (anexo) |
 | `SuperMarIO_NES_equipo.pptx` | Las diapositivas que se hicieron para el equipo | Ideas de figuras y números |
 | `Fase1_Proyecto Final_APROF.pdf` | La entrega de la fase 1 | Introducción y objetivos |
 
@@ -45,7 +45,7 @@ Sigue el mismo orden que pidió el profesor para la exposición:
    - Los hallazgos de la sección 2 de `hallazgos.md`, incluidos los resultados negativos (la imitación en 4-2).
    - Tiempos de entrenamiento por nivel.
    - Costo en disco.
-5. **Presentación final del proyecto.** La corrida completa: semilla 85, Peach rescatada sin perder vidas, 3353 decisiones. **Hay que aclarar que la semilla se eligió entre 200**: 103 llegan a 8-4 y 6 ganan el juego (`hallazgos.md` sección 3).
+5. **Presentación final del proyecto.** La run completa: semilla 85, Peach rescatada sin perder vidas, 3353 decisiones. **Hay que aclarar que la semilla se eligió entre 200**: 103 llegan a 8-4 y 6 ganan el juego (`hallazgos.md` sección 3).
 6. **Conclusiones y trabajo futuro.** Fuente: `preguntas_maestro.md` "¿Qué mejorarían?".
 
 ## Números que se usan seguido
@@ -57,7 +57,7 @@ Sigue el mismo orden que pidió el profesor para la exposición:
 | Velocidad | ~43,000 pasos por minuto con 16 juegos en paralelo |
 | Memoria | Cada proceso de juego bajó de 1.7 GB a 35 MB de RAM |
 | Disco | 2105 checkpoints (41 GB) se borraron al final; el proyecto quedó en ~5.8 GB |
-| Corrida del campeón | Semilla 85, 3353 decisiones, ~6.2 min, 0 vidas perdidas |
+| Run del récord mundial | Semilla 85, 3353 decisiones, ~6.2 min, 0 vidas perdidas |
 | Hardware | RTX 4070 de 12 GB, Ryzen 9 5900XT (32 hilos), 32 GB de RAM |
 
 ## Cómo verificar algo en la PC de entrenamiento

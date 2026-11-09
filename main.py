@@ -1,6 +1,6 @@
 # punto de entrada del proyecto: abre un menu con todo lo que se puede ejecutar
 # uso: python main.py                 (menu)
-#      python main.py campeon         (corrida completa de la exposicion, semilla 85)
+#      python main.py campeon         (run completa de la exposicion, semilla 85)
 #      python main.py evolucion       (una partida por version del entrenamiento desde cero del 1-1)
 #      python main.py nivel 4-2       (el agente juega un nivel sin fin)
 #      python main.py entrenar 1-1    (entrena un nivel desde cero en experimentos/)
@@ -33,7 +33,7 @@ def asegurarEntorno():
 def comandos(accion, nivel=None):
     python = sys.executable
     return {
-        # sin --episodios ni --video, para que Reiniciar repita la misma corrida
+        # sin --episodios ni --video, para que Reiniciar repita la misma run
         'campeon': [python, 'presentacion.py', '--corrida', '--estocastica', '--semilla', str(semillaCampeon)],
         'evolucion': [python, 'presentacion.py', '--evolucion'],
         'nivel': [python, 'presentacion.py', '--nivel', nivel or '1-1', '--estocastica'],
@@ -82,7 +82,7 @@ def menu():
     exposicion.pack(fill='x')
     ttk.Button(exposicion, text='1. Evolución del agente (1-1, de la red sin entrenar a la final)',
                command=lambda: lanzar('evolucion', esperar=True)).pack(fill='x', pady=2)
-    ttk.Button(exposicion, text=f'2. Corrida del campeón (juego completo, semilla {semillaCampeon})',
+    ttk.Button(exposicion, text=f'2. Run del récord mundial (juego completo, semilla {semillaCampeon})',
                command=lambda: lanzar('campeon', esperar=True)).pack(fill='x', pady=2)
 
     nivelElegido = tk.StringVar(value='1-1')
@@ -109,7 +109,7 @@ def menu():
     respaldos = ttk.LabelFrame(marco, text='Videos de respaldo', padding=8)
     respaldos.pack(fill='x', pady=(8, 0))
     ttk.Button(respaldos, text='Video de la evolución', command=lambda: abrirArchivo(videoEvolucion)).pack(fill='x', pady=2)
-    ttk.Button(respaldos, text='Video de la corrida del campeón',
+    ttk.Button(respaldos, text='Video de la run del récord mundial',
                command=lambda: abrirArchivo(videoRespaldo)).pack(fill='x', pady=2)
 
     ttk.Button(marco, text='Salir', command=raiz.destroy).pack(anchor='e', pady=(8, 0))

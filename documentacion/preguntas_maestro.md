@@ -25,7 +25,7 @@ Cada nivel es muy distinto (laberintos, agua, castillo) y entrenarlos por separa
 ## El entrenamiento
 
 **¿Cuánto tardó?**
-~450 horas de entrenamiento entre el 22 y el 27 de octubre (hasta 4 corridas a la vez, unas 133 horas de reloj). ~307 millones de pasos solo en los 8 modelos finales. El 1-1 tardó 37 minutos y el 8-4 se llevó 200 horas.
+~450 horas de entrenamiento entre el 22 y el 27 de octubre (hasta 4 runs a la vez, unas 133 horas de reloj). ~307 millones de pasos solo en los 8 modelos finales. El 1-1 tardó 37 minutos y el 8-4 se llevó 200 horas.
 
 **¿En qué hardware?**
 RTX 4070 de 12 GB (entrena la red), Ryzen 9 5900XT de 32 hilos (corre los emuladores) y 32 GB de RAM. El cuello de botella es el CPU, porque el emulador corre ahí: ~43,000 pasos por minuto con 16 juegos.
@@ -45,10 +45,10 @@ Sí, en 8-4: clonación de comportamiento con la partida de Irving junto con PPO
 En 96 partidas desde el inicio: 1-1 96%, 1-2 96%, 4-1 84%, 4-2 77%, 8-1 73%, 8-2 85%, 8-3 69%, 8-4 9%.
 
 **Si 8-4 gana 9%, ¿cómo termina el juego siempre?**
-Con una semilla fija. El emulador es determinista y la política sortea cada acción; con la misma semilla el sorteo se repite y la partida sale idéntica. Probamos 200 semillas: 103 llegan a 8-4 y 6 ganan el juego; la 85 lo gana sin perder ninguna vida. **Es una corrida elegida, no la típica.** Lo decimos así porque es la verdad. Lo que sí es real es que el agente juega en vivo: la red decide cada acción, la semilla solo fija el sorteo.
+Con una semilla fija. El emulador es determinista y la política sortea cada acción; con la misma semilla el sorteo se repite y la partida sale idéntica. Probamos 200 semillas: 103 llegan a 8-4 y 6 ganan el juego; la 85 lo gana sin perder ninguna vida. **Es una run elegida, no la típica.** Lo decimos así porque es la verdad. Lo que sí es real es que el agente juega en vivo: la red decide cada acción, la semilla solo fija el sorteo.
 
 **¿Entonces es un video o una grabación de acciones?**
-No: la red calcula en vivo las probabilidades de cada acción en cada paso (se ven en el panel "Decisión de la red"). Al terminar, el programa compara las acciones con la corrida de referencia para confirmar que todo coincide.
+No: la red calcula en vivo las probabilidades de cada acción en cada paso (se ven en el panel "Decisión de la red"). Al terminar, el programa compara las acciones con la run de referencia para confirmar que todo coincide.
 
 **¿Qué pasa con otra semilla?**
 Normalmente pierde vidas o se queda en 8-4. Con el modelo final también ganan las semillas 12, 24, 93, 167 y 178, perdiendo 1 o 2 vidas.
@@ -66,7 +66,7 @@ La recompensa, no la red: encontramos 7 errores de recompensa. Por ejemplo, en 4
 No. El warp de 4-2 es por la forma legítima (bloque oculto y enredadera). Esperar un cuadro al inicio de un nivel equivale a soltar el control 1/60 de segundo; no modifica el juego.
 
 **¿Por qué no siguieron entrenando 8-4?**
-Rendimiento decreciente: cada mejora costaba millones de pasos y horas de GPU, y el objetivo (corrida completa reproducible) ya estaba cumplido.
+Rendimiento decreciente: cada mejora costaba millones de pasos y horas de GPU, y el objetivo (run completa reproducible) ya estaba cumplido.
 
 **¿Cuánto espacio y memoria usó?**
 2105 checkpoints, 41 GB (solo 8-4: 16 GB). Los 8 modelos finales pesan ~170 MB. En RAM, cada proceso de juego pesaba 1.7 GB porque cargaba PyTorch; lo bajamos a 35 MB para correr hasta 4 entrenamientos a la vez.

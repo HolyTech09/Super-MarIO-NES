@@ -33,16 +33,16 @@ Equipo: Irving Joseafat Rodríguez González (modelo, entrenamiento y pruebas), 
 - **Respaldo grabado:** `videos/evolucion_1-1.mp4`, sin sonido, porque con sonido se desfasaba.
 - **Guion:** "Al principio la red no sabe nada: presiona botones al azar y muere en el primer Goomba. Con unos cientos de miles de pasos ya salta los enemigos, pero cae en los hoyos. Más adelante llega al final de las escaleras, y desde cierta versión termina el nivel casi siempre. Nadie le programó los saltos: los aprendió de la recompensa."
 
-### Video 2: corrida del campeón (juego completo)
+### Video 2: run del récord mundial (juego completo)
 
-- **Qué es:** la corrida completa con la semilla 85, del 1-1 al rescate de Peach sin perder ninguna vida, en 3353 decisiones y unos 6.2 minutos.
-- **Cómo correrla:** desde el menú "2. Corrida del campeón", con `python main.py campeon` o con `exposicion.bat`. Es la misma corrida en las tres formas. Al terminar, la consola debe decir "Igual a la corrida de referencia".
+- **Qué es:** la run completa con la semilla 85, del 1-1 al rescate de Peach sin perder ninguna vida, en 3353 decisiones y unos 6.2 minutos.
+- **Cómo correrla:** desde el menú "2. Run del récord mundial", con `python main.py campeon` o con `exposicion.bat`. Es la misma run en las tres formas. Al terminar, la consola debe decir "Igual a la run de referencia".
 - **Respaldo grabado:** `videos/corrida_interfaz_semilla85_sonido.mp4`.
 - **Qué decir con honestidad:** la semilla se eligió entre 200. Con otras, normalmente pierde vidas o se queda en 8-4, que gana solo 9% desde el inicio. Lo real es que la red decide en vivo cada acción: las barras de "Decisión de la red" son sus probabilidades. La semilla solo fija el sorteo.
 
 ## Guion propuesto (15 minutos)
 
-La corrida del campeón dura 6.2 minutos. Para que quepa, se lanza a los ~8:30 y los resultados por nivel se narran mientras juega.
+La run del récord mundial dura 6.2 minutos. Para que quepa, se lanza a los ~8:30 y los resultados por nivel se narran mientras juega.
 
 | Minuto | Sección del profesor | Qué se dice | Qué se ve | Quién (sugerido) |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ La corrida del campeón dura 6.2 minutos. Para que quepa, se lanza a los ~8:30 y
 | 1:30-3:30 | 2. Datos para el entrenamiento | No hay un dataset: los datos los genera el agente jugando. Fueron ~307 millones de pasos en los modelos finales. La observación son 4 cuadros en gris de 84×84; hay 12 acciones (COMPLEX_MOVEMENT) y una recompensa por avanzar, +50 por ganar y −50 por morir. Se agregaron demos (explorador Go-Explore y partidas de Irving) para el currículo inverso y la imitación en 8-4, y una espera al azar de 0 a 30 pasos para que no memorice. | "Lo que ve la red", tabla de la recompensa | Irving |
 | 3:30-5:30 | 3. Modelos, bibliotecas, frameworks | PPO (Stable-Baselines3 2.8) con NatureCNN (3 conv + 512), actor y crítico. Un modelo por nivel y un controlador que lee el nivel de la RAM. Python 3.14, PyTorch 2.10 CUDA, gym-super-mario-bros 9.1 y nes-py, tkinter. Hardware: RTX 4070, Ryzen 9 de 32 hilos y 32 GB de RAM. | Diagrama de la red, tabla de librerías | Ian |
 | 5:30-8:30 | 4. Experimentos y resultados | **Video 1, la evolución** (~2 min), narrado encima. Después, los hallazgos clave: errores de recompensa (caer al hoyo en 4-2 pagaba +200), la memorización de la fase de los enemigos (8-1 de 75% a 0% en el juego completo) y la temperatura 0.5. | Video 1; `resultados/1-1/evolucion.png` | Irving |
-| 8:30-14:40 | 5. Presentación final | **Video 2, la corrida del campeón** en vivo. Mientras juega, se narra cada nivel al aparecer: éxito (96/96/84/77/73/85/69/9%), qué técnica lo destrabó y cuántas horas tomó (450 h en total, 200 solo el 8-4). | Ventana "Super MarI/O NES" | Irving narra; Andrea apoya con los números |
+| 8:30-14:40 | 5. Presentación final | **Video 2, la run del récord mundial** en vivo. Mientras juega, se narra cada nivel al aparecer: éxito (96/96/84/77/73/85/69/9%), qué técnica lo destrabó y cuántas horas tomó (450 h en total, 200 solo el 8-4). | Ventana "Super MarI/O NES" | Irving narra; Andrea apoya con los números |
 | 14:40-15:00 | Cierre | Qué mejoraríamos: un solo modelo para todo, más partidas humanas para 8-4 y entrenar con desfases de cuadro. | Diapositiva final | Andrea |
 
 Si hay que recortar: en la sección 5 se puede usar el video de respaldo y adelantarlo en 4-1 u 8-1, o pausar la ventana (barra espaciadora) para contestar algo.
@@ -59,7 +59,7 @@ Si hay que recortar: en la sección 5 se puede usar el video de respaldo y adela
 
 - **"Está programado":** no hay ninguna acción escrita a mano. La red recibe solo la imagen y cada 4 cuadros elige uno de 12 botones. El video 1 lo demuestra: la misma arquitectura, sin entrenar, no pasa del primer Goomba.
 - **"Los saltos son imposibles":** el emulador es nes-py sin modificar y la física es la del juego. Lo que se ve "imposible" es precisión: la red decide cada 1/15 de segundo y no se cansa ni se distrae. Lo mismo hacen los speedrunners humanos con práctica.
-- **"¿Y si eligen la mejor partida?":** en la corrida del campeón sí, y lo decimos: la semilla 85 se eligió de 200. Por eso reportamos el éxito por nivel en 96 partidas y mostramos la evolución con partidas típicas, no las mejores.
+- **"¿Y si eligen la mejor partida?":** en la run del récord mundial sí, y lo decimos: la semilla 85 se eligió de 200. Por eso reportamos el éxito por nivel en 96 partidas y mostramos la evolución con partidas típicas, no las mejores.
 - **Prueba en vivo:** desde el menú, "Ver jugar al agente en el nivel" con cualquier nivel, sin semilla. Cada partida sale distinta.
 - **¿Para qué se usa la RAM?:** solo para saber en qué nivel va (y cargar el modelo correcto), para el sonido y para medir resultados. La red nunca la recibe.
 
@@ -71,6 +71,6 @@ Más preguntas con respuesta corta en `documentacion/preguntas_maestro.md`.
 - [ ] Cerrar notificaciones (modo No molestar de Windows).
 - [ ] Teams: compartir la pantalla completa (no solo la ventana) y activar **"Incluir sonido del equipo"**.
 - [ ] Abrir `python main.py` antes de empezar y dejar el menú listo.
-- [ ] Ensayar una vez el día anterior: evolución y campeón (la consola debe decir "Igual a la corrida de referencia").
+- [ ] Ensayar una vez el día anterior: evolución y run del récord mundial (la consola debe decir "Igual a la run de referencia").
 - [ ] Tener abiertos los dos videos de respaldo por si algo falla.
 - [ ] No tocar `modelos/finales/`, las temperaturas ni las versiones del `.venv`: la semilla 85 depende de eso.

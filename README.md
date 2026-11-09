@@ -1,12 +1,12 @@
 # Super MarI/O NES
 
-Agente de aprendizaje profundo que termina Super Mario Bros (NES) jugando desde la imagen: PPO con una red convolucional, un modelo por nivel, siguiendo la ruta 1-1 → 1-2 (warp) → 4-1 → 4-2 (enredadera) → 8-1 → 8-2 → 8-3 → 8-4. Con la semilla 85, la corrida completa rescata a Peach sin perder vidas.
+Agente de aprendizaje profundo que termina Super Mario Bros (NES) jugando desde la imagen: PPO con una red convolucional, un modelo por nivel, siguiendo la ruta 1-1 → 1-2 (warp) → 4-1 → 4-2 (enredadera) → 8-1 → 8-2 → 8-3 → 8-4. Con la semilla 85, la run completa rescata a Peach sin perder vidas.
 
 Proyecto integrador de la materia Introducción al Aprendizaje Profundo (FCFM-UANL). El nombre es un homenaje a MarI/O de SethBling (2015), que usó neuroevolución; aquí se usa aprendizaje por refuerzo profundo.
 
 - **Para ejecutarlo: `python main.py`** abre un menú con todo. También acepta acciones directas:
   - `python main.py evolucion`: la red del 1-1 desde sin entrenar hasta la final;
-  - `python main.py campeon`: la corrida completa con la semilla 85;
+  - `python main.py campeon`: la run completa con la semilla 85;
   - `python main.py nivel 4-2`;
   - `python main.py entrenar 1-1`;
   - `python main.py evaluar 8-1`.
@@ -30,7 +30,7 @@ Proyecto integrador de la materia Introducción al Aprendizaje Profundo (FCFM-UA
 
 ## Exposición (12 de noviembre)
 
-Se proyecta por Microsoft Teams: Irving comparte la pantalla desde la PC de entrenamiento y corre `exposicion.bat` (corrida completa con la semilla 85, unos 6 minutos). Al compartir, activar "Incluir sonido del equipo" para que se escuchen los efectos. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4`.
+Se proyecta por Microsoft Teams: Irving comparte la pantalla desde la PC de entrenamiento y corre `exposicion.bat` (run completa con la semilla 85, unos 6 minutos). Al compartir, activar "Incluir sonido del equipo" para que se escuchen los efectos. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4`.
 
 ## Repositorio
 

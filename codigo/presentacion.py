@@ -25,9 +25,9 @@ capturasCada = 20
 capturasPorNivel = 6
 # 8-4 gana ~9% desde el inicio: con 30 intentos la probabilidad de capturar uno completado es ~94%
 intentosCapturas = 30
-# corrida de la exposicion (27 de octubre): con estos modelos de finales/ (primeros 16 digitos del sha256) y la semilla 85
+# run de la exposicion (27 de octubre): con estos modelos de finales/ (primeros 16 digitos del sha256) y la semilla 85
 # se rescata a Peach sin perder vidas. si cambia un modelo, la semilla deja de servir; al cargar se avisa y al terminar
-# se comparan las acciones con la corrida de referencia
+# se comparan las acciones con la run de referencia
 semillaExposicion = 85
 # exito de cada modelo de finales/ desde el inicio del nivel aislado (96 partidas, 29 de octubre)
 exitoPorNivel = {'1-1': 96, '1-2': 96, '4-1': 84, '4-2': 77, '8-1': 73, '8-2': 85, '8-3': 69, '8-4': 9}
@@ -115,12 +115,12 @@ class Presentacion:
         self.nivel = nivelJuego
         self.vec = self.controlador = self.evolucion = None
         self.textoVersion = ''
-        # con semilla la corrida es la misma que corridaCompleta.py --estocastica --semilla N --dispositivo cpu: mismo
-        # dispositivo, mismo sorteo de torch, y la semilla se fija al empezar cada corrida (despues de cargar los modelos)
+        # con semilla la run es la misma que corridaCompleta.py --estocastica --semilla N --dispositivo cpu: mismo
+        # dispositivo, mismo sorteo de torch, y la semilla se fija al empezar cada run (despues de cargar los modelos)
         self.semilla = semilla
         self.rutaVideo = rutaVideo
         self.grabadorSonido = None
-        # efectos de sonido disparados desde la ram (sonido.py); no cambian la corrida
+        # efectos de sonido disparados desde la ram (sonido.py); no cambian la run
         try:
             from sonido import Reproductor
             self.reproductor = Reproductor()
@@ -242,7 +242,7 @@ class Presentacion:
         opciones.pack(fill='x', pady=(8, 0))
         self.varDeterminista = tk.BooleanVar(value=determinista)
         # sin foco en los botones, la tecla espacio solo llega al atajo de pausa de la ventana
-        # con semilla la casilla se bloquea: elegir la mas probable deja de usar el sorteo y la corrida cambia
+        # con semilla la casilla se bloquea: elegir la mas probable deja de usar el sorteo y la run cambia
         ttk.Checkbutton(opciones, text='Elegir siempre la acción más probable', takefocus=False,
                         variable=self.varDeterminista,
                         state='disabled' if self.semilla is not None or self.evolucion else 'normal').pack(anchor='w')
@@ -280,9 +280,9 @@ class Presentacion:
             if huella != huellasModelos.get(nivelRuta):
                 distintos.append(f'{nivelRuta} ({huella})')
         if distintos:
-            print('Aviso: estos modelos no son los de la corrida de la exposición:', ', '.join(distintos), flush=True)
+            print('Aviso: estos modelos no son los de la run de la exposición:', ', '.join(distintos), flush=True)
         else:
-            print('Modelos de finales/ verificados: son los de la corrida de la exposición', flush=True)
+            print('Modelos de finales/ verificados: son los de la run de la exposición', flush=True)
         return distintos
 
     def compararConReferencia(self, acciones):
@@ -292,10 +292,10 @@ class Presentacion:
         referencia = json.loads(archivo.read_text(encoding='utf-8'))['acciones']
         distinta = next((i for i, (a, b) in enumerate(zip(acciones, referencia)) if a != b), None)
         if distinta is None and len(acciones) == len(referencia):
-            print(f'Igual a la corrida de referencia ({corridaReferencia}, {len(referencia)} decisiones)', flush=True)
+            print(f'Igual a la run de referencia ({corridaReferencia}, {len(referencia)} decisiones)', flush=True)
         else:
             distinta = min(len(acciones), len(referencia)) if distinta is None else distinta
-            print(f'Aviso: distinta de la corrida de referencia desde la decisión {distinta}', flush=True)
+            print(f'Aviso: distinta de la run de referencia desde la decisión {distinta}', flush=True)
 
     # MARK: dibujo
 
@@ -449,7 +449,7 @@ class Presentacion:
         if determinista:
             accion = int(np.argmax(self.probs))
         else:
-            # el mismo sorteo que corridaCompleta.muestrearConTemperatura, para que la semilla de la misma corrida
+            # el mismo sorteo que corridaCompleta.muestrearConTemperatura, para que la semilla de la misma run
             accion = int(self.torch.multinomial(probabilidades, 1)[0, 0])
         self.conteoAcciones[accion] += 1
         return accion
@@ -526,7 +526,7 @@ class Presentacion:
         if self.semilla is not None:
             self.torch.manual_seed(self.semilla)
             if self.modelosDistintos:
-                self.barraEstado.configure(text='Aviso: modelos distintos a los de la corrida de la exposición: '
+                self.barraEstado.configure(text='Aviso: modelos distintos a los de la run de la exposición: '
                                                 + ', '.join(self.modelosDistintos))
         resultado = self.controlador.jugar(self.alMostrarCuadro, elegir, lambda: self.salir or self.reiniciar)
         if self.salir or self.reiniciar:
@@ -611,7 +611,7 @@ def main():
     parser.add_argument('--capturas', action='store_true',
                         help='guarda capturas de la ventana del primer episodio completado en documentacion/capturas_interfaz')
     parser.add_argument('--semilla', type=int,
-                        help='con --corrida --estocastica repite la corrida de corridaCompleta.py con esa semilla (en cpu)')
+                        help='con --corrida --estocastica repite la run de corridaCompleta.py con esa semilla (en cpu)')
     parser.add_argument('--evolucion', nargs='?', const=str(archivoEvolucion), metavar='SELECCION.json',
                         help='juega una partida con cada versión del entrenamiento desde cero (elegidas por evolucion.py)')
     args = parser.parse_args()
