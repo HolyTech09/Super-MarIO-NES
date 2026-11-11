@@ -31,12 +31,16 @@ carpetaSalida = carpetaRaiz / 'resultados' / 'exposicion'
 modeloFinal = carpetaRaiz / 'modelos' / 'finales' / f'{nivel}.zip'
 nombresAcciones = ['nada', 'derecha', 'derecha + A', 'derecha + B', 'derecha + A + B', 'A',
                    'izquierda', 'izquierda + A', 'izquierda + B', 'izquierda + A + B', 'abajo', 'arriba']
-colorLinea = '#1f77b4'
-colorApagado = '#d0d0d0'
-colorResalte = '#d62728'
+colorLinea = '#000000'
+colorApagado = '#c8c8c8'
+colorResalte = '#1f4e9c'
 
-plt.rcParams.update({'font.size': 11, 'axes.spines.top': False, 'axes.spines.right': False,
-                     'axes.titlesize': 12, 'axes.titleweight': 'bold'})
+# estilo de articulo: letra serif, marco completo, marcas hacia adentro, sin negritas
+plt.rcParams.update({'font.family': 'serif', 'font.serif': ['Times New Roman', 'DejaVu Serif'],
+                     'mathtext.fontset': 'stix', 'font.size': 12, 'axes.titlesize': 12,
+                     'axes.titleweight': 'normal', 'axes.linewidth': 0.8,
+                     'xtick.direction': 'in', 'ytick.direction': 'in', 'xtick.top': True, 'ytick.right': True,
+                     'grid.linestyle': ':', 'grid.linewidth': 0.6, 'grid.color': '#999999'})
 
 
 def leerEscalares():
@@ -68,22 +72,23 @@ class FiguraProgreso:
         self.figura, ejes = plt.subplots(2, 2, figsize=(anchoVideo / 100, altoVideo / 100), dpi=100)
         self.figura.subplots_adjust(left=0.07, right=0.98, top=0.86, bottom=0.08, hspace=0.42, wspace=0.18)
         self.ejeExito, self.ejeRecompensa, self.ejeDistancia, self.ejeEntropia = ejes.ravel()
-        self.titulo = self.figura.suptitle('', fontsize=17, fontweight='bold', y=0.975)
-        self.subtitulo = self.figura.text(0.5, 0.905, '', ha='center', fontsize=12, color='#444444')
+        self.titulo = self.figura.suptitle('', fontsize=16, y=0.975)
+        self.subtitulo = self.figura.text(0.5, 0.905, '', ha='center', fontsize=12)
         self.lineas = {}
-        paneles = [(self.ejeExito, 'rollout/success_rate', 100, 'Partidas ganadas al entrenar (%)'),
-                   (self.ejeRecompensa, 'rollout/ep_rew_mean', 1, 'Recompensa promedio por partida'),
-                   (self.ejeEntropia, 'train/entropy_loss', -1, 'Entropía: duda de la red al elegir acción')]
-        for eje, etiqueta, escala, titulo in paneles:
+        paneles = [(self.ejeExito, 'rollout/success_rate', 100, '(a) Tasa de éxito en entrenamiento', 'Éxito (%)'),
+                   (self.ejeRecompensa, 'rollout/ep_rew_mean', 1, '(b) Recompensa media por episodio', 'Recompensa'),
+                   (self.ejeEntropia, 'train/entropy_loss', -1, '(d) Entropía de la política', 'Entropía (nats)')]
+        for eje, etiqueta, escala, titulo, unidad in paneles:
             x, y = datos[etiqueta]
-            eje.plot(x, y * escala, color=colorApagado, lw=1.5)
-            self.lineas[etiqueta] = (eje.plot([], [], color=colorLinea, lw=2)[0], eje.plot([], [], 'o', color=colorLinea)[0], escala)
-            eje.set_title(titulo, loc='left')
+            eje.plot(x, y * escala, color=colorApagado, lw=1)
+            self.lineas[etiqueta] = (eje.plot([], [], color=colorLinea, lw=1.3)[0], eje.plot([], [], 'o', ms=4, color=colorLinea)[0], escala)
+            eje.set_title(titulo)
             eje.set_xlim(0, self.iteracionesTotales)
-            eje.set_xlabel('Iteración de entrenamiento')
-            eje.grid(alpha=0.3)
+            eje.set_xlabel('Iteración')
+            eje.set_ylabel(unidad)
+            eje.grid(True)
         self.ejeExito.set_ylim(-3, 103)
-        self.ejeDistancia.set_title('Distancia en 10 partidas de prueba por versión', loc='left')
+        self.ejeDistancia.set_title('(c) Distancia máxima en 10 partidas de prueba')
 
     def dibujar(self, iteracion):
         for etiqueta, (linea, punto, escala) in self.lineas.items():
@@ -98,8 +103,8 @@ class FiguraProgreso:
         exito = 100 * y[x <= iteracion][-1] if (x <= iteracion).any() else 0
         minutos = self.minutos(pasos)
         self.titulo.set_text(f'Iteración {iteracion:.0f} de {self.iteracionesTotales}')
-        self.subtitulo.set_text(f'{pasos / 1e6:.2f} M de pasos jugados  ·  {minutos:.0f} min de entrenamiento  ·  '
-                                f'gana {exito:.0f}% de las partidas al entrenar')
+        self.subtitulo.set_text(f'{pasos / 1e6:.2f} M de pasos, {minutos:.0f} min de entrenamiento, '
+                                f'éxito en entrenamiento de {exito:.0f}%')
 
     def minutos(self, pasos):
         conocidos = [(p, filas[0][2]) for p, filas in self.pruebas.items()]
@@ -108,27 +113,28 @@ class FiguraProgreso:
     def dibujarCajas(self, iteracion):
         eje = self.ejeDistancia
         eje.clear()
-        eje.set_title('Distancia en 10 partidas de prueba por versión', loc='left')
+        eje.set_title('(c) Distancia máxima en 10 partidas de prueba')
         versiones = [p for p in self.pruebas if p / pasosPorIteracion <= iteracion + 1e-9]
         posiciones = [p / pasosPorIteracion for p in versiones]
         if versiones:
             cajas = eje.boxplot([[x for x, _, _ in self.pruebas[p]] for p in versiones], positions=posiciones,
-                                widths=4, patch_artist=True, showfliers=True, manage_ticks=False)
+                                widths=4, patch_artist=True, showfliers=True, manage_ticks=False,
+                                flierprops={'marker': '+', 'markeredgecolor': colorLinea, 'markersize': 5})
             for caja in cajas['boxes']:
-                caja.set(facecolor='#aec7e8', edgecolor=colorLinea)
+                caja.set(facecolor='white', edgecolor=colorLinea, lw=0.8)
             for mediana in cajas['medians']:
-                mediana.set(color=colorResalte, lw=2)
+                mediana.set(color=colorLinea, lw=1.3)
             ganadas = [sum(e for _, e, _ in self.pruebas[p]) for p in versiones]
             for posicion, g in zip(posiciones, ganadas):
                 if g:
-                    eje.text(posicion, self.xMeta + 120, f'{g}', ha='center', fontsize=8, color='#2ca02c')
-        eje.axhline(self.xMeta, color='#2ca02c', ls='--', lw=1.2)
-        eje.text(2, self.xMeta - 260, 'bandera (fin del nivel); arriba: partidas ganadas de 10', fontsize=9, color='#2ca02c')
+                    eje.text(posicion, self.xMeta + 120, f'{g}', ha='center', fontsize=9)
+        eje.axhline(self.xMeta, color=colorLinea, ls='--', lw=0.8)
+        eje.text(2, self.xMeta - 280, 'Bandera (fin del nivel). Número superior: partidas ganadas de 10.', fontsize=10)
         eje.set_xlim(-6, self.iteracionesTotales + 6)
         eje.set_ylim(0, self.xMeta + 450)
-        eje.set_xlabel('Iteración de entrenamiento')
-        eje.set_ylabel('x máxima')
-        eje.grid(alpha=0.3)
+        eje.set_xlabel('Iteración')
+        eje.set_ylabel('Posición x máxima')
+        eje.grid(True)
 
     def cuadro(self):
         self.figura.canvas.draw()
@@ -176,32 +182,34 @@ def decide():
     torch.manual_seed(semillaDecide)
     obs = vec.reset()
     figura = plt.figure(figsize=(anchoVideo / 100, altoVideo / 100), dpi=100)
-    figura.suptitle('Cómo decide la red: de la imagen a la acción (modelo final del 1-1)', fontsize=16, fontweight='bold')
+    figura.suptitle('Propagación hacia adelante de la red (modelo final, nivel 1-1)', fontsize=16)
     rejilla = figura.add_gridspec(4, 13, left=0.03, right=0.98, top=0.88, bottom=0.09, hspace=0.55, wspace=0.35)
     ejeJuego = figura.add_subplot(rejilla[:, 0:4])
-    ejeJuego.set_title('1. El juego', loc='left')
+    ejeJuego.set_title('(a) Pantalla del juego', loc='left')
     imagenJuego = ejeJuego.imshow(np.zeros((240, 256, 3), np.uint8))
     ejesEntrada = [figura.add_subplot(rejilla[0, 4 + i]) for i in range(4)]
     imagenesEntrada = [e.imshow(np.zeros((84, 84)), cmap='gray', vmin=0, vmax=255) for e in ejesEntrada]
-    ejesEntrada[0].set_title('2. Entrada: 4 cuadros 84×84 en gris', loc='left')
+    ejesEntrada[0].set_title('(b) Entrada: 4 cuadros de 84 × 84 en escala de grises', loc='left')
     filasCapas = []
-    for fila, (nombre, texto) in enumerate([('capa1', '3. Capa 1: 32 filtros 8×8 (bordes)'),
-                                            ('capa2', '4. Capa 2: 64 filtros 4×4 (formas)'),
-                                            ('capa3', '5. Capa 3: 64 filtros 3×3 (objetos)')], 1):
+    for fila, (nombre, texto) in enumerate([('capa1', '(c) Conv 1: 32 filtros de 8 × 8, paso 4'),
+                                            ('capa2', '(d) Conv 2: 64 filtros de 4 × 4, paso 2'),
+                                            ('capa3', '(e) Conv 3: 64 filtros de 3 × 3, paso 1')], 1):
         ejes = [figura.add_subplot(rejilla[fila, 4 + i]) for i in range(4)]
-        imagenes = [e.imshow(np.zeros((7, 7)), cmap='magma') for e in ejes]
+        imagenes = [e.imshow(np.zeros((7, 7)), cmap='gray') for e in ejes]
         ejes[0].set_title(texto, loc='left')
         filasCapas.append((nombre, imagenes))
     for eje in [ejeJuego] + ejesEntrada + [i.axes for _, imgs in filasCapas for i in imgs]:
         eje.set_xticks([]); eje.set_yticks([])
     ejeProbs = figura.add_subplot(rejilla[:, 10:13])
-    ejeProbs.set_title('6. Probabilidad de cada acción', loc='right')
-    barras = ejeProbs.barh(range(12), np.zeros(12), color=colorApagado)
+    ejeProbs.set_title('(f) Salida: probabilidad por acción', loc='right')
+    barras = ejeProbs.barh(range(12), np.zeros(12), color=colorApagado, edgecolor=colorLinea, lw=0.6)
     ejeProbs.set_yticks(range(12), nombresAcciones)
     ejeProbs.invert_yaxis()
     ejeProbs.set_xlim(0, 1)
-    ejeProbs.set_xlabel('probabilidad')
-    textoValor = ejeProbs.text(0.98, 0.02, '', transform=ejeProbs.transAxes, ha='right', fontsize=11)
+    ejeProbs.set_xlabel('Probabilidad')
+    ejeProbs.grid(True, axis='x')
+    textoValor = ejeProbs.text(0.97, 0.03, '', transform=ejeProbs.transAxes, ha='right', fontsize=12,
+                               bbox={'fc': 'white', 'ec': colorLinea, 'lw': 0.6})
     canalesElegidos = {}
     escritor = escritorVideo(carpetaSalida / 'como_decide_la_red.mp4')
     carpetaSalida.mkdir(parents=True, exist_ok=True)
@@ -225,8 +233,8 @@ def decide():
                 imagen.set_clim(0, max(mapa.max(), 1e-6))
         for i, barra in enumerate(barras):
             barra.set_width(float(probabilidades[0, i]))
-            barra.set_color(colorResalte if i == accion else colorLinea)
-        textoValor.set_text(f'acción elegida: {nombresAcciones[accion]}\nvalor estimado: {valor:.1f}')
+            barra.set_facecolor(colorLinea if i == accion else colorApagado)
+        textoValor.set_text(f'Acción elegida: {nombresAcciones[accion]}\nValor estimado $V(s)$ = {valor:.1f}')
         figura.canvas.draw()
         cuadro = np.asarray(figura.canvas.buffer_rgba())[:, :, :3].copy()
         for _ in range(2):
@@ -241,46 +249,44 @@ def decide():
 
 
 def entrena():
-    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+    from matplotlib.patches import Rectangle, FancyArrowPatch
     datos = leerEscalares()
     x, y = datos['rollout/success_rate']
     iteracionesTotales = int(x.max())
     figura = plt.figure(figsize=(anchoVideo / 100, altoVideo / 100), dpi=100)
     eje = figura.add_axes([0.01, 0.02, 0.62, 0.86])
     eje.set_xlim(0, 10); eje.set_ylim(0, 10); eje.axis('off')
-    figura.suptitle('Cómo aprende: el ciclo de PPO (Proximal Policy Optimization)', fontsize=16, fontweight='bold')
+    figura.suptitle('Ciclo de entrenamiento con PPO (Proximal Policy Optimization)', fontsize=16)
     pasosCiclo = [
-        (5, 8.5, '1. Jugar', '16 juegos a la vez,\n512 decisiones cada uno\n= 8,192 experiencias'),
-        (7.9, 5.1, '2. Calificar', 'recompensa:\n+ avanzar a la derecha, + bandera\n− morir o atorarse'),
-        (5, 1.6, '3. Comparar', 'ventaja = lo que pasó\n− lo que la red esperaba\n(¿mejor o peor de lo previsto?)'),
-        (2.1, 5.1, '4. Ajustar', '10 épocas sobre\nlas 8,192 experiencias,\ncambio limitado (recorte 0.2)'),
+        (5, 8.5, '1. Recolección', '16 entornos en paralelo,\n512 pasos cada uno\n(8,192 transiciones)'),
+        (7.9, 5.1, '2. Recompensa', '+ avance hacia la derecha, + bandera\n− muerte o estancamiento\n(acotada a [−15, 15])'),
+        (5, 1.6, '3. Ventaja', '$A_t = $ retorno observado\n− valor estimado $V(s_t)$\n($\\gamma = 0.9$)'),
+        (2.1, 5.1, '4. Actualización', '10 épocas, lotes de 256,\nrecorte $\\epsilon = 0.2$,\ntasa de aprendizaje $10^{-4}$'),
     ]
     cajas = []
     for cx, cy, titulo, detalle in pasosCiclo:
-        caja = FancyBboxPatch((cx - 1.9, cy - 1.1), 3.8, 2.2, boxstyle='round,pad=0.05', fc='#f2f2f2', ec='#888888', lw=1.5)
+        caja = Rectangle((cx - 1.9, cy - 1.1), 3.8, 2.2, fc='white', ec=colorLinea, lw=0.8)
         eje.add_patch(caja)
-        eje.text(cx, cy + 0.6, titulo, ha='center', fontsize=14, fontweight='bold')
-        eje.text(cx, cy - 0.35, detalle, ha='center', va='center', fontsize=10)
+        eje.text(cx, cy + 0.6, titulo, ha='center', fontsize=14)
+        eje.text(cx, cy - 0.35, detalle, ha='center', va='center', fontsize=11)
         cajas.append(caja)
-    for (x1, y1), (x2, y2) in [((7.0, 8.5), (7.9, 6.3)), ((7.9, 3.9), (7.0, 1.6)), ((3.0, 1.6), (2.1, 3.9)), ((2.1, 6.3), (3.0, 8.5))]:
-        eje.add_patch(FancyArrowPatch((x1, y1), (x2, y2), connectionstyle='arc3,rad=-0.25', arrowstyle='-|>',
-                                      mutation_scale=22, lw=2, color='#888888'))
-    eje.text(5, 5.2, 'Red\nconvolucional', ha='center', va='center', fontsize=13, fontweight='bold', color=colorLinea)
+    for (x1, y1), (x2, y2) in [((6.9, 8.5), (7.9, 6.2)), ((7.9, 4.0), (6.9, 1.6)), ((3.1, 1.6), (2.1, 4.0)), ((2.1, 6.2), (3.1, 8.5))]:
+        eje.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle='-|>', mutation_scale=16, lw=0.8, color=colorLinea))
+    eje.text(5, 5.2, 'Red\nconvolucional', ha='center', va='center', fontsize=13)
     contador = eje.text(5, 4.2, '', ha='center', va='center', fontsize=11)
     ejeCurva = figura.add_axes([0.68, 0.18, 0.29, 0.55])
-    ejeCurva.plot(x, 100 * y, color=colorApagado, lw=1.5)
-    linea = ejeCurva.plot([], [], color=colorLinea, lw=2)[0]
+    ejeCurva.plot(x, 100 * y, color=colorApagado, lw=1)
+    linea = ejeCurva.plot([], [], color=colorLinea, lw=1.3)[0]
     ejeCurva.set_xlim(0, iteracionesTotales); ejeCurva.set_ylim(-3, 103)
-    ejeCurva.set_title('Partidas ganadas al entrenar (%)', loc='left')
-    ejeCurva.set_xlabel('Iteración'); ejeCurva.grid(alpha=0.3)
-    ejeCurva.spines[['top', 'right']].set_visible(False)
+    ejeCurva.set_title('Tasa de éxito en entrenamiento')
+    ejeCurva.set_xlabel('Iteración'); ejeCurva.set_ylabel('Éxito (%)'); ejeCurva.grid(True)
     escritor = escritorVideo(carpetaSalida / 'como_aprende_ppo.mp4')
     carpetaSalida.mkdir(parents=True, exist_ok=True)
     # las dos primeras vueltas lentas para explicar cada paso; luego una vuelta por iteracion para ver la curva subir
     recorrido = [(i // 4, i % 4, 45) for i in range(8)] + [(k, k % 4, 2) for k in range(2, iteracionesTotales + 1)]
     for iteracion, paso, cuadros in recorrido:
         for i, caja in enumerate(cajas):
-            caja.set(fc='#ffe9a8' if i == paso else '#f2f2f2', ec=colorResalte if i == paso else '#888888')
+            caja.set(fc='#e6e6e6' if i == paso else 'white', lw=2.2 if i == paso else 0.8)
         visibles = x <= iteracion
         linea.set_data(x[visibles], 100 * y[visibles])
         contador.set_text(f'iteración {iteracion}\n{iteracion * pasosPorIteracion / 1e6:.2f} M de pasos')
