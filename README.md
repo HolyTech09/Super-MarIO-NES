@@ -1,37 +1,75 @@
+🌐 **English** | [Español](README.es.md)
+
 # Super MarI/O NES
 
-Agente de aprendizaje profundo que termina Super Mario Bros (NES) jugando desde la imagen: PPO con una red convolucional, un modelo por nivel, siguiendo la ruta 1-1 → 1-2 (warp) → 4-1 → 4-2 (enredadera) → 8-1 → 8-2 → 8-3 → 8-4. Con la semilla 85, la run completa rescata a Peach sin perder vidas.
+Deep Reinforcement Learning agent that beats **Super Mario Bros (NES)** playing directly from raw pixel input. It uses **PPO (Proximal Policy Optimization)** with a Convolutional Neural Network (CNN), training one specialized model per level along the speedrun warp route:
 
-Proyecto integrador de la materia Introducción al Aprendizaje Profundo (FCFM-UANL). El nombre es un homenaje a MarI/O de SethBling (2015), que usó neuroevolución; aquí se usa aprendizaje por refuerzo profundo.
+`1-1` → `1-2` *(warp)* → `4-1` → `4-2` *(vine)* → `8-1` → `8-2` → `8-3` → `8-4`
 
-- **Para ejecutarlo: `python main.py`** abre un menú con todo. También acepta acciones directas:
-  - `python main.py evolucion`: la red del 1-1 desde sin entrenar hasta la final;
-  - `python main.py campeon`: la run completa con la semilla 85;
-  - `python main.py nivel 4-2`;
-  - `python main.py entrenar 1-1`;
-  - `python main.py evaluar 8-1`.
-- Cómo montarlo y correrlo: `LEEME_AUDITORIA.md`.
-- Plan de la exposición: `documentacion/plan_exposicion.md`. Guía para el reporte final: `documentacion/guia_documentacion_final.md`.
-- Estado, herramientas y convenciones: `CLAUDE.md`.
-- Resultados y aprendizajes: `documentacion/hallazgos.md`.
-- Registro de decisiones: `documentacion/decisiones_del_proyecto.md`.
+On **seed 85**, the agent completes the full run and rescues Princess Peach without losing a single life.
 
-## La ventana de la exposición
+> Built as the final project for *Introduction to Deep Learning* (FCFM-UANL). The name is a tribute to SethBling's *MarI/O* (2015), which used neuroevolution; this project uses deep reinforcement learning instead.
 
-`codigo/presentacion.py` abre la ventana "Super MarI/O NES" (tkinter estándar):
+---
 
-- El juego a 60 fps con un control de NES que marca los botones que presiona el agente.
-- Panel Estado: Nivel, Vidas, Tiempo y Resultado. La barra de estado dice "Jugando" o el resultado.
-- Lo que ve la red y Decisión de la red (probabilidades de cada acción).
-- Panel Números: Decisiones, Tiempo de juego, Saltos, Confianza (probabilidad máxima), Acción más usada (%), Entrenamiento (millones de pasos del modelo) y Éxito del nivel.
-- Sonido en vivo: `codigo/sonido.py` lee los búferes de sonido de la RAM y dispara efectos propios sintetizados (ondas cuadradas, sin audio de Nintendo). Con `--video` la pista se mezcla en el video con ffmpeg.
+## Quick Start
 
-Éxito por nivel en 96 partidas (29 de octubre): 1-1 96%, 1-2 96%, 4-1 84%, 4-2 77%, 8-1 73%, 8-2 85%, 8-3 69%, 8-4 9%. No se entrena más el 8-4.
+Install dependencies and launch the interactive menu:
 
-## Exposición (12 de noviembre)
+```bash
+pip install -r requirements.txt
+python main.py
+```
 
-Se proyecta por Microsoft Teams: Irving comparte la pantalla desde la PC de entrenamiento y corre `exposicion.bat` (run completa con la semilla 85, unos 6 minutos). Al compartir, activar "Incluir sonido del equipo" para que se escuchen los efectos. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4`.
+You can also run specific modes directly from the CLI:
 
-## Repositorio
+```bash
+python main.py evolucion     # Watch the 1-1 agent evolve from untrained to final
+python main.py campeon       # Full deathless run on seed 85
+python main.py nivel 4-2     # Run a specific level
+python main.py entrenar 1-1  # Train a level model
+python main.py evaluar 8-1   # Evaluate a level model
+```
 
-Repo privado https://github.com/HolyTech09/Super-MarIO-NES (rama main). Los modelos (incluidos los 8 finales), los experimentos (salvo `experimentos/8-4/busquedaSemillas/`) y los videos no se versionan por su tamaño. Los 2105 checkpoints intermedios (41 GB) se borraron el 3 de noviembre; su lista está en `documentacion/inventario_experimentos.md` e `inventario_checkpoints.csv`. La carpeta quedó en ~5.8 GB.
+For detailed setup and environment instructions, see [`LEEME_AUDITORIA.md`](LEEME_AUDITORIA.md).
+
+---
+
+## Live Visualization & Telemetry UI
+
+`codigo/presentacion.py` launches a custom `tkinter` dashboard (**Super MarI/O NES**) featuring:
+
+- **60 FPS Gameplay & NES Controller Overlay:** Displays the live game alongside an NES controller highlighting the buttons pressed by the agent.
+- **Network Vision & Policy:** Shows the exact preprocessed input seen by the CNN and the real-time action probability distribution.
+- **State & Metrics Panels:** Level, lives, timer, status, total decisions, play time, jumps, confidence (max probability), most-used action (%), training steps (millions), and level success rate.
+- **Synthesized Live Audio:** `codigo/sonido.py` reads the NES RAM sound buffers and synthesizes custom square-wave sound effects (no copyrighted Nintendo audio). Passing `--video` mixes the audio track into the output video via `ffmpeg`.
+
+---
+
+## Evaluation Results
+
+Success rate across **96 evaluation runs** per level:
+
+| Level | Success Rate |
+| :---: | :---: |
+| `1-1` | **96%** |
+| `1-2` | **96%** |
+| `4-1` | **84%** |
+| `4-2` | **77%** |
+| `8-1` | **73%** |
+| `8-2` | **85%** |
+| `8-3` | **69%** |
+| `8-4` | **9%** |
+
+---
+
+## Repository Structure & Documentation
+
+- `main.py` — Interactive CLI and entry point
+- `codigo/` — Agent, training, evaluation, UI (`presentacion.py`), and audio (`sonido.py`)
+- [`LEEME_AUDITORIA.md`](LEEME_AUDITORIA.md) — Setup and execution guide
+- [`documentacion/hallazgos.md`](documentacion/hallazgos.md) — Results and key findings
+- [`documentacion/decisiones_del_proyecto.md`](documentacion/decisiones_del_proyecto.md) — Project decisions log
+- [`CLAUDE.md`](CLAUDE.md) — Conventions and tooling notes
+
+> **Note:** Trained model weights (including the 8 final models), most experiment logs, and recorded videos are excluded from version control due to file size.
