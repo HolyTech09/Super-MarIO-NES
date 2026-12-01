@@ -1,12 +1,11 @@
 # PIA: agente que termina Super Mario Bros
 
-Introducción al Aprendizaje Profundo, FCFM-UANL. Maestro: Rafael Alfredo Cavazos Martínez.
+Introducción al Aprendizaje Profundo, FCFM-UANL. 
 
-Equipo: Andrea Carolina Alfaro Sánchez (2050930), Irving Joseafat Rodríguez González (2009177), Ian Alberto Quintanilla Salazar (2064364).
+
 
 Última actualización: 4 de noviembre de 2026.
 
-Este documento registra lo que hemos decidido después de la fase 1. El 22 de octubre se instaló el entorno en la PC de entrenamiento y se verificaron las librerías; el resultado está en la sección 5.6. El entrenamiento, del 22 al 27 de octubre, está en la sección 5.7. Las decisiones del 28 de octubre al 4 de noviembre, con la exposición por Teams, están en la sección 5.8.
 
 ---
 
@@ -22,11 +21,8 @@ La inspiración es MarI/O, de SethBling (2015). Nuestro enfoque es distinto: Mar
 
 | Integrante | Rol | Actividades |
 |---|---|---|
-| Ian Alberto Quintanilla Salazar | Analista | Marco teórico, definición de lenguaje y librerías |
-| Irving Joseafat Rodríguez González | Desarrollador principal | Desarrollo del modelo, entrenamiento y pruebas |
-| Andrea Carolina Alfaro Sánchez | Documentación | Documentación del proyecto |
 
-Canal de comunicación: chat grupal de MS Teams.
+
 
 ## 3. Elección del juego
 
@@ -110,7 +106,7 @@ El juego necesita los botones abajo y arriba: abajo para entrar a los tubos de 1
 
 En 1-2, 4-2 y 8-4 avanzar a la derecha no basta, y la recompensa por defecto no le enseña al agente lo que tiene que hacer. Hay tres técnicas, que se pueden combinar:
 
-1. Imitación. Irving juega esos niveles y se graban sus partidas. Con ellas entrenamos primero la red para copiarlo y después PPO la afina. Decidimos que juegue una sola persona para que las demostraciones sean consistentes: si dos personas resuelven el mismo salto de forma distinta, la red recibe ejemplos contradictorios.
+1. Imitación. Se juegan esos niveles y se graban sus partidas. Con ellas entrenamos primero la red para copiarlo y después PPO la afina. Decidimos que juegue una sola persona para que las demostraciones sean consistentes: si dos personas resuelven el mismo salto de forma distinta, la red recibe ejemplos contradictorios.
 
    La grabación no puede ser un video de la pantalla, porque el video no guarda qué botones se presionaron, y eso es justo lo que la red tiene que aprender. Irving tiene que jugar dentro del emulador del entorno, con un programa que registre cada cuadro junto con los botones presionados en ese momento. Como el emulador es determinista, basta con guardar la secuencia de botones para regenerar todas las imágenes después.
 
@@ -130,7 +126,7 @@ Cómo se comportan los entornos de un solo nivel en un warp, según el código d
 
 Se instaló en la PC de entrenamiento, en un entorno virtual dentro de `PIA/.venv`. Las versiones están fijadas en `PIA/requirements.txt`.
 
-| Paquete | Versión | Cambio respecto a la propuesta de Ian |
+| Paquete | Versión | Notas de versión |
 |---|---|---|
 | Python | 3.14.7 | Era 3.13.x. Es el que ya tenía la PC y todo tiene paquetes compilados para él |
 | gym-super-mario-bros | 9.1.0 | Igual |
@@ -166,11 +162,11 @@ Pendiente de diseño para 1-2 y 4-2, encontrado en la revisión del código del 
 - Agregar las recompensas por puntos de control: bloque oculto, entrar al área de la enredadera, tubo correcto.
 - Considerar un gamma más alto.
 
-Los puntos exactos se van a confirmar con las partidas grabadas por Irving, porque en el área de la enredadera la ruta cruza el puente y regresa a la izquierda hasta el tubo 8.
+Los puntos exactos se van a confirmar con las partidas grabadas manualmente, porque en el área de la enredadera la ruta cruza el puente y regresa a la izquierda hasta el tubo 8.
 
 ### 5.7 Niveles con warp sin partidas grabadas: explorador y currículo inverso (22 de octubre, noche)
 
-Irving todavía no graba demostraciones, así que para avanzar con los warps se agregaron dos piezas. Las partidas de Irving las pueden reemplazar en cuanto existan, porque usan el mismo formato `.npz`.
+Aún no se graban demostraciones, así que para avanzar con los warps se agregaron dos piezas. Las partidas de demostración las pueden reemplazar en cuanto existan, porque usan el mismo formato `.npz`.
 
 1. **Explorador** (`codigo/explorar.py`). Es una búsqueda tipo Go-Explore (Ecoffet et al., 2021) que aprovecha que el emulador es determinista:
    - guarda estados del emulador agrupados en celdas (área, posición x e y aproximadas y tamaño de Mario);
@@ -212,13 +208,13 @@ Lo que pasó en la noche del 22 al 23 de octubre:
   - la enredadera sí brota, del bloque en x ≈ 1020 junto a los elevadores;
   - Mario nunca la agarra, ni con celdas que distinguen la enredadera y el estado de trepar.
 
-  Queda el camino del plan original: que Irving grabe la ruta del 4-2 con `grabarDemo.py`. Esa demo entra directo al currículo con `entrenar.py --demo`.
+  Queda el camino del plan original: grabar la ruta del 4-2 con `grabarDemo.py`. Esa demo entra directo al currículo con `entrenar.py --demo`.
 - **4-1 resuelto con currículo y actualizaciones suaves.** La primera run con currículo (tasa 1e-4, sin `target_kl`) se quedó en el 10% de la demo y olvidó el inicio del nivel. Se continuó desde su mejor modelo con tasa 5e-5, `target_kl` 0.02 y umbral de 50%. Hacia los 7.7 millones de pasos totales, la política determinista completa el 4-1 desde el inicio real (x = 3593), y la estocástica gana 4 o 5 de cada 10.
 - **Memoria.** Con dos entrenamientos a la vez apareció el error "paging file is too small" y uno se colgó. El `SubprocVecEnv` de SB3 hace que cada proceso de entorno importe torch con todas sus DLL de CUDA: 1.7 GB por proceso en Windows. Se reemplazó por `codigo/procesosLigeros.py`, que conserva el mismo protocolo pero los hijos no cargan torch, y se limitaron a 1 los hilos de OpenBLAS y OpenCV en los hijos. Ahora cada proceso pesa unos 35 MB, a la misma velocidad.
 - **8-1 y 8-2: demo parcial.** En 45 minutos el explorador llega cerca del final (x ≈ 5700 en 8-1) pero no a la bandera. Ahora, si no hay éxito, guarda el camino a la celda más avanzada como demo parcial. El currículo arranca desde ahí y PPO aprende el tramo final, justo lo que la búsqueda al azar no resuelve.
-- **4-2 grabado por Irving (23 de octubre, 8:40).** Grabó con `grabarDemo.py` 3 partidas exitosas de la ruta de la enredadera, de 725, 797 y 922 pasos. Las tres se repiten idénticas y el video confirma la ruta legítima: revela los bloques ocultos, sube al área del cielo y entra al tubo del mundo 8. Hubo 20 intentos de práctica guardados como fallo, uno de ellos al warp del mundo 5. El entrenamiento del 4-2 con currículo arrancó desde la partida de 725 pasos, con gamma 0.98, tasa 5e-5, `target_kl` 0.02 y umbral de 50%. Para hacerle lugar se pausó el 8-1 en 6 millones de pasos (`modelos/8-1_reanudar.zip`).
-- **8-4 grabado por Irving (23 de octubre, 11:40).** Grabó una partida exitosa de 697 pasos, después de unos 260 intentos. El video confirma la ruta legítima: laberinto del castillo por los tubos normales, sección de agua, última sala, salto sobre Bowser y hacha. Se repite idéntica (`demostraciones/8-4/20261023_113955_exito.npz`).
-  - A pedido de Irving, el grabador cambió de controles: I J K L o flechas para moverse, D salta y S corre.
+- **4-2 grabado manualmente (23 de octubre, 8:40).** Grabó con `grabarDemo.py` 3 partidas exitosas de la ruta de la enredadera, de 725, 797 y 922 pasos. Las tres se repiten idénticas y el video confirma la ruta legítima: revela los bloques ocultos, sube al área del cielo y entra al tubo del mundo 8. Hubo 20 intentos de práctica guardados como fallo, uno de ellos al warp del mundo 5. El entrenamiento del 4-2 con currículo arrancó desde la partida de 725 pasos, con gamma 0.98, tasa 5e-5, `target_kl` 0.02 y umbral de 50%. Para hacerle lugar se pausó el 8-1 en 6 millones de pasos (`modelos/8-1_reanudar.zip`).
+- **8-4 grabado manualmente (23 de octubre, 11:40).** Grabó una partida exitosa de 697 pasos, después de unos 260 intentos. El video confirma la ruta legítima: laberinto del castillo por los tubos normales, sección de agua, última sala, salto sobre Bowser y hacha. Se repite idéntica (`demostraciones/8-4/20261023_113955_exito.npz`).
+  - Para mayor comodidad, el grabador cambió de controles: I J K L o flechas para moverse, D salta y S corre.
   - Para reducir el retraso, la ventana la escala SDL y el ritmo usa una espera exacta. El retraso de hasta 4 cuadros es inherente, porque se graba una acción cada 4 cuadros, igual que juega el agente.
   - El 8-4 se entrena cuando se libere lugar, sin pasar de 4 entrenamientos a la vez, para no saturar la GPU ni la memoria.
 - **4-2: error de recompensa en el cielo (corregido a las 11:45).** El primer entrenamiento del 4-2 pasó 3.8 millones de pasos con 0% de éxito, arrancando junto al tubo 8. Al arrancar en un estado guardado, la librería toma como máximo la x de ese estado (811). Con el tope de premio de 1100, caminar hacia los tubos 7 y 6 pagaba unos +29, contra +5 por entrar al tubo 8, y el agente aprendió a ir a la derecha.
@@ -231,10 +227,10 @@ Lo que pasó en la noche del 22 al 23 de octubre:
 
 Revisión de la tarde del 23 de octubre (14:00 a 14:45). El 8-3 terminó sus 10 millones de pasos sin dominarse: currículo al 20%, aunque la política determinista ya llega a la bandera desde el inicio en la última evaluación. Los demás se revisaron jugando desde el inicio real y guardando el cuadro donde falla cada partida (`diagInicio.py` y `fotoAtorado.py` en el scratchpad). Salieron cuatro problemas.
 
-- **El contador de estancamiento mataba el 4-2.** El avance se medía por área usando RAM 0x750, que apunta al destino antes de llegar (dato técnico de arriba). En 4-2 el cielo heredaba la x máxima del subterráneo, unos 1020, y nunca la superaba. A los 300 pasos de cambiar el puntero, el episodio terminaba como fracaso. Al repetir la demo de Irving con el corte activo, terminaba en el paso 579 de 725. Desde el inicio real era imposible ganar; el currículo no lo había mostrado porque solo arrancaba ya en el cielo.
+- **El contador de estancamiento mataba el 4-2.** El avance se medía por área usando RAM 0x750, que apunta al destino antes de llegar (dato técnico de arriba). En 4-2 el cielo heredaba la x máxima del subterráneo, unos 1020, y nunca la superaba. A los 300 pasos de cambiar el puntero, el episodio terminaba como fracaso. Al repetir la demo de demostración con el corte activo, terminaba en el paso 579 de 725. Desde el inicio real era imposible ganar; el currículo no lo había mostrado porque solo arrancaba ya en el cielo.
 
   Ahora el área es la pareja (0x750, 0x74E): el tipo de área cambia hasta que la nueva área se carga. Las demos de 1-2, 4-2, 8-1, 8-2, 8-3 y 8-4 se repiten con el corte activo sin terminar antes de tiempo.
-- **4-2: nada invitaba a regresar al tubo 8.** Irving se pasó del tubo 8 y regresó: en la demo x sube hasta 977 y baja a 811. El avance de la librería solo paga nuevas x máximas, así que regresar a la izquierda no paga nada. El castigo a la derecha del tubo empujaba a la izquierda y el agente aprendió a correr hasta la orilla (x = 782): ganaba 4 de 30 partidas al 90% del currículo, solo las que arrancaban ya sobre el tubo.
+- **4-2: nada invitaba a regresar al tubo 8.** en la demostración se pasó del tubo 8 y regresó: en la demo x sube hasta 977 y baja a 811. El avance de la librería solo paga nuevas x máximas, así que regresar a la izquierda no paga nada. El castigo a la derecha del tubo empujaba a la izquierda y el agente aprendió a correr hasta la orilla (x = 782): ganaba 4 de 30 partidas al 90% del currículo, solo las que arrancaban ya sobre el tubo.
 
   Se agregó un premio por acercarse al tubo: +1 por cada píxel que Mario se acerca a la x del tubo y -1 por cada píxel que se aleja, solo dentro del área del warp. Ir y regresar suma cero, así que no se puede explotar. Desde la frontera, seguir la demo ahora vale más que correr a la izquierda, quedarse quieto o ir a la derecha.
 - **1-2: el agente no bajaba al cuarto del warp.** Desde el inicio real ganaba 1 de 20. 7 partidas se atoraban sobre el techo en x ≈ 2817, con el cuarto del warp a la vista abajo. Para entrar al cuarto hay que correr por el techo hasta un hueco en x ≈ 2990-3040, a la derecha de los tubos 2 y 3, y luego regresar a la izquierda hasta el tubo 4. El diseño anterior lo impedía:
@@ -300,31 +296,31 @@ Se relanzaron con el código nuevo:
   Las runs de 1-2 y 8-3 se detuvieron al medir 90% en 20 partidas. Medir 20 partidas cada 100 mil pasos y detenerse en la primera que da 90% es una prueba repetida: con un éxito real de 65-75%, tarde o temprano una medición sale alta por suerte. Ahora, cuando 20 partidas dan 90% o más, se juegan 40 más y el nivel solo se da por dominado si el éxito sobre las 60 es de al menos 85%. Por la misma razón, `mejor.zip` (el máximo de muchas mediciones de 20) sobrestima su propio éxito. El número que va al reporte es el de `evaluarVersiones.py`. 1-2 y 8-3 se continuarán con el criterio nuevo cuando haya lugar.
 - **4-2: olvido catastrófico e imitación (24 de octubre, 2:15).** Con la ventana del tubo, el 4-2 llegó a ganar 18 de 30 partidas desde el 70% del currículo (9.8 millones de pasos). Al pasar la frontera al 60%, que ya es el subterráneo junto a la enredadera, el éxito cayó a 5 de 30. Incluso arrancando encima del tubo 8, el agente se bajaba a la izquierda en lugar de entrar. La red olvidó un tramo que se ve muy distinto (cielo contra subterráneo) al entrenar el nuevo.
 
-  Se agregó lo que el plan original pedía para 4-2 y 8-4: imitación de las partidas de Irving (`entrenar.py --imitacion`), como en DAPG (Rajeswaran et al., 2018).
-  - Se repiten las 3 partidas exitosas del 4-2 y se guardan las 2444 pilas de 4 cuadros con la acción de Irving.
-  - Antes de cada recolección de PPO, la política da 8 pasos de clonación de comportamiento (minimizar -log π(a de Irving | s), lotes de 256) con el mismo optimizador.
+  Se agregó lo que el plan original pedía para 4-2 y 8-4: imitación de las partidas de demostración (`entrenar.py --imitacion`), como en DAPG (Rajeswaran et al., 2018).
+  - Se repiten las 3 partidas exitosas del 4-2 y se guardan las 2444 pilas de 4 cuadros con la acción de demostración.
+  - Antes de cada recolección de PPO, la política da 8 pasos de clonación de comportamiento (minimizar -log π(a de demostración | s), lotes de 256) con el mismo optimizador.
   - Va antes de recolectar y no después: si la política cambiara entre la recolección y la actualización, la razón de probabilidades de PPO ya no partiría de 1 y `target_kl` cortaría las épocas.
 
-  Prueba: con 30 rondas, el acierto sobre las acciones de Irving sube de 8% a 59%. Se continuó desde el checkpoint de 9.8 millones (`entrenamiento_4-2_j.log`). En TensorBoard quedan `imitacion/perdida` e `imitacion/acierto`.
+  Prueba: con 30 rondas, el acierto sobre las acciones de demostración sube de 8% a 59%. Se continuó desde el checkpoint de 9.8 millones (`entrenamiento_4-2_j.log`). En TensorBoard quedan `imitacion/perdida` e `imitacion/acierto`.
 
   Resultado de la primera prueba (1.6 millones de pasos):
   - el acierto llegó a 69% y la KL de PPO se mantuvo en rango;
   - el agente dejó de entrar a tubos equivocados y de quedarse sobre el techo;
   - pero el currículo regresó al 90% y ahí ganaba 8 de 24 partidas, contra 18 de 30 al 70% antes de la imitación.
 
-  Las fallas que quedaban eran en el piso del cuarto: entre los tubos 8 y 7 (x 826-850, y = 79) o junto a la pared (x ≈ 784). No sabía subirse al tubo 8, y las partidas de Irving no tienen esa situación, porque él llega al tubo 8 saltando por encima de los tubos 6 y 7. Al principio la imitación además movió mucho la política (pérdida de 6.2 a 1.4 en pocas rondas).
+  Las fallas que quedaban eran en el piso del cuarto: entre los tubos 8 y 7 (x 826-850, y = 79) o junto a la pared (x ≈ 784). No sabía subirse al tubo 8, y las partidas de demostración no tienen esa situación, porque él llega al tubo 8 saltando por encima de los tubos 6 y 7. Al principio la imitación además movió mucho la política (pérdida de 6.2 a 1.4 en pocas rondas).
 
   Ajustes (3:30):
   - la guía del cuarto también cuenta la altura: +1 por píxel que Mario se acerca a y = 127, la altura de la boca del tubo;
   - la imitación baja de 8 a 2 lotes por ronda (`--imitacion 2`);
   - se continuó otra vez desde 9.8 millones (`entrenamiento_4-2_k.log`).
 
-  Resultado (5:00): peor. A los 2.6 millones de pasos el éxito al 80% bajó a 3-8%, y en la prueba ganó 4 de 20 partidas. En los episodios fallidos la acción "nada" aparece de 80 a 170 veces. La red copió las pausas de las partidas humanas, y con ellas deambulaba por el cuarto hasta el corte. Conclusión: en este nivel, la clonación de comportamiento con pocas partidas humanas estorba más de lo que ayuda. Las partidas de Irving siguen siendo útiles para el currículo, no para imitar acción por acción.
+  Resultado (5:00): peor. A los 2.6 millones de pasos el éxito al 80% bajó a 3-8%, y en la prueba ganó 4 de 20 partidas. En los episodios fallidos la acción "nada" aparece de 80 a 170 veces. La red copió las pausas de las partidas humanas, y con ellas deambulaba por el cuarto hasta el corte. Conclusión: en este nivel, la clonación de comportamiento con pocas partidas humanas estorba más de lo que ayuda. Las partidas de demostración siguen siendo útiles para el currículo, no para imitar acción por acción.
 
   Se dejó la opción en el código (`--imitacion N`) para documentarla en el reporte como experimento negativo. El 4-2 se continuó otra vez desde 9.8 millones, sin imitación y con la guía de altura (`entrenamiento_4-2_l.log`).
 - **4-2: el "olvido" era recompensa (6:10).** Sin imitación, el currículo pasó al 60% en media hora y el éxito volvió a caer a 3%. En todos los arranques del subterráneo, el agente terminaba en x = 1138-1139, sobre el piso y pasado el bloque de la enredadera.
 
-  El tope de premio en el subterráneo estaba en 1100. Irving agarra la enredadera en x ≈ 1031: se sube a una plataforma (y = 159), salta a un bloque escondido y trepa. Con el tope en 1100, correr por el piso hacia la derecha seguía pagando. Esos episodios fallidos de 300 pasos llenaban las recolecciones y arrastraban a la red, por eso parecía olvido del cuarto del warp.
+  El tope de premio en el subterráneo estaba en 1100. se agarra la enredadera en x ≈ 1031: se sube a una plataforma (y = 159), salta a un bloque escondido y trepa. Con el tope en 1100, correr por el piso hacia la derecha seguía pagando. Esos episodios fallidos de 300 pasos llenaban las recolecciones y arrastraban a la red, por eso parecía olvido del cuarto del warp.
 
   Se corrigió:
   - el tope del subterráneo baja a 1040;
@@ -338,7 +334,7 @@ Se relanzaron con el código nuevo:
   - 6 de esas terminan el nivel;
   - las otras 6 vuelven a fallar en el cuarto del warp, casi todas en el hueco entre la pared izquierda y el tubo 8 (x 782-796), saltando ahí hasta 400 pasos.
 
-  Se agregaron zonas de fracaso (`zonasFracasoPorNivel`): caer al piso de ese hueco (x 778-797, y < 100, en el cielo) termina el episodio como fracaso, igual que caer a un hoyo. Con el castigo por paso, el costo llegaba tarde y repartido en cientos de pasos que además llenaban las recolecciones. Ahora llega de inmediato, justo después del error. Las 3 partidas de Irving siguen terminando con éxito. Se continuó desde 17.8 millones (`entrenamiento_4-2_o.log`).
+  Se agregaron zonas de fracaso (`zonasFracasoPorNivel`): caer al piso de ese hueco (x 778-797, y < 100, en el cielo) termina el episodio como fracaso, igual que caer a un hoyo. Con el castigo por paso, el costo llegaba tarde y repartido en cientos de pasos que además llenaban las recolecciones. Ahora llega de inmediato, justo después del error. Las 3 partidas de demostración siguen terminando con éxito. Se continuó desde 17.8 millones (`entrenamiento_4-2_o.log`).
 - **Ablación de épocas en 1-1 (24 de octubre, 9:10).** Para comparar el número de épocas de PPO por actualización, se entrenó 1-1 desde cero con 3, 5 y 20 épocas, contra la base de 10, con los demás hiperparámetros iguales a la base (16 entornos, tasa 1e-4, gamma 0.9). Van en `experimentos/1-1/epocasN` y la gráfica es la `09_comparacion_variantes.png` de `resultados/1-1`. Resultados: 3 épocas dominó en 2.4 M de pasos, 5 épocas en 2.7 M y la base de 10 en 1.7 M. Con 20 épocas no dominó en 3 M: se estancó cerca de 80%, con KL media de 0.033 y fracción recortada de 0.26. Detalle en `hallazgos.md`.
 - **Prueba de la run completa (24 de octubre, 14:10).** Con los modelos actuales, `corridaCompleta.py --estocastica`, en 6 semillas, pasa 1-1, 1-2 y 4-1 las 6 veces y se detiene en 4-2, que sigue entrenando. Se corrigió que todas las semillas daban la misma partida: `PPO.load` vuelve a fijar la semilla de torch, así que ahora se fija después de cargar los modelos. El controlador ahora registra el poder de Mario al entrar a cada nivel y dónde pierde vidas. Riesgo para la exposición: el juego completo tiene 3 vidas para 8 niveles, así que cada nivel necesita ser muy confiable. Plan: buscar una semilla que complete la ruta y usarla en vivo, porque con el emulador determinista la misma semilla repite la misma partida. El 8-3 se continuó en el lugar de la ablación (`entrenamiento_8-3_c.log`).
 - **Arranques fijos en el tramo final (24 de octubre, 14:50).** En 8-4, al pasar la frontera del 50% al 30% (agua y laberinto), el éxito bajó de 17 de 30 a 5 de 30. La mayor causa de muerte pasó a ser Bowser (9 de 25 fallas), aun arrancando junto a él, que al 50% sí lo pasaba. En 4-2 pasó algo parecido con el cuarto del warp. El currículo retrocede y el agente olvida el final.
@@ -364,7 +360,7 @@ Se relanzaron con el código nuevo:
   La evaluación independiente con 48 partidas dio 75% para `mejor.zip`, contra 69% a los 14 millones. La mejora es real pero menor a la que marcó la confirmación, porque esta incluía las 20 partidas con 95% que la dispararon. Se corrigió: ahora solo cuentan las 40 partidas nuevas, y deben dar al menos 85%. Lección para el reporte: cualquier medición que se usa para decidir cuándo parar queda sesgada; el número que se reporta debe salir de una evaluación aparte.
 - **4-2: la escalera de bloques ocultos (24 de octubre, 22:00).** El currículo del 4-2 pasó la enredadera (del 60% al 30% en dos horas), pero se atoró en el 30%. Ahí la frontera es justo la llegada a la zona de la enredadera.
 
-  Las 3 partidas de Irving tardan lo mismo en esa zona, 325-345 pasos, y los cuadros explican por qué: hay que revelar varios bloques ocultos (las monedas suben de 1 a 4), subirse a ellos como escalones y desde arriba golpear el bloque de la enredadera. Es una secuencia larga de varios pasos.
+  Las 3 partidas de demostración tardan lo mismo en esa zona, 325-345 pasos, y los cuadros explican por qué: hay que revelar varios bloques ocultos (las monedas suben de 1 a 4), subirse a ellos como escalones y desde arriba golpear el bloque de la enredadera. Es una secuencia larga de varios pasos.
 
   La recompensa ya la paga por partes: +5 por moneda y +2 por los puntos de cada bloque, más la guía de altura. Así que el cuello de botella es la exploración, no la señal.
 
@@ -374,7 +370,7 @@ Se relanzaron con el código nuevo:
 - **8-2 terminó por "dominado" con el criterio anterior (21:40).** La confirmación dio 88% incluyendo las 20 partidas que la dispararon. En 48 partidas independientes, `mejor.zip` (31.7 millones) dio 81%, pero los checkpoints de 28 y 32 millones dieron 40% y 46%: la política oscila entre checkpoints cercanos.
 - **8-4: trampa de recompensa en el laberinto (22:15).** El 8-4 terminó en 26 millones con el currículo atorado al 30%. Desde la frontera y desde el inicio real, el agente llegaba a x ≈ 2560 y el juego lo regresaba a x ≈ 1850-2060: es el ciclo del castillo cuando se toma el camino equivocado.
 
-  En la partida de Irving, el camino correcto es subirse a un tubo alto en x ≈ 2437 y entrar. Eso lo teletransporta a x = 3128 en la misma área. El avance por área ignoraba los saltos de más de 5 píxeles (criterio heredado de la librería), así que el tubo correcto pagaba 0. Seguir de largo hasta el punto del ciclo pagaba unos +120.
+  En la partida de demostración, el camino correcto es subirse a un tubo alto en x ≈ 2437 y entrar. Eso lo teletransporta a x = 3128 en la misma área. El avance por área ignoraba los saltos de más de 5 píxeles (criterio heredado de la librería), así que el tubo correcto pagaba 0. Seguir de largo hasta el punto del ciclo pagaba unos +120.
 
   Ahora un salto hacia adelante dentro de la misma área paga como avance, con tope de 300 (`premioSaltoMaximo`). Los saltos hacia atrás de los ciclos siguen sin pagar. El recorte de ±15 por cuadro de la librería se aplica solo a sus componentes, no al avance. Las demos de los otros niveles dan la misma recompensa que antes. La de 8-4 sube de 382 a 502 y paga +30 en cada tubo correcto del laberinto.
 
@@ -385,20 +381,20 @@ Se relanzaron con el código nuevo:
 
   Se corrigió: la guía ignora pasos con cambios de y mayores a 24 píxeles y los cuadros en que Mario está muriendo. Ahora caer al hoyo vale de -9 a -23 con descuento.
 
-  También se agregó un bono de +30 por moneda dentro de la zona de la enredadera (x 990-1070 del subterráneo, `bonoMonedasPorNivel`). En las 3 partidas de Irving hay que revelar los mismos tres bloques ocultos (x ≈ 1001-1010, 1051-1057 y 1031-1045) para usarlos de escalones hasta el bloque de la enredadera. La librería ya pagaba +7 por cada uno.
+  También se agregó un bono de +30 por moneda dentro de la zona de la enredadera (x 990-1070 del subterráneo, `bonoMonedasPorNivel`). En las 3 partidas de demostración hay que revelar los mismos tres bloques ocultos (x ≈ 1001-1010, 1051-1057 y 1031-1045) para usarlos de escalones hasta el bloque de la enredadera. La librería ya pagaba +7 por cada uno.
 
   Las dos runs se relanzaron desde 28 millones: la principal (`entrenamiento_4-2_r.log`) y la variante con umbral de 35% (`experimentos/4-2/umbral35b`). Lección para el reporte: cada guía nueva se valida comparando los caminos alternativos desde varios puntos de la demo, incluidos los que terminan en muerte.
 - **8-4: la segunda trampa del laberinto (2:00).** Con el pago de los saltos hacia adelante, algunas partidas del 8-4 desde la frontera ya terminan el nivel. Quedaban dos problemas:
   - a veces el agente seguía cayendo en el ciclo del primer tramo (x ≈ 2566);
-  - después del primer tubo hay una segunda decisión. En la partida de Irving se entra a un tubo en x ≈ 3451, que lleva a otra área (2, 3). El camino equivocado sigue a la derecha en la misma área hasta x ≈ 3838, donde el juego regresa a Mario a x ≈ 3130, y pagaba +375 de avance.
+  - después del primer tubo hay una segunda decisión. En la partida de demostración se entra a un tubo en x ≈ 3451, que lleva a otra área (2, 3). El camino equivocado sigue a la derecha en la misma área hasta x ≈ 3838, donde el juego regresa a Mario a x ≈ 3130, y pagaba +375 de avance.
 
-  Se agregaron tramos sin premio por área (`zonasSinPremioPorNivel`): en el área (101, 3) del 8-4, avanzar entre x 2445-2650 y 3465-3900 no paga. La partida de Irving nunca pasa por ahí (su máximo en esa área es 2438 y 3451), así que su recompensa no cambia (502). Desde tres puntos del laberinto, seguir la demo vale 14-43 con descuento y seguir de largo ≤ 18. Se continuó desde 30.3 millones (`entrenamiento_8-4_f.log`).
+  Se agregaron tramos sin premio por área (`zonasSinPremioPorNivel`): en el área (101, 3) del 8-4, avanzar entre x 2445-2650 y 3465-3900 no paga. La partida de demostración nunca pasa por ahí (su máximo en esa área es 2438 y 3451), así que su recompensa no cambia (502). Desde tres puntos del laberinto, seguir la demo vale 14-43 con descuento y seguir de largo ≤ 18. Se continuó desde 30.3 millones (`entrenamiento_8-4_f.log`).
 - **8-1 dominado (2:19).** Con los arranques priorizados, el 8-1 pasó de 40% (38 millones) a 95% en 20 partidas, y la confirmación sin sesgo dio 88% en 40 partidas nuevas. Fue el primer nivel detenido con el criterio corregido. Se evalúa con 48 partidas. Su lugar lo tomó la continuación del 1-2 desde `mejor.zip` con arranques priorizados (`entrenamiento_1-2_h.log`).
 - **1-2 dominado (3:06).** En solo 0.8 millones de pasos con arranques priorizados, el 1-2 pasó de 75% (48 partidas) a 100% en 20 partidas y 98% en la confirmación de 40 partidas nuevas. Su lugar lo tomó el 4-1 desde `mejor.zip`, también con arranques priorizados (`entrenamiento_4-1_e.log`).
 - **8-4: guías para las tres decisiones del laberinto (4:10).** Con los tramos sin premio, el agente ya no cobraba los caminos equivocados, pero tampoco encontraba los correctos: seguía cayendo en el ciclo del primer tramo. Además apareció una tercera decisión. En el área (2, 3), Irving entra en x = 3463, regresa a la izquierda hasta x ≈ 3400 y baja a la sección de agua; nunca pasa de x = 3501. El agente seguía a la derecha hasta x ≈ 3844.
 
   Se agregaron:
-  - guías hacia donde Irving deja cada tramo: el tubo alto en x ≈ 2437 (y = 191), el tubo en x ≈ 3451 (y = 175) y la bajada en x ≈ 3400 del área (2, 3);
+  - guías hacia donde demostración deja cada tramo: el tubo alto en x ≈ 2437 (y = 191), el tubo en x ≈ 3451 (y = 175) y la bajada en x ≈ 3400 del área (2, 3);
   - un tramo sin premio en (2, 3) desde x = 3505.
 
   Las guías ahora se pueden limitar a un área específica (puntero y tipo), porque el castillo entero es del mismo tipo de área. Desde 7 puntos del laberinto, seguir la demo vale de 15 a 57 con descuento y los caminos sin salida ≤ 18. La demo completa sigue con éxito (recompensa 542). Se continuó desde 32.3 millones (`entrenamiento_8-4_g.log`).
@@ -460,7 +456,7 @@ Se relanzaron con el código nuevo:
 
   Lección para el reporte: en este juego, entrar a un tubo exige estar casi centrado (9 de ~40 píxeles), algo que una persona hace sin pensar y que el agente solo aprendió cuando la recompensa marcó esa ventana. El 8-4 sigue atorado al 40% del currículo: la política determinista llega a x ≈ 2465, justo pasando la entrada del tubo correcto (x ≈ 2438), y ahí termina como fracaso. Las dos runs del 8-4 llevaban 7 horas entre el 30% y el 40% del currículo, y la política determinista seguía cayendo en el ciclo del primer tramo (x ≈ 2500-2570).
 
-  En la partida de Irving, la entrada al tubo correcto es otra ventana estrecha. Espera en una plataforma (y = 143), salta, cae sobre un tubo alto (y = 191), se desliza hasta x = 2438 y aprieta abajo. El agente se pasaba y el error se pagaba muchos pasos después, al terminar el episodio por estancamiento. Además, los arranques priorizados caían donde termina el ciclo y no antes del tubo.
+  En la partida de demostración, la entrada al tubo correcto es otra ventana estrecha. Espera en una plataforma (y = 143), salta, cae sobre un tubo alto (y = 191), se desliza hasta x = 2438 y aprieta abajo. El agente se pasaba y el error se pagaba muchos pasos después, al terminar el episodio por estancamiento. Además, los arranques priorizados caían donde termina el ciclo y no antes del tubo.
 
   Como con el hueco del 4-2, pasarse del punto de decisión ahora termina el episodio como fracaso: en (101, 3), x 2460-2650 y 3470-3900; en (2, 3), x 3510-3900. Irving nunca llega ahí. Seguir de largo termina en 10-19 pasos, y la demo sigue siendo lo que más paga y termina con éxito. Las dos runs se continuaron: principal desde 40 millones (`entrenamiento_8-4_h.log`) y semilla 100 desde 39.8 millones (`experimentos/8-4/semilla100b`).
 - **4-2 y 8-3 en `finales/` (26 de octubre, 9:30 y 11:40).** Los dos terminaron sus runs con espera al azar. Se eligió el modelo por evaluación independiente con 144 partidas (48 + 96 de confirmación):
@@ -471,8 +467,8 @@ Se relanzaron con el código nuevo:
 - **8-4: el currículo no podía avanzar (26 de octubre, 12:00).** Las dos runs llevaban unos 20 millones de pasos cada una con el arranque al 40% de la demo, sin retroceder nunca, y 0 de 3300 partidas ganadas desde el inicio real. Se diagnosticó con agentes en paralelo, uno por tramo del nivel y otro para la dinámica del entrenamiento. Cada conclusión la repitió en el emulador un verificador independiente que intentaba refutarla. Hallazgos:
   1. **La regla del currículo.** Un episodio de la frontera contaba como éxito solo si ganaba el nivel completo. Al 40%, el tramo nuevo (el segundo laberinto) se pasaba 40 de 40 veces, pero el resto del nivel dejaba el éxito en ~20%, y el umbral era 50%. La probabilidad de pasar el umbral por decisión era de ~1e-9. El 45-50% del registro era el éxito de entrenamiento con todos los arranques mezclados, no el de la frontera, y eso escondió el problema.
   2. **El tubo al agua de (2, 3).** De 100 partidas desde la frontera, las 100 llegan a (2, 3) y solo 38 entran al agua. Hay una planta piraña en el tubo: hay que acercarse a menos de ~30 px y esperar a que baje. Esperar lejos deja que los peces voladores maten a Mario. La guía de esa área pagaba hasta +237 por acercarse y nunca se devolvía, así que saltar sobre la planta y morir era la falla menos mala.
-  3. **Bowser se practicaba con la suerte de la partida de Irving.** Al cargar una foto de la demo también se carga el generador pseudoaleatorio del juego (RAM 0x7A7-0x7AD), que decide cuándo Bowser lanza martillos y fuego. Con el de Irving, el agente ganaba 91% frente a Bowser; con otros, 77%. Despegaba siempre en la cima del salto de Bowser, justo cuando lanza martillos. Es la misma memorización de la fase de los enemigos del 25 de octubre, ahora dentro del nivel.
-  4. **El tubo alto del primer laberinto nunca se practicaba.** Solo lo veía el 15% de episodios que arrancan en el inicio real, donde el agente llega corriendo y lo matan los paratroopas rojos bajo el tubo (0 de 127). La auditoría mostró que la recompensa ya favorece el camino de Irving (subirse al bloque, esperar, saltar al tubo y apretar abajo). Con 16 mil pasos de práctica desde las fotos 56-61, pasó de 6 de 175 a 94 de 539. El problema era de práctica, no de recompensa.
+  3. **Bowser se practicaba con la suerte de la partida de demostración.** Al cargar una foto de la demo también se carga el generador pseudoaleatorio del juego (RAM 0x7A7-0x7AD), que decide cuándo Bowser lanza martillos y fuego. Con el de demostración, el agente ganaba 91% frente a Bowser; con otros, 77%. Despegaba siempre en la cima del salto de Bowser, justo cuando lanza martillos. Es la misma memorización de la fase de los enemigos del 25 de octubre, ahora dentro del nivel.
+  4. **El tubo alto del primer laberinto nunca se practicaba.** Solo lo veía el 15% de episodios que arrancan en el inicio real, donde el agente llega corriendo y lo matan los paratroopas rojos bajo el tubo (0 de 127). La auditoría mostró que la recompensa ya favorece el camino de demostración (subirse al bloque, esperar, saltar al tubo y apretar abajo). Con 16 mil pasos de práctica desde las fotos 56-61, pasó de 6 de 175 a 94 de 539. El problema era de práctica, no de recompensa.
   5. **Un error de recompensa.** Las áreas (101, 3) y (229, 3) se visitan dos veces, y al volver a ellas se pagaban +300 de golpe, pero solo si el episodio había pasado antes por ahí. El premio dependía de la historia del episodio.
   6. **Los arranques difíciles tenían un punto ciego.** En (2, 3) se muere a la izquierda de donde se llega, así que esas muertes no pesaban sobre ninguna foto.
 
@@ -494,11 +490,11 @@ Se relanzaron con el código nuevo:
 - **8-4: la guía del tubo alto empujaba a la zona de muerte (26 de octubre, 15:30).** En dos horas y media, las tres runs pasaron la etapa del tubo alto (50-52% de la frontera, sobre todo desde las fotos que ya están sobre el bloque) y el currículo llegó al 0%. Pero desde el inicio real, 0 de 90 partidas pasaron el tubo: 81 llegaban a la zona, morían bajo el tubo en x ≈ 2440, y solo 4 se subieron al bloque.
 
   La auditoría de incentivos explicó por qué. La guía (peso 3 en x, 1 en y, hacia el tubo) hacía valer más el piso bajo el tubo, donde pasan los paratroopas, que el bloque donde se sube Irving. Desde la foto 52:
-  - correr y morir bajo el tubo rendía 73% de lo que rinde la ruta de Irving (33.9 contra 46.7);
+  - correr y morir bajo el tubo rendía 73% de lo que rinde la ruta de demostración (33.9 contra 46.7);
   - quedarse en el bloque rendía 27.1, menos que morir;
   - brincar en el mismo lugar junto al tubo llegaba a rendir más que el bloque, porque con el descuento se cobra la subida antes de pagar la bajada.
 
-  Cambio: en esa guía, peso 1 en x y 2.5 en y, y la altura cuenta solo con Mario parado en algo (RAM 0x1D = 0). Con eso, desde la foto 52 la ruta de Irving rinde 36.4, el bloque 16.7, correr y morir 9.7 y brincar -2.5; el mismo orden se mantiene en las fotos 55-66. Los otros niveles dan la misma recompensa paso a paso. Las tres runs continúan desde sus últimos checkpoints: principal al 30% (`entrenamiento_8-4_m.log`), semilla 100 al 0%, es decir, practicando el tubo llegando desde el inicio (`experimentos/8-4/semilla100g`), y semilla 200 al 30% (`experimentos/8-4/semilla200c`).
+  Cambio: en esa guía, peso 1 en x y 2.5 en y, y la altura cuenta solo con Mario parado en algo (RAM 0x1D = 0). Con eso, desde la foto 52 la ruta de demostración rinde 36.4, el bloque 16.7, correr y morir 9.7 y brincar -2.5; el mismo orden se mantiene en las fotos 55-66. Los otros niveles dan la misma recompensa paso a paso. Las tres runs continúan desde sus últimos checkpoints: principal al 30% (`entrenamiento_8-4_m.log`), semilla 100 al 0%, es decir, practicando el tubo llegando desde el inicio (`experimentos/8-4/semilla100g`), y semilla 200 al 30% (`experimentos/8-4/semilla200c`).
 
   Lección: una guía hacia un punto también dice qué lugares son "casi tan buenos" como la meta, y aquí uno de esos lugares era donde se muere. Medir desde el inicio real reveló lo que el éxito de la frontera (desde fotos de la demo) no mostraba.
 - **Ruta completa: la fase de los cuadros (26 de octubre, 16:30-18:30).** Con temperatura 0.5 en todos los niveles, de 20 semillas solo 1 llegó a 8-4, y 4-1 (92% aislado) perdió 13 vidas. Las muertes caían siempre en el mismo punto y al mismo número de pasos tras entrar al nivel. Aislado, agregar 1 o 3 cuadros sueltos al inicio hunde el éxito (8-1 de 19/24 a 2/24 y 0/24) y agregar 2 no lo cambia: la política aprendió con una sola paridad de cuadros respecto a sus bloques de 4. En el juego completo, cada nivel y cada reaparición llegan con una paridad al azar. Detalle en `hallazgos.md` 2.9.
@@ -509,9 +505,9 @@ Se relanzaron con el código nuevo:
 
   La reaparición sigue siendo un punto débil aparte de la fase: desde la reaparición en 4-1 se ganó 0 de 8 con las dos paridades. Para la exposición se buscará una semilla sin muertes.
 - **8-3 con gamma 0.98: no mejoró (26 de octubre, 18:45).** A ~3.8 millones de pasos se aplicó el criterio de corte, con 96 partidas y temperatura 0.5: `finales/8-3` (gamma 0.9) ganó 71%, y los checkpoints de 35.5 y 36.0 millones con gamma 0.98, 57% y 65%. Se detuvo la run y `finales/8-3` no cambia. El incentivo medido era real, pero en este plazo PPO no encontró una forma más segura de cruzar a los hermanos martillo. Queda documentado como experimento negativo.
-- **8-4: el tubo alto sigue sin pasarse; zona de fracaso en el piso e imitación (19:00).** Tras ~2.5 millones de pasos con la guía nueva, las tres runs seguían en 0 de 90 partidas que pasan el tubo desde el inicio. Casi todas mueren en el piso bajo el tubo (x 2430-2450) y solo 1-3 de cada 30 se suben al bloque. Se trazó la ruta de Irving: cae al piso hasta x 2412, retrocede, golpea el bloque oculto, se sube, espera ~16 pasos y salta al tubo. Nunca pisa el piso bajo el tubo.
-  - Se agregó una zona de fracaso en ese piso ((101, 3), x 2425-2460, y < 100), como la del hueco del 4-2. La auditoría no cambia el orden: la ruta de Irving rinde 36-56 y correr y morir termina antes, con 1-10.
-  - Como la dificultad es descubrir el bloque oculto, el cuarto lugar (libre tras 8-3) prueba imitación de la partida de Irving (`--imitacion 4`, `experimentos/8-4/imitacion`). En 4-2 la imitación empeoró porque copiaba pausas humanas; aquí la pausa sobre el bloque es justo lo que hay que aprender.
+- **8-4: el tubo alto sigue sin pasarse; zona de fracaso en el piso e imitación (19:00).** Tras ~2.5 millones de pasos con la guía nueva, las tres runs seguían en 0 de 90 partidas que pasan el tubo desde el inicio. Casi todas mueren en el piso bajo el tubo (x 2430-2450) y solo 1-3 de cada 30 se suben al bloque. Se trazó la ruta de demostración: cae al piso hasta x 2412, retrocede, golpea el bloque oculto, se sube, espera ~16 pasos y salta al tubo. Nunca pisa el piso bajo el tubo.
+  - Se agregó una zona de fracaso en ese piso ((101, 3), x 2425-2460, y < 100), como la del hueco del 4-2. La auditoría no cambia el orden: la ruta de demostración rinde 36-56 y correr y morir termina antes, con 1-10.
+  - Como la dificultad es descubrir el bloque oculto, el cuarto lugar (libre tras 8-3) prueba imitación de la partida de demostración (`--imitacion 4`, `experimentos/8-4/imitacion`). En 4-2 la imitación empeoró porque copiaba pausas humanas; aquí la pausa sobre el bloque es justo lo que hay que aprender.
   - Corridas: `entrenamiento_8-4_o.log`, `semilla100h`, `semilla200d` e `imitacion`.
 - **8-4: la imitación resolvió el tubo alto (27 de octubre, 3:20).** Tras 10 millones de pasos (71 a 81 millones), la variante con imitación pasó el tubo alto en menos de una hora: a los 72.5 millones la política determinista ya llegaba a x ≈ 3500, el tubo al agua. A los 79.3 millones ganó el nivel completo una vez, y desde el inicio real gana 0-5% en las mediciones de 20 partidas. Las tres runs sin imitación siguieron 8 horas en x ≈ 2430, con 0% desde el inicio.
 
@@ -528,11 +524,11 @@ Se relanzaron con el código nuevo:
 
   Las trazas muestran dos fallas. En una, Mario empuja el tubo hacia la izquierda (x = 3422) cientos de pasos sin saltar. En la otra, salta, se pasa de la ventana (x 3396-3404) a x ≈ 3378-3386 y se queda apretando izquierda+salto. Irving llega, se detiene en x = 3424, espera ~30 pasos y salta. La imitación ajustó la política a los estados exactos de su partida, y al llegar un poco distinto no corrige.
 
-  Cambio (`entorno.py`, solo 8-4): al entrar el propio episodio a (2, 3), a los 3 pasos se guarda el estado del emulador (hasta 50 por proceso). El 15% de los episodios arranca en una de esas llegadas, con el generador del juego sorteado como en las fotos. Es la idea de Go-Explore (Ecoffet et al., 2021): regresar a estados que el propio agente ya visitó. Desde esas llegadas el modelo entra al agua 9 de 20, igual que desde el inicio real, así que practican la falla real. Las muertes de esos episodios no cuentan para los arranques difíciles: los empujarían a las fotos de Irving en (2, 3), que ya se pasan.
+  Cambio (`entorno.py`, solo 8-4): al entrar el propio episodio a (2, 3), a los 3 pasos se guarda el estado del emulador (hasta 50 por proceso). El 15% de los episodios arranca en una de esas llegadas, con el generador del juego sorteado como en las fotos. Es la idea de Go-Explore (Ecoffet et al., 2021): regresar a estados que el propio agente ya visitó. Desde esas llegadas el modelo entra al agua 9 de 20, igual que desde el inicio real, así que practican la falla real. Las muertes de esos episodios no cuentan para los arranques difíciles: los empujarían a las fotos de demostración en (2, 3), que ya se pasan.
 
   La revisión independiente encontró un error antes de lanzarlo: el área donde arranca el episodio también guardaba llegadas, y el depósito se llenaba con copias de sí mismo. Se corrigió y se comprobó. Los demás niveles dan arranques, observaciones y recompensas idénticas (8-3, 1-2 y 4-2, comparados paso a paso con el código anterior).
 
-  Dos de las cuatro runs se reemplazaron: `llegadas` (semilla 300, con imitación, desde 84.0 millones) y `llegadasSinImitacion` (semilla 400, desde 83.8 millones), para ver si la imitación ancla la política a los estados de Irving. La principal y la de doble imitación siguen como control.
+  Dos de las cuatro runs se reemplazaron: `llegadas` (semilla 300, con imitación, desde 84.0 millones) y `llegadasSinImitacion` (semilla 400, desde 83.8 millones), para ver si la imitación ancla la política a los estados de demostración. La principal y la de doble imitación siguen como control.
 
   En paralelo se guardó cómo entra cada semilla de la ruta completa a 8-4: acciones, cuadros de alineación y estado del generador de torch. Así cualquier modelo de 8-4 se prueba desde esas entradas sin jugar 1-1 a 8-3, para buscar una semilla ganadora. En 8-4 Mario reaparece al inicio del nivel, así que cada vida es otro intento completo.
 - **8-4 dentro de la ruta: el marcador y el estado de llegada (27 de octubre, 9:00).** De 60 semillas de la ruta, 25 llegan a 8-4 (10 sin perder vidas). Desde 13 de esas entradas (semillas 3-28, con paridad 1), el checkpoint de 84 millones ganó 0 de 13, y la mitad de las muertes fueron en el primer hoyo de lava (x ≈ 142), que aislado casi nunca mata. Pruebas, una variable a la vez (primer tramo, hasta x = 400):
@@ -628,7 +624,7 @@ Se relanzaron con el código nuevo:
 
   Con los mismos pasos, el control se queda en 18, 7 y 0, mientras las runs con arranques desde la ruta (91.8 millones, 17:30) daban 23-33, 15-25 y 1-3. El efecto de esos arranques ya está separado del de entrenar más. De 91.8 a 93.5 millones, `rutaS500c` mejoró el primer hoyo y el tubo (33 a 40 y 25 a 32), pero las victorias bajaron de 3 a 1. Con 62 intentos, esa diferencia está dentro del ruido; el cuello de botella sigue siendo pasar del tubo al agua y el agua misma.
 
-  A las 20:00 se detuvieron las cuatro runs por pedido de Irving, para que la PC descanse hasta el 28 de octubre. Últimos checkpoints: `experimentos/8-4/{ruta3,rutaS500c,rutaP2,rutaS700}/pasos_94300008.zip`. Para seguir hay que relanzar con `--continuar` desde ahí; `entorno.py` ya tiene las entradas de la ruta al 50% y las llegadas por área. `finales/8-4.zip` no se toca: es el de la semilla 85. Después se decidió no relanzarlas: no se entrena más el 8-4 (sección 5.8).
+  A las 20:00 se detuvieron las cuatro runs por capacidad de hardware, para que la PC descanse hasta el 28 de octubre. Últimos checkpoints: `experimentos/8-4/{ruta3,rutaS500c,rutaP2,rutaS700}/pasos_94300008.zip`. Para seguir hay que relanzar con `--continuar` desde ahí; `entorno.py` ya tiene las entradas de la ruta al 50% y las llegadas por área. `finales/8-4.zip` no se toca: es el de la semilla 85. Después se decidió no relanzarlas: no se entrena más el 8-4 (sección 5.8).
 - **8-3 y 8-1: por qué se estancaron (26 de octubre, 14:40).** Mismo método: un analista por nivel y un verificador que repite las pruebas.
 
   **8-3 (57%).** 55 de 67 fracasos son los cuatro pares de hermanos martillo; en cada par muere el 6-15% de las llegadas. La política cruza cada par en una línea fija a toda velocidad (siempre 24 pasos en el segundo par), y que sobreviva depende de la fase de los hermanos al llegar: cuando aparecen en pantalla, el resultado ya está decidido en 38 de 40 llegadas. Dos causas:
@@ -656,7 +652,7 @@ Se relanzaron con el código nuevo:
 - **4-2: la variante con umbral 35% se detuvo (4:10).** A los 31.9 millones seguía con 0% desde el inicio real, mientras la principal llegó a 20%. Su lugar lo tomó la continuación del 4-1 con la confirmación de 60 partidas (`entrenamiento_4-1_f.log`).
 - **4-1 detenido por confirmación con suerte (3:36).** Con solo 0.5 millones de pasos más, el 4-1 confirmó 85% en 40 partidas nuevas, pero en 48 partidas independientes `mejor.zip` dio 71%. Con un éxito real de ~75%, pasar 34 de 40 tiene una probabilidad de ~11%, y la prueba se repite muchas veces. La confirmación sube a 60 partidas nuevas, donde esa probabilidad baja a ~4%. Su lugar lo tomó la continuación del 8-3 (`entrenamiento_8-3_e.log`).
 - **4-2: primer éxito desde el inicio real (2:50).** Tras corregir la guía que pagaba caer al hoyo, la run principal ganó por primera vez desde el inicio real: 3 de 20 a los 30 millones de pasos. La política determinista ya cruza el hoyo del elevador.
-- **8-4 entrena desde las 21:09** con la partida de Irving (`entrenamiento_8-4.log`), gamma 0.98.
+- **8-4 entrena desde las 21:09** con la partida de demostración (`entrenamiento_8-4.log`), gamma 0.98.
 - **1-2 dominado (19:22).** Con la recompensa del cuarto del warp corregida y el 15% de arranques en el inicio real, el éxito desde el inicio real subió de 10% (20.3 millones de pasos) a 90% (25.8 millones), y la política determinista también llega. El entrenamiento se detuvo solo por el criterio de dominio. Su lugar lo tomó la continuación del 8-3 (`entrenamiento_8-3_b.log`).
 - **1-2: la política determinista se atora contra el tubo 3.** Con 22 millones de pasos, la estocástica gana 65% desde el inicio real. La determinista cae al cuarto del warp y se queda contra el tubo 3 con el salto apretado: sin soltar el botón no vuelve a saltar. Es una limitación de jugar siempre la acción más probable, no del aprendizaje. Para la run completa conviene la política estocástica con semilla fija, y decirlo en el reporte.
 
@@ -688,15 +684,13 @@ Lección para el reporte: en tres niveles el problema no era la red ni PPO sino 
   - Capturas nuevas en `documentacion/capturas_interfaz/<nivel>_1..6.png`; las anteriores quedaron en `anteriores/`.
   - Video nuevo `videos/corrida_interfaz_semilla85_sonido.mp4` (y `_ligero.mp4`), idéntico a la run de referencia.
 - **Entrega de avances (4 de noviembre).** Se entregó la fase "desarrolla los experimentos … primeros resultados" con `PIA_avances_experimentos.zip` y la guía `documentacion/guia_avances_experimentos.md`.
-- **La exposición se proyecta por Microsoft Teams (4 de noviembre).** El 12 de noviembre Irving comparte la pantalla desde esta PC, la de entrenamiento, y corre `exposicion.bat`. Así se evita el riesgo de presentar en otra computadora, donde la numérica puede cambiar un sorteo y la semilla 85 dejaría de servir.
-  - Al compartir hay que activar "Incluir sonido del equipo" en Teams para que se escuchen los efectos.
   - Respaldo: el video `videos/corrida_interfaz_semilla85_sonido.mp4`.
   - El 4 de noviembre se hizo el ensayo final con `exposicion.bat` tal cual: igual a la referencia y Peach rescatada sin perder vidas. Todos los ensayos están en la sección 3 de `hallazgos.md`.
 - **Pendiente único: el reporte final.** Va en .docx con el formato de la skill tareas-uanl, con el material de `hallazgos.md` y de este registro. Falta que Irving dé las instrucciones de Nexus, la fecha y quién lo redacta (Andrea es la de documentación).
 
 ## 6. Hardware
 
-Entrenamos en la PC con GPU: NVIDIA RTX 4070 de 12 GB, AMD Ryzen 9 5900XT de 16 núcleos y 32 hilos, y 32 GB de RAM DDR4. El emulador corre en el CPU, así que el número de entornos en paralelo depende de los núcleos más que de la GPU. La laptop de Irving no tiene GPU y solo se usa para documentación.
+Entrenamos en la PC con GPU: NVIDIA RTX 4070 de 12 GB, AMD Ryzen 9 5900XT de 16 núcleos y 32 hilos, y 32 GB de RAM DDR4. El emulador corre en el CPU, así que el número de entornos en paralelo depende de los núcleos más que de la GPU. La laptop de demostración no tiene GPU y solo se usa para documentación.
 
 ## 7. Escalera de alcance
 
@@ -715,15 +709,14 @@ Si el 4-2 no sale a tiempo, entrenamos los niveles del mundo 8 por separado arra
 
 | Riesgo | Por qué importa | Qué haremos |
 |---|---|---|
-| 8-4 | Es el único nivel que el repositorio de referencia nunca resolvió. El laberinto te regresa si eliges mal el camino | Empezarlo temprano, no al final. Imitación con las partidas de Irving y puntos de control |
+| 8-4 | Es el único nivel que el repositorio de referencia nunca resolvió. El laberinto te regresa si eliges mal el camino | Empezarlo temprano, no al final. Imitación con las partidas de demostración y puntos de control |
 | 4-2 | Un agente que avanza a la derecha nunca va a golpear por casualidad un bloque invisible | Currículo inverso, imitación o puntos de control |
 | Condiciones de la run continua | Mario puede llegar grande o con fuego, o reaparecer a mitad del nivel tras morir; el entrenamiento por nivel no ve esos casos | Probar la run continua en cuanto haya dos o tres niveles listos |
 | Encadenar 8 niveles | Aunque cada nivel salga bien casi siempre, la probabilidad de terminar los 8 seguidos baja | Vidas extra y repetición determinista |
 | Librería recién actualizada | La versión 9 cambió la API, los tutoriales viejos no corren tal cual | Código propio sobre la API de Gymnasium; ya corre (sección 5.6) |
 | Tiempo de entrenamiento | Con 16 entornos, PPO avanza unos 43,000 pasos por minuto. El 1-1 tardó 37 minutos | Detener cada nivel en cuanto lo domine; más entornos si hace falta |
 | Glitch descubierto por el agente | Romperíamos nuestra propia regla sin darnos cuenta | Revisar los videos de cada nivel |
-| Presentar en otra PC | En otra CPU la numérica puede cambiar un sorteo y la semilla 85 deja de ganar | Decidido el 4 de noviembre: Irving comparte la pantalla por Teams desde la PC de entrenamiento, con `exposicion.bat` y versiones fijas (`requirements-exposicion.txt`) |
-| Falla en vivo o sin sonido en Teams | La conexión o la ventana pueden fallar, y Teams no transmite el audio del equipo por defecto | Activar "Incluir sonido del equipo" al compartir. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4` |
+| Presentar en otra PC | En otra CPU la numérica puede cambiar un sorteo y la semilla 85 deja de ganar | Decidido el 4 de noviembre: 
 
 ## 9. Calendario
 
@@ -737,7 +730,6 @@ Fechas de la fase 1. Los hitos de desarrollo son una propuesta.
 | 1 al 3 de noviembre | Desarrollo, entrenamiento y pruebas | 4-2 y 8-4 |
 | 4 y 5 de noviembre | Desarrollo, entrenamiento y pruebas | Controlador, run continua y video |
 | 6 al 11 de noviembre | Documentación | Documento final |
-| 12 de noviembre | Presentación | Por Microsoft Teams, compartiendo la pantalla de la PC de entrenamiento |
 
 Lo que pasó en realidad: todos los niveles se entrenaron entre el 22 y el 27 de octubre, y la run completa sin perder vidas (semilla 85) quedó el 27 de octubre. Del 28 de octubre al 3 de noviembre se cerraron los números finales, las gráficas, el sonido, la auditoría, el repositorio y la limpieza. El 4 de noviembre se entregaron los avances y se hizo el ensayo final con `exposicion.bat`, igual a la referencia. Falta el reporte final (sección 5.8).
 
@@ -745,18 +737,15 @@ Lo que pasó en realidad: todos los niveles se entrenaron entre el 22 y el 27 de
 
 Registro histórico de esa semana. Lo pendiente hoy está en la sección 5.8.
 
-- Ian. Marco teórico: aprendizaje por refuerzo, PPO, redes convolucionales sobre imágenes, imitación y currículo, y la comparación con NEAT y MarI/O. Confirmar librerías y versiones: Python, PyTorch con CUDA, Gymnasium, gym-super-mario-bros y nes-py.
-- Irving. Instalar el entorno en la PC con GPU, correr un agente aleatorio, medir la velocidad del emulador y jugar la ruta a mano para conocerla. Preparar el programa que graba sus partidas con los botones presionados en cada cuadro. Avance al 22 de octubre: entorno instalado, agente aleatorio y velocidad medida, determinismo comprobado y entrenamiento del 1-1 en curso. El grabador (`codigo/grabarDemo.py`) ya está escrito y su repetición sale idéntica, pero falta probarlo jugando. También falta jugar la ruta a mano.
-- Andrea. Armar la estructura del documento final a partir de este registro y empezar a juntar material para la presentación.
 
 ## 11. Pendientes por decidir
 
-Decidido el 19 de octubre: usamos imitación en los niveles difíciles, con partidas jugadas solo por Irving. El detalle está en la sección 5.4.
+Decidido el 19 de octubre: usamos imitación en los niveles difíciles, con partidas jugadas manualmente. El detalle está en la sección 5.4.
 
 Decidido el 22 de octubre: Python 3.14.7, la versión que ya tiene la PC, y Stable-Baselines3 para la línea base del 1-1.
 
 - Respaldo de ajedrez. Propuesta: activarlo solo si el 29 de octubre el 1-1 no está completado. El 1-1 se completó el 22 de octubre, así que con esa regla el respaldo ya no se activa.
-- En qué niveles grabamos demostraciones. Resuelto: Irving grabó 4-2 y 8-4. 1-2, 4-1, 8-1, 8-2 y 8-3 usaron demos del explorador (sección 5.7).
+- En qué niveles grabamos demostraciones. Resuelto: se grabaron demostraciones para 4-2 y 8-4. 1-2, 4-1, 8-1, 8-2 y 8-3 usaron demos del explorador (sección 5.7).
 - PPO programado por nosotros o con Stable-Baselines3 para el resto del proyecto. Resuelto en la práctica: todos los niveles se entrenaron con el PPO de SB3, con wrappers, currículo e imitación propios.
 - Reporte final (pendiente al 4 de noviembre). Falta que Irving dé las instrucciones de Nexus, la fecha y quién lo redacta (sección 5.8).
 

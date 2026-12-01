@@ -34,7 +34,7 @@ Sigue el mismo orden que pidió el profesor para la exposición:
    - la observación (4 cuadros en gris de 84×84);
    - las 12 acciones;
    - la recompensa y sus 7 errores;
-   - las demostraciones (explorador automático y partidas de Irving);
+   - las demostraciones (explorador automático y partidas de demostración);
    - la espera al azar al inicio.
 
    Fuente: `hallazgos.md` 2.1, 2.2, 2.7 y `entorno.py`.
@@ -62,7 +62,7 @@ Sigue el mismo orden que pidió el profesor para la exposición:
 
 ## Cómo verificar algo en la PC de entrenamiento
 
-Todo corre en la PC de Irving. Con `python main.py` (en la carpeta PIA) se abre el menú. Si necesitas un dato que no está aquí, pídeselo a Irving; no hace falta instalar nada en tu computadora.
+Todo corre en la PC de demostración. Con `python main.py` (en la carpeta PIA) se abre el menú. Si necesitas un dato que no está aquí, pídeselo a Irving; no hace falta instalar nada en tu computadora.
 
 ## Lo que falta decidir (lo define Irving)
 

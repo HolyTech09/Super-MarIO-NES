@@ -13,11 +13,11 @@ Evaluación final (29 de octubre) de los modelos de `modelos/finales`: éxito de
 | 1-1 | 96% | 1.7 M | PPO solo |
 | 1-2 (warp al mundo 4) | 96% | 29.6 M | Currículo inverso desde una demo del explorador, recompensa con guía al tubo 4 |
 | 4-1 | 84% | 13.5 M | PPO solo hasta 2 M; después, currículo desde una demo del explorador |
-| 4-2 (enredadera al mundo 8) | 77% | 47.0 M | Currículo desde una partida de Irving, con guías por región |
+| 4-2 (enredadera al mundo 8) | 77% | 47.0 M | Currículo desde una partida de demostración, con guías por región |
 | 8-1 | 73% | 53.4 M | Currículo desde una demo parcial del explorador, con arranques priorizados |
 | 8-2 | 85% | 37.7 M | Currículo desde una demo del explorador, con arranques priorizados |
 | 8-3 | 69% | 32.2 M | Currículo desde una demo del explorador, con arranques priorizados |
-| 8-4 | 9% | 91.8 M | Currículo desde una partida de Irving, imitación, arranques desde llegadas propias y desde entradas de la ruta. En las condiciones de la ruta gana ~2-5% de los intentos de una vida (sección 2.11) |
+| 8-4 | 9% | 91.8 M | Currículo desde una partida de demostración, imitación, arranques desde llegadas propias y desde entradas de la ruta. En las condiciones de la ruta gana ~2-5% de los intentos de una vida (sección 2.11) |
 
 Gráficas por nivel: `resultados/<nivel>/01` a `08`. La 04 (éxito por versión con IC 95%) es la más clara para mostrar la evolución.
 
@@ -73,7 +73,7 @@ Lección general: cualquier medición que se usa para decidir (cuándo parar, cu
 
 ### 2.4 La imitación de las partidas humanas empeoró el 4-2 (resultado negativo)
 
-Se probó clonación de comportamiento junto con PPO (estilo DAPG) con las 3 partidas de Irving del 4-2. El acierto sobre las acciones de Irving llegó a 69%, pero la red copió sus pausas: la acción "nada" salía de 80 a 170 veces por episodio, y deambulaba hasta el corte. El éxito bajó de 46% a 3-8%. Las partidas humanas sirven mucho para el currículo inverso (dan estados de arranque), pero no para imitarlas acción por acción con tan pocos datos.
+Se probó clonación de comportamiento junto con PPO (estilo DAPG) con las 3 partidas de demostración del 4-2. El acierto sobre las acciones de demostración llegó a 69%, pero la red copió sus pausas: la acción "nada" salía de 80 a 170 veces por episodio, y deambulaba hasta el corte. El éxito bajó de 46% a 3-8%. Las partidas humanas sirven mucho para el currículo inverso (dan estados de arranque), pero no para imitarlas acción por acción con tan pocos datos.
 
 ### 2.5 Épocas de PPO por actualización (ablación en 1-1)
 
@@ -158,17 +158,17 @@ Las dos runs del 8-4 pasaron unos 20 millones de pasos con el arranque al 40% de
 |---|---|
 | La frontera contaba como éxito solo ganar el nivel completo | tramo nuevo 40 de 40; nivel completo desde ahí ~20%; umbral 50% |
 | El 45-50% del registro mezclaba todos los arranques | éxito real de la frontera: 15-22% |
-| Bowser con el generador aleatorio de Irving (al cargar fotos de la demo) | 91% con el de Irving, 77% con otro |
+| Bowser con el generador aleatorio de demostración (al cargar fotos de la demo) | 91% con el de demostración, 77% con otro |
 | Tubo al agua con planta piraña: morir saltándole encima era la falla menos mala | 38 de 100 llegadas entran al agua |
 | El tubo alto del inicio nunca se practicaba | 0 de 127 desde el inicio real; con 16 mil pasos de práctica, de 3% a 17% |
 
 Cambios: éxito de la frontera por tramo, sorteo del generador del juego al cargar fotos, cobro de la guía al morir junto a la planta y retomar el currículo en el tubo alto.
 
-Después, el tubo alto del primer laberinto resultó un problema de exploración: hay que golpear un bloque invisible, subirse a él y esperar a que pasen los paratroopas. Ni la guía corregida ni una zona de fracaso bajo el tubo lo destrabaron en 8 horas (0 de 90 partidas lo pasaban). Agregar imitación de la partida de Irving (clonación de comportamiento junto con PPO) lo resolvió en menos de una hora. En 4-2 la imitación había empeorado al copiar pausas; la diferencia es que aquí faltaba una idea que la exploración no encuentra. Lección: una métrica agregada escondió por horas que el criterio del currículo era inalcanzable; hay que medir por separado lo que decide cada mecanismo.
+Después, el tubo alto del primer laberinto resultó un problema de exploración: hay que golpear un bloque invisible, subirse a él y esperar a que pasen los paratroopas. Ni la guía corregida ni una zona de fracaso bajo el tubo lo destrabaron en 8 horas (0 de 90 partidas lo pasaban). Agregar imitación de la partida de demostración (clonación de comportamiento junto con PPO) lo resolvió en menos de una hora. En 4-2 la imitación había empeorado al copiar pausas; la diferencia es que aquí faltaba una idea que la exploración no encuentra. Lección: una métrica agregada escondió por horas que el criterio del currículo era inalcanzable; hay que medir por separado lo que decide cada mecanismo.
 
 ### 2.11 8-4 dentro de la ruta completa: entrenar en las condiciones de la exposición
 
-Con imitación, el 8-4 pasaba el tubo al agua 58 de 60 veces desde los estados de la partida de Irving, pero solo 14 de 36 llegando por su cuenta. La imitación de una sola partida ajusta la política a esos estados exactos. Guardar los estados a los que el propio agente llega y arrancar ahí una parte de los episodios (la idea de Go-Explore) da práctica en la falla real.
+Con imitación, el 8-4 pasaba el tubo al agua 58 de 60 veces desde los estados de la partida de demostración, pero solo 14 de 36 llegando por su cuenta. La imitación de una sola partida ajusta la política a esos estados exactos. Guardar los estados a los que el propio agente llega y arrancar ahí una parte de los episodios (la idea de Go-Explore) da práctica en la falla real.
 
 Dentro de la ruta completa apareció otro problema. 8-4 llega con el marcador y el estado que dejan 1-1 a 8-3, y la política, entrenada siempre con el nivel aislado, jugaba mucho peor: el primer hoyo de lava pasaba de ~95-100% a 66%. Se descartaron la fase de los cuadros, el generador del juego y las diferencias de RAM; no quedó aislada una sola causa. La solución fue entrenar también desde entradas reales de la ruta, reconstruidas repitiendo sus acciones. Evaluación con 31 entradas que no se usan al entrenar (62 intentos de una vida):
 
@@ -218,7 +218,7 @@ Cómo se encontró:
 
 Hay que decirlo así en el reporte: es una semilla elegida, no la run típica. La entrada de la semilla 85 estuvo entre las que se usaron para entrenar 8-4.
 
-**Exposición (12 de noviembre).** Se proyecta por Microsoft Teams: Irving comparte la pantalla desde esta PC (la de entrenamiento) corriendo `exposicion.bat`. Al compartir hay que activar "Incluir sonido del equipo" para que se escuchen los efectos.
+
 - Ventana "Super MarI/O NES": juego con el control, paneles Estado (nivel, vidas, tiempo y resultado), Números (decisiones, tiempo de juego, saltos, confianza, acción más usada, millones de pasos del modelo y éxito del nivel), Lo que ve la red, Decisión de la red y Opciones (pausa, reiniciar y salir).
 - Sonido: `codigo/sonido.py` lee los búferes de sonido de la RAM (0xF1-0xF3, 0x7B1) y dispara efectos propios sintetizados (ondas cuadradas, sin audio de Nintendo). En vivo suena con pygame; los videos llevan la pista mezclada con ffmpeg. No cambia la corrida.
 - Ensayos: cada vez que se repitió la run de la semilla 85 dio las mismas 3353 decisiones que la referencia (`corridas/20261027_181528.json`) y rescató a Peach sin perder vidas:

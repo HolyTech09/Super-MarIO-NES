@@ -1,14 +1,11 @@
 # PIA de Introducción al Aprendizaje Profundo: agente que termina Super Mario Bros
 
-Responde siempre en español. Irving prefiere respuestas cortas y directas.
+Responde siempre en español. Prefiere respuestas cortas y directas.
 
 ## Contexto
 
-Proyecto final (PIA) de la materia Introducción al Aprendizaje Profundo, FCFM-UANL, maestro Rafael Alfredo Cavazos Martínez. Equipo de tres:
+Proyecto final (PIA) de la materia Introducción al Aprendizaje Profundo, FCFM-UANL,  Equipo de tres:
 
-- Irving Joseafat Rodríguez González, desarrollador principal: modelo, entrenamiento y pruebas. Es quien trabaja contigo.
-- Ian Alberto Quintanilla Salazar, analista: marco teórico, lenguaje y librerías.
-- Andrea Carolina Alfaro Sánchez, documentación.
 
 El registro completo de decisiones, con tablas, riesgos, calendario y fuentes verificadas, está en `documentacion/decisiones_del_proyecto.md`. Léelo antes de proponer cambios y actualízalo cuando cambie una decisión. `Fase1_Proyecto Final_APROF.pdf` es la entrega de la fase 1.
 
@@ -18,7 +15,7 @@ El registro completo de decisiones, con tablas, riesgos, calendario y fuentes ve
 - Meta: una corrida continua, grabada en video, desde el 1-1 hasta rescatar a Peach, siguiendo la ruta del speedrun de Kosmic de 4:55.913: 1-1, 1-2 con warp al mundo 4, 4-1, 4-2 con warp al mundo 8, 8-1, 8-2, 8-3 y 8-4.
 - Sin glitches. Sin intentar igualar ni mejorar el tiempo del récord. En 4-2 el warp es por la forma legítima: bloque oculto y enredadera.
 - Enfoque: PPO con red convolucional sobre la imagen del juego, un modelo por nivel, y un controlador que lee mundo y nivel y carga el modelo correspondiente.
-- Niveles difíciles: 4-2 y 8-4 llevan imitación con partidas jugadas solo por Irving. Se graban dentro del emulador como cuadro más botones presionados, no como video de pantalla. Luego PPO afina. Técnicas complementarias: currículo inverso desde estados guardados y recompensa por puntos de control.
+- Niveles difíciles: 4-2 y 8-4 llevan imitación con partidas jugadas manualmente. Se graban dentro del emulador como cuadro más botones presionados, no como video de pantalla. Luego PPO afina. Técnicas complementarias: currículo inverso desde estados guardados y recompensa por puntos de control.
 - Acciones: se necesita abajo para los tubos y arriba para la enredadera. COMPLEX_MOVEMENT de la librería incluye ambos; SIMPLE_MOVEMENT no.
 
 - Python 3.14.7 (decidido el 22 de octubre; la PC no tiene 3.13). El 1-1 se entrena con Stable-Baselines3 como línea base.
@@ -26,7 +23,7 @@ El registro completo de decisiones, con tablas, riesgos, calendario y fuentes ve
 ## Pendientes que ya se resolvieron
 
 - Todos los niveles se entrenaron con el PPO de Stable-Baselines3.
-- 1-2 no necesitó partidas de Irving: usa la demo del explorador.
+- 1-2 no necesitó partidas de demostración: usa la demo del explorador.
 - El respaldo de ajedrez no se activó: el 1-1 salió a tiempo.
 
 ## Calendario
@@ -34,11 +31,11 @@ El registro completo de decisiones, con tablas, riesgos, calendario y fuentes ve
 - 19 al 25 de octubre de 2026: marco teórico, lenguaje y librerías.
 - 26 de octubre al 5 de noviembre: desarrollo, entrenamiento y pruebas.
 - 6 al 11 de noviembre: documentación.
-- 12 de noviembre: presentación por Microsoft Teams. Irving comparte la pantalla desde esta PC corriendo `exposicion.bat`; al compartir hay que activar "Incluir sonido del equipo" para que se escuchen los efectos. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4`.
+- 
 
 ## Hardware
 
-Esta PC es la de entrenamiento: NVIDIA RTX 4070 de 12 GB, AMD Ryzen 9 5900XT de 16 núcleos y 32 hilos, 32 GB de RAM DDR4. El emulador corre en CPU, así que los entornos en paralelo dependen de los núcleos. La laptop de Irving no tiene GPU y ahí solo se escribió documentación.
+Esta PC es la de entrenamiento: NVIDIA RTX 4070 de 12 GB, AMD Ryzen 9 5900XT de 16 núcleos y 32 hilos, 32 GB de RAM DDR4. El emulador corre en CPU, así que los entornos en paralelo dependen de los núcleos. La laptop de demostración no tiene GPU y ahí solo se escribió documentación.
 
 ## Lo que ya se verificó y lo que no
 
@@ -110,8 +107,8 @@ En `PIA/codigo`, ejecutado con `..\.venv\Scripts\python.exe` desde esa carpeta:
   - Lee el nivel y las vidas de la RAM, y reinicia la pila de 4 cuadros al cambiar de nivel o perder una vida, como en el entrenamiento.
   - En el hacha del mundo 8 la librería se queda en un ciclo infinito; el controlador termina ahí el episodio y dibuja la escena final aparte.
   - Con video o en la presentación también se dibujan los cuadros que la librería salta: bandera, castillo, tubos y muertes.
-- `explorar.py --nivel 1-2 --minutos 25`: búsqueda tipo Go-Explore sobre estados guardados del emulador hasta encontrar una secuencia que complete el nivel. La guarda como demo `.npz` en `PIA/demostraciones/<nivel>/`, en el mismo formato que `grabarDemo.py`. Sirve para el currículo inverso mientras no haya partidas de Irving.
-- `grabarDemo.py --nivel 4-2`: ventana de pygame-ce para que Irving juegue; lee teclado o control y guarda cada intento en `PIA/demostraciones/<nivel>/` como acciones de COMPLEX_MOVEMENT, una cada 4 cuadros, igual que el agente. I J K L o flechas para moverse, D salta, S corre (distribución que pidió Irving el 23 de octubre), R reinicia, P pausa, Esc sale. La ventana la escala SDL y el ritmo usa `tick_busy_loop` para reducir el retraso; el retraso de hasta 4 cuadros es inherente porque se graba una acción cada 4 cuadros, como juega el agente.
+- `explorar.py --nivel 1-2 --minutos 25`: búsqueda tipo Go-Explore sobre estados guardados del emulador hasta encontrar una secuencia que complete el nivel. La guarda como demo `.npz` en `PIA/demostraciones/<nivel>/`, en el mismo formato que `grabarDemo.py`. Sirve para el currículo inverso mientras no haya partidas de demostración.
+- `grabarDemo.py --nivel 4-2`: ventana de pygame-ce para grabar partidas; lee teclado o control y guarda cada intento en `PIA/demostraciones/<nivel>/` como acciones de COMPLEX_MOVEMENT, una cada 4 cuadros, igual que el agente. I J K L o flechas para moverse, D salta, S corre (distribución que pidió Irving el 23 de octubre), R reinicia, P pausa, Esc sale. La ventana la escala SDL y el ritmo usa `tick_busy_loop` para reducir el retraso; el retraso de hasta 4 cuadros es inherente porque se graba una acción cada 4 cuadros, como juega el agente.
 - `repetirDemo.py archivo.npz --video`: reproduce una demostración y comprueba que sale idéntica.
 - `presentacion.py --nivel 1-1` o `--corrida`: ventana de tkinter con componentes estándar, porque Irving pidió un diseño sencillo y no "de IA".
   - Juego a 60 fps con un control de NES plano y semitransparente; los botones presionados se pintan del azul de selección de Windows.
@@ -160,7 +157,7 @@ Si cambia cualquiera de esas cosas, la semilla deja de servir. Las herramientas 
 Alternativa: la semilla 22 con el 8-4 anterior (copiar `finales/anteriores/8-4_semilla22_84000000.zip` a `finales/8-4.zip`; el de la semilla 85 está respaldado en `finales/anteriores/8-4_semilla85_91800000.zip`). Gana perdiendo 2 vidas; video `videos/corrida_completa_semilla22.mp4`. Con el modelo actual también ganan las semillas 12, 93 y 167 (una muerte en 8-4), 24 (una antes de 8-4 y otra en 8-4) y 178 (una antes de 8-4).
 
 0. **25 de octubre, 20:10.** La política memorizaba la fase de los enemigos del arranque fijo: en el juego completo cada nivel empieza en otra fase, y el 8-1 ganaba 0 de 20. Ahora se espera de 0 a 30 pasos sin acción al inicio, al entrenar y al evaluar (`esperaInicialMaxima` en `entorno.py`). Todos los niveles de la ruta se reentrenan con esto desde `modelos/finales`, empezando por 8-1, 1-2, 4-2 y 4-1.
-1. Máximo 4 entrenamientos a la vez, por pedido de Irving.
+1. Máximo 4 entrenamientos a la vez, por capacidad de hardware.
 2. Para diagnosticar un nivel: jugar desde el inicio real y desde el currículo, guardar el cuadro donde falla y comparar con incentivos de prueba (seguir la demo contra quedarse quieto, ir a la izquierda o a la derecha). Así salieron todos los errores de recompensa del 1-2 y del 4-2. Los scripts están en el scratchpad de la sesión: `diagInicio.py`, `diagnostico42.py`, `fotoAtorado.py` e `incentivos42*.py`.
 3. La imitación (`--imitacion N`) se probó en 4-2 y empeoró: copia las pausas humanas. Queda como experimento negativo.
 4. **To-do maestro (28 de octubre).** La meta técnica ya está cumplida: corrida completa con la semilla 85, sin perder vidas, grabada y reproducible en vivo. Ya están hechas la selección de los modelos finales, la corrida completa con su video y la ablación de épocas en 1-1. Falta, en este orden:
@@ -174,7 +171,6 @@ Alternativa: la semilla 22 con el 8-4 anterior (copiar `finales/anteriores/8-4_s
    - [x] **Limpieza de checkpoints** (3 de noviembre): 2105 checkpoints (41 GB) se movieron fuera y Irving los borró; PIA quedó en ~5.8 GB. Detalle en `documentacion/inventario_experimentos.md`, `inventario_checkpoints.csv` y `hallazgos.md` 2.12.
    - [x] **Interfaz final** (3-4 de noviembre): ventana "Super MarI/O NES", paneles Estado y Números, sonido en vivo. Capturas nuevas en `documentacion/capturas_interfaz/` y video `videos/corrida_interfaz_semilla85_sonido.mp4` (y `_ligero.mp4`), idéntico a la referencia.
    - [x] **Entrega de avances** (4 de noviembre, fase "desarrolla los experimentos ... primeros resultados"): `Tareas/PIA_avances_experimentos.zip` (en la carpeta de la materia, fuera de PIA) y `documentacion/guia_avances_experimentos.md`.
-   - [x] **Ensayo final con exposicion.bat** (4 de noviembre: igual a la referencia, Peach sin perder vidas; tabla de ensayos en `hallazgos.md` sección 3): tal cual, desde esta PC y compartiendo pantalla por Teams con "Incluir sonido del equipo" activado. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4`.
    - [x] **Paquete único del proyecto** (7 de noviembre): `Tareas/Super_MarIO_NES.zip` (292 MB, fuera de PIA).
      - Se puede ejecutar: trae `main.py`, el código, los 8 modelos finales, las 7 versiones de la evolución, la corrida de referencia, las demos, los resultados, las capturas, los 2 videos y las slides del equipo.
      - Lleva solo 5 `.md` (README con la guía para el reporte, hallazgos, decisiones, plan de la exposición y preguntas), sin CLAUDE.md ni rastros de Claude.
@@ -187,7 +183,7 @@ Alternativa: la semilla 22 con el 8-4 anterior (copiar `finales/anteriores/8-4_s
 
 Git 2.56 y `gh` están instalados en esta PC. `.gitignore` deja fuera el entorno virtual, los modelos, los registros y los videos.
 
-## Convenciones del código de Irving
+## Convenciones del código de demostración
 
 - Todo en español: variables, funciones y comentarios.
 - camelCase empezando en minúscula para variables, funciones y constantes de módulo, sin guiones bajos: `tamanoLote`, `entrenarNivel`. Clases en PascalCase.

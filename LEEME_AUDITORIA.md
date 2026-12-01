@@ -41,7 +41,7 @@ La ventana se llama "Super MarI/O NES". Muestra el juego con el control, los pan
 
 ## Cómo se expone (12 de noviembre)
 
-Por Microsoft Teams: Irving comparte la pantalla desde la PC de entrenamiento y corre `exposicion.bat`. Al compartir hay que activar "Incluir sonido del equipo" para que se escuchen los efectos. Respaldo: `videos/corrida_interfaz_semilla85_sonido.mp4`.
+
 
 ## Advertencias para la auditoría
 
